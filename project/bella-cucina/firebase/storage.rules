@@ -1,0 +1,57 @@
+rules_version = '2';
+
+// Sicherheitsregeln für Firebase Storage.
+//
+// Ersetzt die ursprünglichen Testregeln, die am 13. Juni 2026 abgelaufen sind und
+// seitdem jeden Zugriff über das Firebase-SDK abgelehnt haben.
+//
+// Die Bilder des Altbestands sind trotzdem sichtbar, weil sie objektweise
+// öffentlich freigegeben wurden – das lief über IAM am Objekt, nicht über diese
+// Regeln, und bleibt davon unberührt. Neu hochgeladene Bilder werden über die
+// Download-Adresse aus `getDownloadURL()` angezeigt; die trägt ihr eigenes Token
+// und kommt ohne diese Regeln aus. `allow read` betrifft daher nur Zugriffe über
+// das SDK.
+//
+// Geprüft durch `project/bella-cucina/firebase/tests/storage.test.ts` gegen den Emulator:
+//   npm --prefix project/bella-cucina/firebase/tests test
+//
+// Veröffentlichen:
+//   firebase deploy --config project/bella-cucina/firebase.json --only storage --project rezeptapp-37253
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function istImporteur() {
+      // Dieselbe Aufzählung wie in firestore.rules.
+      return request.auth != null
+        && request.auth.uid in [
+          'OHKvBQmTHxaUBImcnjbOZCUbL172'
+        ];
+    }
+
+    // Rezeptbilder. Der Bestand liegt unter rezept_bilder/ im Namensschema
+    // rezept_<id>_<zeitstempel>.<endung>.
+    match /rezept_bilder/{datei} {
+      allow read: if request.auth != null;
+
+      // Anlegen und Ersetzen: nur Bilder in vertretbarer Größe. Die App verkleinert
+      // vorher auf 1568 Pixel, ein unverkleinertes Kamerafoto läge darüber.
+      allow create, update: if istImporteur()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+
+      // Löschen steht bewusst getrennt: beim Löschen gibt es keine neue Ressource,
+      // `request.resource` ist null. Stand die Größenprüfung mit im selben
+      // `allow write`, brach die Auswertung mit einem Null-Fehler ab und jedes
+      // Löschen wurde abgelehnt – unbemerkt, weil die WebApp den Fehler
+      // abfängt, um ein gelöschtes Rezept nicht an seinem Bild scheitern zu lassen.
+      // Die Bilder blieben dadurch für immer liegen.
+      allow delete: if istImporteur();
+    }
+
+    // Alles außerhalb von rezept_bilder/ ist gesperrt. Bewusst restriktiv:
+    // bisher gibt es keinen anderen genutzten Pfad.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

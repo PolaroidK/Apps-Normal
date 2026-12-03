@@ -1,0 +1,4 @@
+<resources>
+    <color name="solvex_start_background">#FF111418</color>
+    <bool name="solvex_light_system_bars">false</bool>
+</resources>

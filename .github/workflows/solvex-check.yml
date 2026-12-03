@@ -1,0 +1,83 @@
+name: Solvex prüfen
+# Die Jobs rules und browser sind bereichseigen mit fachlichem Grund: Functions,
+# Regeln, Dashboard und SDKs werden gemeinsam gegen lokale Firebase-Emulatoren
+# geprüft; das deckt der gemeinsame Regelablauf repository-firebase-check.yml nicht ab.
+on:
+  push:
+    branches: ['**']
+    paths: ['project/solvex/**', 'project/gradle/**', 'project/tools/android-grundtest/**', '.github/workflows/solvex-check.yml', '.github/workflows/repository-android-check.yml', '.github/workflows/repository-web-check.yml']
+  pull_request:
+    paths: ['project/solvex/**', 'project/gradle/**', 'project/tools/android-grundtest/**', '.github/workflows/solvex-check.yml', '.github/workflows/repository-android-check.yml', '.github/workflows/repository-web-check.yml']
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    uses: ./.github/workflows/repository-android-check.yml
+    with:
+      area: solvex
+      android-platform: android-37.0
+      build-tools: 37.0.0
+      tasks: :app:testDebugUnitTest :wear:testDebugUnitTest :app:lintDebug :wear:lintDebug :core-wear-contract:test :app:assembleDebug :wear:assembleDebug
+  web:
+    uses: ./.github/workflows/repository-web-check.yml
+    with:
+      area: solvex
+      prepare: setup:firebase
+
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Functions-Abhängigkeiten vorbereiten
+        working-directory: project/solvex/firebase/functions
+        run: |
+          npm ci --engine-strict
+          npm run lint
+          npm test
+      - name: Functions – Funktionstests (Stufe 3)
+        working-directory: project/solvex/firebase/functions
+        env:
+          EVENT: ${{ github.event_name }}
+          PUSH_BASE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          case "$EVENT" in
+            pull_request) base="$PR_BASE" ;;
+            push) base="$PUSH_BASE" ;;
+            *) base='' ;;
+          esac
+          TEST_BASIS="${base:-0000000000000000000000000000000000000000}" npm run test:changed
+      - name: Regeltests vorbereiten
+        working-directory: project/solvex/firebase/rules-tests
+        run: npm ci --engine-strict
+      - name: Regeln – Funktionstests (Stufe 3)
+        working-directory: project/solvex/firebase/rules-tests
+        env:
+          EVENT: ${{ github.event_name }}
+          PUSH_BASE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          case "$EVENT" in
+            pull_request) base="$PR_BASE" ;;
+            push) base="$PUSH_BASE" ;;
+            *) base='' ;;
+          esac
+          TEST_BASIS="${base:-0000000000000000000000000000000000000000}" npm run test:changed

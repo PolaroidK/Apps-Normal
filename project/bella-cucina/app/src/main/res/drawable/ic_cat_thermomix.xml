@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path
+        android:fillColor="#6A4E3D"
+        android:fillType="evenOdd"
+        android:pathData="M 106 60 L 405.5 60 L 406 60.5 L 406 82.5 L 404.5 84 L 380 84 L 379 89.5 L 356 149 L 370.5 154 Q 383.25 161.25 392 172.5 L 402 190.5 L 405 200.5 L 405 208.5 L 406 209.5 L 406 452 L 106 452 L 106 209.5 L 107 208.5 L 108 196.5 L 113 183.5 Q 120.36 169.36 132.5 160 Q 142.08 151.81 156 149 L 133 89.5 L 132 84 L 107.5 84 L 106 82.5 L 106 60 Z M 158 84 L 181 146 L 183 147 L 330 147 L 332 144 L 332 141 L 335 136 L 350 94 L 354 86 L 354 84 L 158 84 Z M 186 171 L 186 193 L 189 192 L 324 192 L 326 193 L 326 172 L 326 171 L 186 171 Z M 158 174 L 143 183 L 134 198 L 131 209 L 131 428 L 381 428 L 381 209 L 378 198 L 369 183 L 361 177 L 355 174 L 351 174 L 351 232 Q 349 233 350 239 Q 347 243 347 250 L 341 264 L 327 284 L 307 301 L 291 309 L 267 315 L 246 315 L 240 313 L 231 312 Q 208 305 193 291 Q 180 279 171 264 L 165 250 L 161 232 L 161 175 Q 161 174 158 174 Z M 186 217 L 186 232 L 188 240 Q 193 255 202 266 Q 216 284 244 289 L 243 288 L 243 217 L 186 217 Z M 269 217 L 269 288 L 269 289 L 284 285 L 302 274 Q 320 259 326 232 L 326 218 L 326 217 L 269 217 Z" />
+    <path
+        android:fillColor="#6A4E3D"
+        android:fillType="evenOdd"
+        android:pathData="M 205.5 336 L 306.5 336 L 308 337.5 L 308 407 L 204 407 L 204 337.5 L 205.5 336 Z M 229 361 L 229 382 L 283 382 L 283 361 L 229 361 Z" />
+    <path
+        android:fillColor="#6A4E3D"
+        android:fillType="evenOdd"
+        android:pathData="M 328.5 336 L 350.5 336 L 352 337.5 L 352 359.5 L 350.5 361 L 328.5 361 L 327 359.5 L 327 337.5 L 328.5 336 Z" />
+    <path
+        android:fillColor="#6A4E3D"
+        android:fillType="evenOdd"
+        android:pathData="M 328.5 382 L 350.5 382 L 352 383.5 L 352 405.5 L 350.5 407 L 328.5 407 L 327 405.5 L 327 383.5 L 328.5 382 Z" />
+</vector>

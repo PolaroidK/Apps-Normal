@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pfade, die der FileProvider nach außen geben darf.
+
+    Nur der Unterordner "import" im Zwischenspeicher: dorthin schreibt die
+    Kamera-App das aufgenommene Rezeptfoto. Absichtlich kein weiterer Pfad – ein
+    Provider gibt genau das frei, was hier steht.
+-->
+<paths>
+    <cache-path name="import" path="import/" />
+</paths>

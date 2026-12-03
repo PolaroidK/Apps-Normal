@@ -1,0 +1,14 @@
+# Vorlage für die lokale Entwicklung.
+#
+# Nach .dev.vars kopieren und echte Werte eintragen. .dev.vars ist ignoriert und
+# darf Geheimnisse enthalten - diese Vorlage niemals.
+#
+#   Copy-Item .dev.vars.example .dev.vars
+
+# API-Schlüssel für die Rezepterkennung.
+ANTHROPIC_API_KEY=hier-den-schluessel-eintragen
+
+# Kommagetrennte Firebase-uids, die importieren dürfen. Eine leere Liste erlaubt
+# niemanden. Die eigene uid steht in der Firebase Console unter
+# Authentication -> Users.
+ERLAUBTE_UIDS=hier-die-eigene-uid-eintragen

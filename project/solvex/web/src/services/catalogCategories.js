@@ -1,0 +1,17 @@
+export const CATEGORIES = [
+  'System',
+  'Sicherheit',
+  'Alltag & Zuhause',
+  'Finanzen',
+  'Produktivität',
+  'Lernen & Wissen',
+  'Beruf & Praxis',
+  'Medien',
+  'Kommunikation',
+  'Gesundheit',
+  'Smart Home',
+  'Entwicklung',
+  'News & Wetter',
+  'Shopping',
+  'Spiele',
+];

@@ -1,0 +1,28 @@
+{
+  "name": "bella-cucina-regeltests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prüft die Firestore- und Storage-Regeln gegen den Emulator.",
+  "scripts": {
+    "test": "node ../../../tools/test-runner.mjs bella-cucina",
+    "test:changed": "firebase emulators:exec --only firestore,storage --project bella-cucina-regeltest \"node ../../../tools/test-runner.mjs bella-cucina --stufe funktionen --geaendert\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase-tools": "^15.35.0"
+  },
+  "dependencies": {
+    "firebase": "^13.3.0"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7",
+    "glob": "^14.0.5",
+    "gaxios@7": "^7.3.1",
+    "tar": "^8.1.0",
+    "gaxios@6": {
+      "uuid": "^11.1.1"
+    },
+    "@google-cloud/pubsub": "^6.4.1"
+  }
+}

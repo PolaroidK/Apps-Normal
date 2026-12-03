@@ -1,0 +1,167 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Die Uhr meldet sich mit einem Anmeldetoken aus der Kopplung an; es trägt
+    // den Anspruch `wear`. Eine solche Sitzung liest das eigene Profil und den
+    // Dienstplan der Gruppe. Geschrieben wird davon nur der eigene
+    // Kopplungsvermerk beim Trennen – siehe `isWearUnlinking`. Alles Weitere
+    // läuft über das Handy, damit ein entwendetes Uhr-Token für die Daten
+    // folgenlos bleibt.
+    //
+    // `get` mit Vorgabewert ist hier zwingend: Ein Token ohne diesen Anspruch
+    // besitzt den Schlüssel gar nicht, und ein direkter Zugriff darauf lässt
+    // die Auswertung scheitern. Weil die Bedingung negiert benutzt wird, würde
+    // das jeden Schreibzugriff sperren – auch den vom Handy. Genau das ist am
+    // 31. Juli 2026 einmal passiert; die Tests in tests/ halten es fest.
+    function isWearSession() {
+      return signedIn() && request.auth.token.get('wear', false) == true;
+    }
+
+    function writesAllowed() {
+      return signedIn() && !isWearSession();
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isSelfWriting(uid) {
+      return isSelf(uid) && !isWearSession();
+    }
+
+    // Einzige Ausnahme vom Schreibverbot der Uhr: Sie trennt ihre eigene
+    // Kopplung. Der Vermerk steht im Konto, weil das Handy von dort erfährt, ob
+    // eine Uhr hängt – ohne ihn böte es nach einem Entkoppeln auf der Uhr nie
+    // wieder einen Kopplungscode an.
+    //
+    // Die Erlaubnis ist doppelt eingegrenzt: Sie greift nur für die beiden
+    // Felder des Vermerks im eigenen Profil, und nur in Richtung „getrennt“.
+    // Eine Uhr kann sich damit weder selbst als gekoppelt eintragen noch ein
+    // anderes Feld verändern. Ein entwendetes Uhr-Token bleibt für die Daten
+    // folgenlos; es könnte nur die eigene Kopplung beenden.
+    function isWearUnlinking(uid) {
+      return isSelf(uid)
+        && isWearSession()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['wearLinked', 'wearLinkedAt'])
+        && request.resource.data.wearLinked == false;
+    }
+
+    function memberPath(groupId, uid) {
+      return /databases/$(database)/documents/groups/$(groupId)/members/$(uid);
+    }
+
+    function isGroupMember(groupId) {
+      return signedIn() && exists(memberPath(groupId, request.auth.uid));
+    }
+
+    function isGroupMemberAfterWrite(groupId) {
+      return signedIn() && existsAfter(memberPath(groupId, request.auth.uid));
+    }
+
+    function hasPendingInviteFrom(memberId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/sync_requests/$(request.auth.uid))
+        && get(/databases/$(database)/documents/sync_requests/$(request.auth.uid)).data.fromUid == memberId
+        && get(/databases/$(database)/documents/sync_requests/$(request.auth.uid)).data.status == 'pending';
+    }
+
+    function validCompanyProfile() {
+      let logo = request.resource.data.get('companyLogo', '');
+      let models = request.resource.data.get('workTimeRules', []);
+      return logo is string && logo.size() <= 240000
+        && (logo == '' || logo.matches('data:image/png;base64,[A-Za-z0-9+/=]+'))
+        && models is list && models.size() <= 120;
+    }
+
+    match /users/{uid} {
+      allow read: if isSelf(uid)
+        || (signedIn() && resource.data.syncGroupId is string && isGroupMember(resource.data.syncGroupId));
+      allow create: if isSelfWriting(uid) && validCompanyProfile();
+      allow delete: if isSelfWriting(uid);
+      allow update: if (isSelfWriting(uid) && validCompanyProfile()) || isWearUnlinking(uid);
+    }
+
+    match /sync_codes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create, update: if writesAllowed() && request.resource.data.uid == request.auth.uid;
+      allow delete: if writesAllowed() && resource.data.uid == request.auth.uid;
+    }
+
+    match /used_sync_codes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create, update: if writesAllowed() && request.resource.data.uid == request.auth.uid;
+      allow delete: if writesAllowed() && resource.data.uid == request.auth.uid;
+    }
+
+    match /sync_requests/{uid} {
+      allow read: if isSelf(uid) || (signedIn() && resource.data.fromUid == request.auth.uid);
+      allow create: if writesAllowed() && request.resource.data.fromUid == request.auth.uid;
+      allow update, delete: if isSelfWriting(uid)
+        || (writesAllowed() && resource.data.fromUid == request.auth.uid);
+    }
+
+    match /groups/{groupId} {
+      allow read: if isGroupMember(groupId);
+      allow create, update: if writesAllowed()
+        && (isGroupMember(groupId) || isGroupMemberAfterWrite(groupId));
+      allow delete: if false;
+
+      match /members/{memberId} {
+        allow read: if isGroupMember(groupId) || isSelf(memberId);
+        allow create: if isSelfWriting(memberId)
+          || (writesAllowed() && isGroupMemberAfterWrite(groupId) && hasPendingInviteFrom(memberId));
+        allow update, delete: if isSelfWriting(memberId);
+
+        match /schedule/{scheduleId} {
+          // Einzelkonten haben nach der Registrierung noch keinen Mitgliedseintrag.
+          // Auch eine leere Liste muss am eigenen persönlichen Pfad lesbar sein.
+          allow read: if (isSelf(memberId) && groupId == request.auth.uid)
+            || isGroupMember(groupId);
+          allow create: if isSelfWriting(memberId)
+            && request.resource.data.userId == request.auth.uid
+            && request.resource.data.syncGroupId == groupId;
+          allow update: if isSelfWriting(memberId)
+            && resource.data.userId == request.auth.uid
+            && request.resource.data.userId == request.auth.uid
+            && request.resource.data.syncGroupId == groupId;
+          allow delete: if isSelfWriting(memberId) && resource.data.userId == request.auth.uid;
+        }
+      }
+
+      // Abstandsbremse für Push-Meldungen. Nur die Cloud Functions arbeiten
+      // damit; kein Client liest oder schreibt sie.
+      match /notification_state/{stateId} {
+        allow read, write: if false;
+      }
+    }
+
+    match /{path=**}/schedule/{scheduleId} {
+      allow read: if signedIn()
+        && resource.data.syncGroupId is string
+        && isGroupMember(resource.data.syncGroupId);
+    }
+
+    // Stapelklammer gegen Doppelmeldungen. Sie enthält Gruppen- und
+    // Nutzerkennungen und geht deshalb keinen Client etwas an.
+    match /notification_batches/{batchId} {
+      allow read, write: if false;
+    }
+
+    // Kopplungscodes und ihre Fehlversuchszählung gehören ausschließlich den
+    // Cloud Functions. Kein Client darf sie lesen oder schreiben.
+    match /wear_pairing_codes/{codeHash} {
+      allow read, write: if false;
+    }
+
+    match /wear_pairing_attempts/{callerHash} {
+      allow read, write: if false;
+    }
+  }
+}

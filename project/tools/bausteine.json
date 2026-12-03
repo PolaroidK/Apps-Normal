@@ -1,0 +1,252 @@
+{
+  "building_blocks": [
+    {
+      "name": "android-geraetetest",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": ".github/workflows/repository-device-check.yml",
+          "sha256": "8683869119f6c70e9777a36fe647499cbd1c256a6ca59f32f9f5f2b93d466dc2"
+        },
+        {
+          "path": "project/tools/run_device_tests.py",
+          "sha256": "eef9d4f304e10483b8cbba259e4b4af8ba9ba9f11379be43a07624325439eed0"
+        }
+      ]
+    },
+    {
+      "name": "android-grundtest",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/gradle/android-grundtest.gradle",
+          "sha256": "824c37b57d9cc2f1c48585426071e4ceacbf56a304b40923000afb961eef07de"
+        },
+        {
+          "path": "project/gradle/funktionstests.gradle",
+          "sha256": "8b24b6bef2e680e4e521c23144cbe310cd900da29d5e071c7679c7523187a1d3"
+        },
+        {
+          "path": "project/tools/android-grundtest/src/test/java/de/solvex/androidtest/AndroidGrundtest.java",
+          "sha256": "3a208ae49fa016b626de4643b5cf6e5c9dd76187a395e7feb9f34c795b169e06"
+        },
+        {
+          "path": "project/tools/android-grundtest/src/test/java/de/solvex/androidtest/Kernaktion.java",
+          "sha256": "b86470923b50851297be92d1565bb55a13580e7d2af980cfc32fcd1e3d3ef1b2"
+        }
+      ]
+    },
+    {
+      "name": "android-release",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/gradle/android-release.gradle",
+          "sha256": "d583afc2935c3a85280d7a4a902d6d042a67d37a95a35bb6a6269c84c8c4da41"
+        },
+        {
+          "path": "project/tools/android-release/Get-SignedRelease.ps1",
+          "sha256": "6dc3b41da6bc02994e3ae3116c753d17d0dd1d0030e892ed0a845053449eacee"
+        },
+        {
+          "path": "project/tools/android-release/archive_diagnostics.py",
+          "sha256": "a5dc214ef1d3851b8c77f7d88cac10b87650af0e72ecdc271f165f2d8c640969"
+        },
+        {
+          "path": "project/tools/android-release/build_signed_release.py",
+          "sha256": "44feaa069ceba5574d2a0b950388e011388e4e2a5f9c313cf9bf6ba545b88f5b"
+        },
+        {
+          "path": "project/tools/android-release/certificate.sha256",
+          "sha256": "7be53d5e6c2649aa33ff3563d9b0e24d1e8a5e04cdbd3b15a78b3443cef1b200"
+        },
+        {
+          "path": "project/tools/android-release/test_signing_password.py",
+          "sha256": "6b3d181107d87d0af697cd85b259138b53474b745daa120904819d06d33ad702"
+        },
+        {
+          "path": "project/tools/android-release/verify_signing_backup.py",
+          "sha256": "563aebbf28fc42b2a347121cf7de9bc552aa7eb551d94faf4d1a9dce4226df7a"
+        }
+      ]
+    },
+    {
+      "name": "android-store-inhalte",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/gradle/android-store-inhalte.gradle",
+          "sha256": "89bb22744d959b47bd0fb2b78981a6f2cf2c36448c88e61f0dc7c6578faf015b"
+        }
+      ]
+    },
+    {
+      "name": "artefaktbereinigung",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/cleanup-artifacts.cjs",
+          "sha256": "20660409dedf6153197def92a3d481745e153ccb9195981cace0cca24a3078cb"
+        },
+        {
+          "path": "project/tools/cleanup-artifacts.test.cjs",
+          "sha256": "421f5562394eb46b85a767f1f41ff770be589f9cc9e468838f199897587f05c0"
+        }
+      ]
+    },
+    {
+      "name": "dotnet-tests",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/dotnet-tests/Test-Stufen.ps1",
+          "sha256": "79514b6ffb79a89ced2837cef99a928c42d2818bf00d1fabe33e10657c5a84f7"
+        },
+        {
+          "path": "project/tools/dotnet-tests/Test-DotnetStufen.ps1",
+          "sha256": "1e14a287e7584af65a831a610eb7360c1bde8ffdcae0e6e8e9c792168acfb44e"
+        }
+      ]
+    },
+    {
+      "name": "kopfbild",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/render-header.mjs",
+          "sha256": "7a57e18974f6815469e9beb5129a2dea3f5eab3301284c9468b77e78d0efe06f"
+        }
+      ]
+    },
+    {
+      "name": "npm-tests",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/test-runner.mjs",
+          "sha256": "41fff33838ef698eaa9e152ad29bf7f21308a638a2237d23bb7c9a29920154ff"
+        },
+        {
+          "path": "project/tools/test-runner.test.mjs",
+          "sha256": "48d1b90957815c01efd7b5e2dbf95c38399f4dcb87f2b7a6fd2f03efeec1491f"
+        },
+        {
+          "path": "project/tools/testing/clock.cjs",
+          "sha256": "669f7863d1c5d4ac9c165f5c5844a4d6226140b0e3b06a84c03a925aae580541"
+        },
+        {
+          "path": "project/tools/testing/clock.test.cjs",
+          "sha256": "95e98e5220ab91e88c13d03c5acc7da9791867ac3969512cbfd92cbf04cca973"
+        },
+        {
+          "path": "project/tools/testing/paths.cjs",
+          "sha256": "12fad79c2ce42942e5d735e3c86d1da1ced9881189acd2e19a339ad95093cef1"
+        },
+        {
+          "path": "project/tools/testing/paths.test.cjs",
+          "sha256": "ef77354d39972fb570aa7c71535da77e127ebd0eff04b9b7c09831bcdaff81f3"
+        },
+        {
+          "path": "project/tools/testing/test-plan.cjs",
+          "sha256": "fd33b1857d58308a1a7c5057f779f43642b76b2da3b9475df6710af2747820b8"
+        },
+        {
+          "path": "project/tools/testing/test-plan.test.cjs",
+          "sha256": "eda2cbf31188f417630a19d4c3408843106077b728f7e720aa4b54bbed481c2a"
+        }
+      ]
+    },
+    {
+      "name": "pruef-workflows",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": ".github/workflows/repository-android-check.yml",
+          "sha256": "37b2b5c90960eb0c159748e63336262d9a85f5e5685983d5e5e86cfa14fef394"
+        },
+        {
+          "path": ".github/workflows/repository-firebase-check.yml",
+          "sha256": "2e6ad04107727c07e3c4831dd2eb61b2f36e856b69f2a006719ee54880ee0b20"
+        },
+        {
+          "path": ".github/workflows/repository-web-check.yml",
+          "sha256": "f8df5e24b35b2a00264e5b1511077ccd3ff2e41d0145d71d0413ecc2073d9928"
+        }
+      ]
+    },
+    {
+      "name": "release-ablage",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/release-ablage/ReleaseAblage.psm1",
+          "sha256": "9b6255c271e98ba6d371c374f27c839a993af9a9d97eb0415000b5dd02baba7d"
+        }
+      ]
+    },
+    {
+      "name": "release-stand",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/release_state.py",
+          "sha256": "d202874ab2da65cb57422d11b4af6096d3f05b3b8aaa48e30f43d5f45390639e"
+        },
+        {
+          "path": "project/tools/test_release_state.py",
+          "sha256": "4f5a697c45164b8f8d603ade4dccb3fa91e953e2662a17b82bbb94bff886e43c"
+        }
+      ]
+    },
+    {
+      "name": "stammpruefung",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/check_repository.py",
+          "sha256": "6fb7528190a16a27015b70a04782fc67176c59d036c2a422942d52a9052f17c0"
+        },
+        {
+          "path": "project/tools/test_check_repository.py",
+          "sha256": "6adf90f29edfd8e19ccadfcde7d2bade981704bac916109d25590a754bb06f73"
+        }
+      ]
+    },
+    {
+      "name": "testauswahl",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/select_tests.py",
+          "sha256": "ed54c684ce62c257d0ce81b3470c8619ef9b92ba3841fa4cdd5eba8b3b40cde0"
+        },
+        {
+          "path": "project/tools/test_select_tests.py",
+          "sha256": "c58db7c2c2943be29e20d3820f5cec9be6b40eecbe0141d8eaa0ed40d7b42c3f"
+        }
+      ]
+    },
+    {
+      "name": "windows-release",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/tools/windows-release/Get-WindowsRelease.ps1",
+          "sha256": "44439102a9dc87b58ed105455fa090870c74b50eb77c0eba2ac761bdc3744b7b"
+        },
+        {
+          "path": "project/tools/windows-release/Test-WindowsInstaller.ps1",
+          "sha256": "b8045baaea4f795858b5232172d7ba794393f73bd872c7d3ad0dba526759df16"
+        },
+        {
+          "path": "project/tools/windows-release/Test-WindowsInstallerProbe.ps1",
+          "sha256": "89b664ab902655d23d768930fee42c9143d5bc1fa70cd63ea0b405e71816c3f7"
+        },
+        {
+          "path": "project/tools/windows-release/Test-WindowsRelease.ps1",
+          "sha256": "2bfaccc5d04955c5b6d69d5a6671504ee29c47763a00c851f115f1c0529a9ab4"
+        }
+      ]
+    }
+  ]
+}

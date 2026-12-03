@@ -1,0 +1,100 @@
+name: PlanSync Firebase prüfen
+# Eigene Jobs mit fachlichem Grund: Die Functions haben eigene Syntax- und Abhängigkeitsprüfungen, die Regeltests
+# brauchen die Functions-Abhängigkeiten; das deckt der gemeinsame Regelablauf
+# repository-firebase-check.yml nicht ab. Browser und Uhr prüft der Release-Weg (Stufe 4).
+on:
+  push:
+    branches: ['**']
+    paths: ['project/plansync/firebase/**', 'project/plansync/web/**', 'project/plansync/contracts/**', 'project/plansync/firebase.json', '.github/workflows/plansync-check-firebase.yml']
+  pull_request:
+    paths: ['project/plansync/firebase/**', 'project/plansync/web/**', 'project/plansync/contracts/**', 'project/plansync/firebase.json', '.github/workflows/plansync-check-firebase.yml']
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  functions:
+    name: Cloud Functions prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: project/plansync/firebase/functions
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: project/plansync/firebase/functions/package-lock.json
+      - name: Abhängigkeiten installieren
+        run: npm ci --engine-strict
+      - name: Syntax und Abhängigkeiten prüfen
+        run: node --check index.js && node --check pairing.js && node --check schichten.js && node --check notifications.js && node --check wear-pairing.js && npm audit --audit-level=low
+      - name: Tests (Stufe 1 und 2)
+        run: npm test
+      - name: Funktionstests (Stufe 3)
+        env:
+          EVENT: ${{ github.event_name }}
+          PUSH_BASE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          case "$EVENT" in
+            pull_request) base="$PR_BASE" ;;
+            push) base="$PUSH_BASE" ;;
+            *) base='' ;;
+          esac
+          TEST_BASIS="${base:-0000000000000000000000000000000000000000}" npm run test:changed
+
+  rules:
+    name: Firestore-Regeln gegen den Emulator prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: project/plansync/firebase/tests
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # Der Firestore-Emulator läuft auf der JVM.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            project/plansync/firebase/functions/package-lock.json
+            project/plansync/firebase/tests/package-lock.json
+      - name: Functions-Abhängigkeiten vorbereiten
+        run: npm ci --prefix ../functions
+      - name: Abhängigkeiten installieren
+        run: npm ci --engine-strict
+      - name: Vollständige Testabhängigkeiten prüfen
+        run: npm audit --audit-level=low
+      - name: Tests (Stufe 1 und 2)
+        run: npm test
+      - name: Funktionstests (Stufe 3)
+        env:
+          EVENT: ${{ github.event_name }}
+          PUSH_BASE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          case "$EVENT" in
+            pull_request) base="$PR_BASE" ;;
+            push) base="$PUSH_BASE" ;;
+            *) base='' ;;
+          esac
+          TEST_BASIS="${base:-0000000000000000000000000000000000000000}" npm run test:changed

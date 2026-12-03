@@ -1,0 +1,279 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return signedIn()
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role
+        : null;
+    }
+
+    // Der Custom Claim wird von der Cloud Function syncAdminClaim aus der Rolle
+    // abgeleitet und spart hier den Dokumentzugriff. Die Rolle in users/{uid}
+    // bleibt als führende Quelle erhalten, damit ein Konto mit noch altem Token
+    // nicht ausgesperrt wird.
+    function isAdmin() {
+      return signedIn() && (request.auth.token.get('admin', false) == true || userRole() == 'admin');
+    }
+
+    function hasAppAccess() {
+      return userRole() in ['admin', 'user'];
+    }
+
+    function maintenanceEnabled() {
+      return exists(/databases/$(database)/documents/system/maintenance)
+        && get(/databases/$(database)/documents/system/maintenance).data.enabled == true;
+    }
+
+    function ownsIncomingApp() {
+      return signedIn() && request.resource.data.ownerUid == request.auth.uid;
+    }
+
+    function keepsAppOwner() {
+      return signedIn()
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.ownerEmail == resource.data.ownerEmail;
+    }
+
+    function validRating() {
+      return signedIn()
+        && request.resource.data.keys().hasOnly([
+          'rating',
+          'userId',
+          'improvementText',
+          'displayName',
+          'email',
+          'updatedAt'
+        ])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.improvementText is string
+        && request.resource.data.improvementText.size() <= 1200
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 80
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // Bereiche mit eingeschränktem Zugang. Ein App-Eintrag trägt in `areaId`
+    // entweder den leeren Text (für alle sichtbar) oder die Kennung eines
+    // Bereichs; sehen darf ihn dann nur, wer für diesen Bereich freigeschaltet
+    // ist. Die Freischaltung steht als Liste in `users/{uid}.areas` und wird von
+    // der Cloud Function syncAppAreaMembers aus den E-Mail-Adressen im
+    // Bereichsdokument abgeleitet.
+    //
+    // Wichtig für Abfragen: Regeln filtern nicht. Ein Client, der `apps` ohne
+    // Einschränkung liest, bekommt einen Fehler statt einer gekürzten Liste.
+    // Nicht-Admins müssen deshalb je Bereich eine eigene Abfrage mit
+    // `where('areaId', '==', …)` stellen, für den offenen Bestand mit dem
+    // leeren Text. Admins verwalten den gesamten Katalog und lesen weiterhin
+    // ohne Einschränkung.
+    function memberAreas() {
+      return signedIn()
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('areas', [])
+        : [];
+    }
+
+    // Für die Bewertungen unterhalb einer App zeigt `resource` auf die Bewertung
+    // selbst, nicht auf den App-Eintrag. Der Bereich muss deshalb am Elterndokument
+    // nachgeschlagen werden – sonst wären die Bewertungen einer gesperrten App
+    // samt E-Mail-Adressen für jedes Konto lesbar, das die Kennung kennt.
+    function appAreaOf(appId) {
+      return get(/databases/$(database)/documents/apps/$(appId)).data.get('areaId', '');
+    }
+
+    function mayReadRatingsOf(appId) {
+      return isAdmin()
+        || (
+          !maintenanceEnabled()
+          &&
+          hasAppAccess()
+          && exists(/databases/$(database)/documents/apps/$(appId))
+          && (appAreaOf(appId) == '' || appAreaOf(appId) in memberAreas())
+        );
+    }
+
+    function mayReadApp() {
+      return isAdmin()
+        || (
+          !maintenanceEnabled()
+          &&
+          hasAppAccess()
+          && (resource.data.areaId == '' || resource.data.areaId in memberAreas())
+        );
+    }
+
+    match /apps/{appId} {
+      allow read: if mayReadApp();
+      allow create: if isAdmin() && ownsIncomingApp();
+      allow update: if isAdmin() && keepsAppOwner();
+      allow delete: if isAdmin();
+
+      match /ratings/{userId} {
+        allow read: if mayReadRatingsOf(appId);
+        allow create, update: if !maintenanceEnabled()
+          && userId == request.auth.uid
+          && validRating();
+        allow delete: if !maintenanceEnabled() && userId == request.auth.uid;
+      }
+    }
+
+    // Verzeichnis der Web-Anwendungen. Zuvor eine fest verdrahtete Liste im
+    // Dashboard, jetzt pflegbar.
+    //
+    // Lesen darf jedes Konto mit Rolle: Das Verzeichnis ist eine Übersicht ohne
+    // vertrauliche Inhalte. Alle Admins dürfen Einträge anlegen, ändern und
+    // löschen. Die ursprünglichen Uploader bleiben dokumentiert.
+    match /webApps/{webAppId} {
+      allow read: if hasAppAccess();
+      allow create: if isAdmin() && ownsIncomingApp();
+      allow update: if isAdmin() && keepsAppOwner();
+      allow delete: if isAdmin();
+    }
+
+    // Windows hat einen eigenen Katalog und eigene Freischaltungen.
+    // Fehlende Zuordnung oder nicht bestätigte Dateifreigabe bleibt gesperrt.
+    match /windowsApps/{windowsAppId} {
+      allow read: if isAdmin() || (
+        !maintenanceEnabled() && hasAppAccess()
+        && resource.data.catalogReady == true
+        && resource.data.areaId != ''
+        && resource.data.areaId in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('windowsAreas', [])
+      );
+      // Änderungen koppeln Dateirechte und Metadaten in den Admin-Callables.
+      allow write: if false;
+    }
+
+    // Dauerhafte interne Altdateiaufträge: ausschließlich für das Backend.
+    match /catalogFileCleanup/{cleanupId} {
+      allow read, write: if false;
+    }
+
+    // Interne Dateizuordnung der Callables: kein direkter Client-Zugriff.
+    match /windowsFiles/{fileId} {
+      allow read, write: if false;
+    }
+
+    match /windowsAreas/{areaId} {
+      // Die Mitgliederlisten anderer Konten werden nicht offengelegt.
+      allow read: if isAdmin();
+      allow create: if isAdmin() && ownsIncomingApp();
+      allow update: if isAdmin() && keepsAppOwner();
+      allow delete: if false; // Callable prüft noch zugeordnete Anwendungen.
+    }
+
+    // Die Bereiche selbst. Lesen darf sie nur ein Admin: Für Nutzer stünde dort
+    // die Mitgliederliste anderer Konten, und die Freischaltung erreicht sie
+    // ohnehin über das eigene Nutzerdokument.
+    //
+    // Wie bei App-Einträgen ist das Ändern hier nicht an den Besitz
+    // gebunden: Ein Bereich ist eine gemeinsame Einrichtung, und wer eine App
+    // hineinhängt, muss auch bestimmen können, wer sie sieht. Wäre die
+    // Mitgliederliste dem Ersteller vorbehalten, hinge jede Freischaltung an
+    // dessen Verfügbarkeit. `ownerUid`/`ownerEmail` bleiben trotzdem
+    // unveränderlich, damit nachvollziehbar bleibt, wer den Bereich angelegt hat.
+    match /appAreas/{areaId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && ownsIncomingApp();
+      allow update: if isAdmin() && keepsAppOwner();
+      allow delete: if isAdmin();
+    }
+
+    // Zentraler Schalter für die Android-App. Der Inhalt ist absichtlich
+    // öffentlich lesbar, damit die Wartungsseite vor der Anmeldung erscheinen
+    // kann. Schreiben dürfen ausschließlich Administratoren.
+    match /system/{configId} {
+      allow read: if configId == 'maintenance';
+      allow create, update: if configId == 'maintenance'
+        && isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'enabled', 'title', 'message', 'expectedEnd', 'allowedAdminHashes', 'updatedAt'
+        ])
+        && request.resource.data.enabled is bool
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 1
+        && request.resource.data.title.size() <= 100
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 1
+        && request.resource.data.message.size() <= 600
+        && request.resource.data.expectedEnd is string
+        && request.resource.data.expectedEnd.size() <= 120
+        && request.resource.data.get('allowedAdminHashes', []) is list
+        && request.resource.data.get('allowedAdminHashes', []).size() <= 50
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // Interne Namen sind getrennt vom eigenen, für Nutzer lesbaren Profil.
+    // Auch der bezeichnete Nutzer darf weder Namen noch Listen lesen.
+    match /adminUserLabels/{userId} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin()
+        && existsAfter(/databases/$(database)/documents/users/$(userId))
+        && request.resource.data.keys().hasOnly(['name', 'updatedAt', 'updatedBy'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if isAdmin() || (signedIn() && userId == request.auth.uid);
+      allow create: if isAdmin()
+        && userId != request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'role'])
+        && request.resource.data.uid == userId
+        && request.resource.data.role in ['admin', 'user'];
+      allow update: if isAdmin()
+        && userId != request.auth.uid
+        && resource.data.role == 'user'
+        && request.resource.data.diff(resource.data).changedKeys().hasOnly(['role'])
+        && request.resource.data.role in ['admin', 'user'];
+
+      // Der Nutzer selbst darf an seinem Dokument genau eine Sache aendern:
+      // vermerken, dass er die Datenschutzerklaerung gelesen hat.
+      //
+      // Die Einschraenkung auf dieses eine Feld ist wesentlich und nicht
+      // uebervorsichtig. Im selben Dokument steht `role`. Eine allgemeine
+      // Erlaubnis der Art "der Besitzer darf sein Dokument schreiben" hiesse,
+      // dass sich jeder Nutzer selbst zum Administrator des Stores macht.
+      //
+      // `affectedKeys` statt `changedKeys`: Es zaehlt, welche Felder der
+      // Schreibvorgang beruehrt, nicht welche sich am Ende unterscheiden. Sonst
+      // liesse sich `role` mitschicken, solange der Wert zufaellig gleich
+      // bliebe -- und der Schutz haengt an einem Zufall.
+      allow update: if signedIn()
+        && userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['privacyVersion'])
+        && request.resource.data.privacyVersion is int
+        && request.resource.data.privacyVersion >= 1;
+
+      allow delete: if false;
+    }
+
+    // Collection-Group-Abfrage über alle Bewertungen. Das Dashboard nutzt sie in
+    // firebaseService.js für die Bewertungsübersicht. Eine verschachtelte Regel
+    // unter /apps/{appId} greift dabei nicht: Für Collection-Group-Abfragen muss
+    // der Pfad mit {path=**} beginnen. Bisher war das nur durch den Catch-all
+    // abgedeckt, der damit die eigentliche Berechtigung verschleierte.
+    match /{path=**}/ratings/{userId} {
+      allow read: if isAdmin();
+    }
+
+    // Kein Catch-all mehr. Zuvor stand hier
+    //   match /{document=**} { allow read, write: if isAdmin(); }
+    // und erteilte Admins Vollzugriff auf jede Collection, auch auf künftige,
+    // die noch keine bewusste Regel haben. Genutzt werden ausschließlich
+    // apps, users und apps/{appId}/ratings; alle drei sind oben geregelt.
+    // Eine neue Collection braucht eine eigene Regel und ist bis dahin gesperrt.
+  }
+}

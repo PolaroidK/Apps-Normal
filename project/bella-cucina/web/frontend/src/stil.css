@@ -1,0 +1,1145 @@
+/* Designsystem der WebApp.
+ *
+ * Farben, Schriften, Abstände und Radien stammen aus der App, nicht aus einem
+ * eigenen Entwurf: die Tokens spiegeln Color.kt, die Schriftdateien sind dieselben
+ * aus android/app/src/main/res/font/. Verbindliche Vorgaben stehen in
+ * project/bella-cucina/docs/DESIGN.md – Abstandsraster 4/8/12/16/24/32/48/64, Radien 12/16/20/28,
+ * Pillenformen nur für Suche, Filter und hervorgehobene Aktionen, Hell- und
+ * Dunkelmodus gleichwertig.
+ */
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/playfair_display_regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/playfair_display_bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins_regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins_medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  /* Markenfarben, identisch zu Color.kt */
+  --canvas: #f7f3ec;
+  --flaeche: #fffdf9;
+  --flaeche-leise: #f3eee5;
+  --tinte: #1f1b16;
+  --primaer: #2b2622;
+  --primaer-dunkel: #14110e;
+  --akzent: #c9b79c;
+  --favorit: #8a3e32;
+  --erfolg: #4caf50;
+  --warnung: #e65100;
+  --tipp-flaeche: #fff3e0;
+
+  --tinte-leise: color-mix(in srgb, var(--tinte) 62%, transparent);
+  --kontur: color-mix(in srgb, var(--akzent) 50%, transparent);
+
+  /* Abstandsraster aus project/bella-cucina/docs/DESIGN.md */
+  --a1: 4px;
+  --a2: 8px;
+  --a3: 12px;
+  --a4: 16px;
+  --a6: 24px;
+  --a8: 32px;
+  --a12: 48px;
+
+  /* Radien aus project/bella-cucina/docs/DESIGN.md */
+  --r-klein: 12px;
+  --r-mittel: 16px;
+  --r-gross: 20px;
+  --r-xl: 28px;
+  --r-pille: 999px;
+
+  color-scheme: light dark;
+  font-family: 'Poppins', system-ui, sans-serif;
+  color: var(--tinte);
+  background: var(--canvas);
+}
+
+/* Dunkelmodus ist eine gleichwertige Oberfläche, keine Abschwächung: Tinte und
+   Fläche tauschen die Rollen, der Akzent bleibt tragend. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #16130f;
+    --flaeche: #201c17;
+    --flaeche-leise: #27221c;
+    --tinte: #f3eee5;
+    --primaer: #e4d6bc;
+    --primaer-dunkel: #f3eee5;
+    --akzent: #8a7a62;
+    --tipp-flaeche: #2a241c;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+button {
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--r-mittel);
+  padding: var(--a3) var(--a6);
+  background: var(--primaer);
+  color: var(--flaeche);
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primaer-dunkel);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  width: 100%;
+  padding: var(--a3) var(--a4);
+  border: 1px solid var(--kontur);
+  border-radius: var(--r-klein);
+  background: var(--flaeche);
+  color: inherit;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--primaer);
+  outline-offset: 2px;
+}
+
+/* ---------- Anmeldung ---------- */
+.anmeldung {
+  max-width: 24rem;
+  margin: 12vh auto;
+  padding: var(--a8);
+  display: grid;
+  gap: var(--a4);
+  background: var(--flaeche);
+  border: 1px solid var(--kontur);
+  border-radius: var(--r-xl);
+}
+
+.anmeldung h1 {
+  margin: 0 0 var(--a2);
+  text-align: center;
+  font-size: 2rem;
+}
+
+.anmeldung label,
+.import-start > label,
+.pruefung > label,
+.dreispalt label {
+  display: grid;
+  gap: var(--a1);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ---------- Rahmen: nutzt die Bildschirmbreite ---------- */
+.app {
+  width: 100%;
+  max-width: 100rem;
+  margin: 0 auto;
+  padding: var(--a6) clamp(var(--a4), 4vw, var(--a12)) var(--a12);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--a4);
+  flex-wrap: wrap;
+  padding-bottom: var(--a4);
+  border-bottom: 1px solid var(--kontur);
+  margin-bottom: var(--a6);
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.kopf-rechts {
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  font-size: 0.875rem;
+  color: var(--tinte-leise);
+}
+
+.kopf-rechts button {
+  padding: var(--a2) var(--a4);
+  background: transparent;
+  color: var(--primaer);
+  border: 1px solid var(--kontur);
+}
+
+.kopf-rechts button:hover {
+  background: var(--flaeche-leise);
+  color: var(--primaer-dunkel);
+}
+
+/* ---------- Reiter als Pillen ---------- */
+.reiter {
+  display: flex;
+  gap: var(--a2);
+  margin-bottom: var(--a6);
+  flex-wrap: wrap;
+}
+
+.reiter button {
+  background: transparent;
+  color: var(--tinte-leise);
+  border: 1px solid var(--kontur);
+  border-radius: var(--r-pille);
+}
+
+.reiter button.aktiv {
+  background: var(--primaer);
+  color: var(--flaeche);
+  border-color: var(--primaer);
+}
+
+/* ---------- Filter ---------- */
+.filter {
+  display: flex;
+  gap: var(--a3);
+  margin-bottom: var(--a4);
+  flex-wrap: wrap;
+}
+
+.filter input[type='search'] {
+  flex: 1 1 16rem;
+  border-radius: var(--r-pille);
+  padding-inline: var(--a6);
+}
+
+.filter select {
+  width: auto;
+  min-width: 12rem;
+  border-radius: var(--r-pille);
+  padding-inline: var(--a4);
+}
+
+.hinweis {
+  color: var(--tinte-leise);
+  font-size: 0.875rem;
+  margin: 0 0 var(--a4);
+}
+
+.fehler,
+.warnung {
+  border-radius: var(--r-klein);
+  padding: var(--a3) var(--a4);
+  margin: 0;
+  font-size: 0.9rem;
+  border: 1px solid;
+}
+
+.fehler {
+  color: var(--favorit);
+  background: color-mix(in srgb, var(--favorit) 10%, var(--flaeche));
+  border-color: color-mix(in srgb, var(--favorit) 32%, transparent);
+}
+
+.warnung {
+  color: var(--warnung);
+  background: var(--tipp-flaeche);
+  border-color: color-mix(in srgb, var(--warnung) 30%, transparent);
+}
+
+/* ---------- Rezeptkacheln: füllen die Breite dynamisch ---------- */
+.liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--a4);
+  align-items: start;
+}
+
+.karte {
+  background: var(--flaeche);
+  border: 1px solid var(--kontur);
+  border-radius: var(--r-gross);
+  overflow: hidden;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.karte:hover {
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--tinte) 14%, transparent);
+  transform: translateY(-2px);
+}
+
+/* Die geöffnete Kachel spannt über alle Spalten – so stehen Zutaten und Schritte
+   nebeneinander, statt das Raster in die Höhe zu ziehen. */
+.karte.offen {
+  grid-column: 1 / -1;
+  transform: none;
+}
+
+.karte-kopf {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  border-radius: 0;
+  font-weight: 400;
+}
+
+.karte-kopf img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--flaeche-leise);
+  display: block;
+}
+
+.karte.offen .karte-kopf {
+  grid-template-columns: minmax(0, 20rem) 1fr;
+  align-items: center;
+  gap: var(--a6);
+}
+
+.karte.offen .karte-kopf img {
+  aspect-ratio: 16 / 10;
+}
+
+.karte-text {
+  padding: var(--a4);
+  display: grid;
+  gap: var(--a1);
+  align-content: start;
+}
+
+.karte-text h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.karte.offen .karte-text h3 {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+.meta,
+.kategorien {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--tinte-leise);
+}
+
+.kategorien {
+  color: var(--primaer);
+  font-weight: 500;
+}
+
+/* ---------- Aufgeklappter Inhalt: mehrspaltig, wenn Platz ist ---------- */
+.karte-inhalt {
+  padding: var(--a6);
+  border-top: 1px solid var(--kontur);
+  display: grid;
+  gap: var(--a6);
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  align-items: start;
+}
+
+.karte-inhalt h4 {
+  margin: 0 0 var(--a3);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinte-leise);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+}
+
+.karte-inhalt h5 {
+  margin: var(--a4) 0 var(--a1);
+  font-size: 0.95rem;
+}
+
+.karte-inhalt ul,
+.karte-inhalt ol {
+  margin: 0;
+  padding-left: var(--a6);
+  line-height: 1.7;
+}
+
+.karte-inhalt ol li {
+  margin-bottom: var(--a3);
+}
+
+.schritt-zutaten {
+  margin: var(--a1) 0 0;
+  font-size: 0.8rem;
+  color: var(--primaer);
+}
+
+.tipps-block {
+  background: var(--tipp-flaeche);
+  border-radius: var(--r-klein);
+  padding: var(--a4);
+}
+
+.tipps-block p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ---------- Ladezustand: Skeletons statt nackter Textzeile ---------- */
+.skelett-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--a4);
+}
+
+.skelett {
+  border: 1px solid var(--kontur);
+  border-radius: var(--r-gross);
+  overflow: hidden;
+  background: var(--flaeche);
+  padding-bottom: var(--a3);
+}
+
+.skelett-bild {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(
+    100deg,
+    var(--flaeche-leise) 30%,
+    color-mix(in srgb, var(--akzent) 28%, var(--flaeche-leise)) 50%,
+    var(--flaeche-leise) 70%
+  );
+  background-size: 200% 100%;
+  animation: schimmern 1.4s ease-in-out infinite;
+}
+
+.skelett-zeile {
+  height: 0.7rem;
+  margin: var(--a3) var(--a4) 0;
+  border-radius: var(--r-pille);
+  background: var(--flaeche-leise);
+}
+
+.skelett-zeile.kurz {
+  width: 45%;
+}
+
+@keyframes schimmern {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skelett-bild {
+    animation: none;
+  }
+
+  .karte,
+  button {
+    transition: none;
+  }
+}
+
+/* ---------- Leerer Zustand ---------- */
+.leer {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--a12) var(--a6);
+  background: var(--flaeche);
+  border: 1px dashed var(--kontur);
+  border-radius: var(--r-gross);
+  color: var(--tinte-leise);
+}
+
+.leer h3 {
+  margin: 0 0 var(--a2);
+  color: var(--tinte);
+}
+
+/* ---------- Importbereich ---------- */
+.import-start,
+.pruefung {
+  display: grid;
+  gap: var(--a4);
+  max-width: 52rem;
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: 500;
+  padding: var(--a2) 0;
+}
+
+details textarea {
+  margin: var(--a2) 0;
+}
+
+fieldset {
+  border: 1px solid var(--kontur);
+  border-radius: var(--r-mittel);
+  padding: var(--a4);
+  margin: 0;
+  display: grid;
+  gap: var(--a3);
+  background: var(--flaeche-leise);
+}
+
+legend {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinte-leise);
+  font-weight: 500;
+  padding: 0 var(--a2);
+}
+
+.zeile {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--a2);
+}
+
+.dreispalt {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--a3);
+}
+
+.kategorie-wahl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--a2);
+}
+
+.ankreuz {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+  font-weight: 400;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.ankreuz input {
+  width: auto;
+  accent-color: var(--primaer);
+}
+
+.neue-kategorie {
+  display: flex;
+  gap: var(--a2);
+  margin-top: var(--a2);
+}
+
+.neue-kategorie input {
+  flex: 1;
+}
+
+.neue-kategorie button {
+  white-space: nowrap;
+}
+
+/* ---------- Rezeptvorschläge ---------- */
+.vorschlag-form {
+  display: grid;
+  gap: var(--a4);
+  background: var(--flaeche);
+  border: 1px solid var(--kontur);
+  border-radius: var(--r-gross);
+  padding: var(--a6);
+  margin-bottom: var(--a6);
+}
+
+.eigene-vorschlaege,
+.sichten {
+  display: grid;
+  gap: var(--a4);
+}
+
+.vorschlag-liste {
+  display: grid;
+  gap: var(--a3);
+}
+
+.vorschlag-karte {
+  background: var(--flaeche);
+  border: 1px solid var(--kontur);
+  border-radius: var(--r-mittel);
+  padding: var(--a4);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--a4);
+  flex-wrap: wrap;
+}
+
+.vorschlag-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: var(--a1);
+}
+
+.vorschlag-info strong {
+  font-size: 1.1rem;
+}
+
+.vorschlag-info a {
+  font-size: 0.85rem;
+  color: var(--primaer);
+  word-break: break-all;
+}
+
+.vorschlag-notiz {
+  margin: var(--a2) 0 0;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  color: var(--tinte-leise);
+}
+
+.status-chip {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: var(--a1) var(--a2);
+  border-radius: var(--r-pille);
+  justify-self: start;
+}
+
+.status-chip.offen {
+  background: var(--flaeche-leise);
+  color: var(--tinte-leise);
+}
+
+.status-chip.erledigt {
+  background: color-mix(in srgb, var(--erfolg) 15%, transparent);
+  color: var(--erfolg);
+}
+
+.status-chip.abgelehnt {
+  background: color-mix(in srgb, var(--favorit) 15%, transparent);
+  color: var(--favorit);
+}
+
+.vorschlag-aktionen {
+  display: flex;
+  gap: var(--a2);
+  flex-wrap: wrap;
+}
+
+.gruppe {
+  display: grid;
+  gap: var(--a2);
+  padding-bottom: var(--a3);
+  border-bottom: 1px dashed var(--kontur);
+}
+
+.schritt {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--a3);
+  align-items: start;
+}
+
+.nummer {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pille);
+  background: var(--primaer);
+  color: var(--flaeche);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.schritt > div {
+  display: grid;
+  gap: var(--a1);
+}
+
+.nebenknopf {
+  background: transparent;
+  color: var(--primaer);
+  border: 1px solid var(--kontur);
+  justify-self: start;
+}
+
+.nebenknopf:hover {
+  background: var(--flaeche);
+  color: var(--primaer-dunkel);
+}
+
+.bildvorschau {
+  max-width: 14rem;
+  border-radius: var(--r-klein);
+  border: 1px solid var(--kontur);
+}
+
+.erfolg {
+  display: grid;
+  gap: var(--a4);
+  justify-items: start;
+  padding: var(--a6);
+  background: color-mix(in srgb, var(--erfolg) 12%, var(--flaeche));
+  border: 1px solid color-mix(in srgb, var(--erfolg) 35%, transparent);
+  border-radius: var(--r-gross);
+}
+
+.erfolg p {
+  margin: 0;
+  font-weight: 500;
+}
+
+@media (max-width: 30rem) {
+  .karte.offen .karte-kopf {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bearbeiten: das Formular braucht die ganze Breite der Kachel, nicht Spalten. */
+.karte-inhalt.einspaltig {
+  grid-template-columns: 1fr;
+}
+
+.bearbeiten-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--a4);
+  flex-wrap: wrap;
+}
+
+.bearbeiten-kopf h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.karte-aktionen {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--a2);
+  padding-top: var(--a4);
+  border-top: 1px solid var(--kontur);
+}
+
+/* Anleitung im Importbereich */
+.anleitung {
+  background: var(--flaeche);
+  border: 1px solid var(--kontur);
+  border-radius: var(--r-mittel);
+  padding: var(--a4) var(--a6);
+}
+
+.anleitung h3 {
+  margin: 0 0 var(--a3);
+  font-size: 1.1rem;
+}
+
+.anleitung ol {
+  margin: 0;
+  padding-left: var(--a6);
+  line-height: 1.7;
+}
+
+.anleitung li {
+  margin-bottom: var(--a2);
+}
+
+.anleitung p {
+  margin: var(--a3) 0 0;
+  font-size: 0.875rem;
+  color: var(--tinte-leise);
+}
+
+/* Löschen: eindeutig als Eingriff erkennbar, ohne Schreierei */
+button.gefahr {
+  background: var(--favorit);
+  color: var(--flaeche);
+}
+
+button.gefahr:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--favorit) 85%, black);
+}
+
+.karte-aktionen {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.karte-aktionen .warnung {
+  flex: 1 1 100%;
+}
+
+/* ---------- Favoritenherz an der Rezeptkachel ---------- */
+.karte-kopfzeile {
+  display: flex;
+  align-items: flex-start;
+}
+
+.karte-kopfzeile .karte-kopf {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Das Herz liegt über dem Bild, damit es das Raster nicht verschiebt. */
+.favorit {
+  position: absolute;
+  margin: var(--a2);
+  padding: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  border-radius: var(--r-pille);
+  background: color-mix(in srgb, var(--flaeche) 88%, transparent);
+  color: var(--tinte-leise);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--kontur);
+}
+
+.karte-kopfzeile {
+  position: relative;
+}
+
+.favorit {
+  inset-inline-end: 0;
+}
+
+.favorit:hover:not(:disabled) {
+  background: var(--flaeche);
+  color: var(--favorit);
+}
+
+.favorit.aktiv {
+  color: var(--favorit);
+  border-color: color-mix(in srgb, var(--favorit) 40%, transparent);
+}
+
+/* Nur für Vorlesehilfen: sichtbarer Text wäre hier doppelt. */
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Kurze Rückmeldung in der Kachel – nicht der große Erfolgsblock des Imports. */
+.meldung {
+  margin: 0;
+  padding: var(--a3) var(--a4);
+  font-size: 0.9rem;
+  border-radius: var(--r-klein);
+  color: color-mix(in srgb, var(--erfolg) 76%, var(--tinte));
+  background: color-mix(in srgb, var(--erfolg) 12%, var(--flaeche));
+  border: 1px solid color-mix(in srgb, var(--erfolg) 32%, transparent);
+}
+
+/* ---------- Kochmodus ---------- */
+.kochmodus {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--a4);
+  padding: var(--a4);
+  max-width: 54rem;
+  margin: 0 auto;
+}
+
+.kochmodus-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--a3);
+  flex-wrap: wrap;
+}
+
+.kochmodus-kopf .hinweis {
+  margin: 0;
+}
+
+.kochmodus-timer {
+  display: flex;
+  align-items: center;
+  gap: var(--a2);
+}
+
+.kochmodus-timer .uhr {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--primaer-dunkel);
+}
+
+.kochmodus-timer label {
+  display: flex;
+  align-items: center;
+  gap: var(--a1);
+  margin: 0;
+}
+
+.kochmodus-timer input {
+  width: 4.5rem;
+  margin: 0;
+  padding: var(--a1) var(--a2);
+}
+
+/* Der Schritt ist zum Lesen aus zwei Metern Abstand gedacht – große Schrift,
+   viel Zeilenabstand, ruhige Fläche. */
+.schritt-karte {
+  background: var(--flaeche);
+  border: 1px solid var(--kontur);
+  border-radius: var(--r-xl);
+  padding: var(--a8);
+  display: grid;
+  gap: var(--a6);
+  align-content: start;
+}
+
+.schritt-marke {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--flaeche);
+  background: var(--primaer);
+  border-radius: var(--r-klein);
+  padding: var(--a1) var(--a3);
+  justify-self: start;
+}
+
+.schritt-text {
+  margin: 0;
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.schritt-zutaten-block {
+  background: color-mix(in srgb, var(--primaer) 10%, var(--flaeche));
+  border-radius: var(--r-mittel);
+  padding: var(--a4) var(--a6);
+}
+
+.schritt-zutaten-block h4 {
+  margin: 0 0 var(--a2);
+  font-size: 0.95rem;
+  color: var(--primaer-dunkel);
+}
+
+.schritt-zutaten-block ul {
+  margin: 0;
+  padding-inline-start: var(--a4);
+  display: grid;
+  gap: var(--a1);
+  font-size: 1.05rem;
+}
+
+.kochmodus-punkte {
+  display: flex;
+  justify-content: center;
+  gap: var(--a2);
+}
+
+.punkt {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pille);
+  background: color-mix(in srgb, var(--akzent) 40%, transparent);
+}
+
+.punkt.aktiv {
+  width: 12px;
+  height: 12px;
+  background: var(--primaer);
+}
+
+.kochmodus-fuss {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--a3);
+}
+
+.kochmodus-fuss button {
+  flex: 1;
+  padding-block: var(--a4);
+}
+
+@media (max-width: 34rem) {
+  .schritt-karte {
+    padding: var(--a4);
+  }
+}
+
+/* ---------- Zutaten einem Schritt zuordnen ---------- */
+/* Anklicken statt abtippen: die Zuordnung muss wörtlich zur Zutatenliste passen,
+   damit der Kochmodus sie wiederfindet. Getippt ging das regelmäßig daneben. */
+.zutatenwahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a1);
+  margin: var(--a2) 0;
+}
+
+.zutatenmarke {
+  font-size: 0.8rem;
+  font-weight: 400;
+  padding: var(--a1) var(--a3);
+  border-radius: var(--r-pille);
+  background: transparent;
+  color: var(--tinte-leise);
+  border: 1px dashed var(--kontur);
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.zutatenmarke:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primaer) 12%, transparent);
+  color: var(--tinte);
+  border-style: solid;
+}
+
+.zutatenmarke.gewaehlt {
+  background: var(--primaer);
+  color: var(--flaeche);
+  border-color: var(--primaer);
+  border-style: solid;
+  font-weight: 500;
+}
+
+/* Mehrfach zugeordnet: kein Fehler, aber der häufigste. Ein Rand statt einer
+   Warnfarbe – wer zweimal Öl braucht, soll sich nicht ermahnt fühlen. */
+.zutatenmarke.gewaehlt.mehrfach {
+  box-shadow: inset 0 0 0 2px var(--warnung);
+}
+
+/* ---------- Zuordnung von der Erkennung prüfen lassen ---------- */
+.zuordnung-pruefen {
+  display: flex;
+  align-items: center;
+  gap: var(--a3);
+  flex-wrap: wrap;
+  margin-bottom: var(--a3);
+}
+
+.zuordnung-pruefen .hinweis {
+  margin: 0;
+  flex: 1 1 18rem;
+}
+
+/* Der Vorschlag wird gezeigt, nicht angewandt: erst auf Klick übernommen. Deshalb
+   sieht er aus wie ein Angebot und nicht wie der neue Zustand. */
+.vorschlag {
+  background: color-mix(in srgb, var(--primaer) 8%, var(--flaeche));
+  border: 1px solid var(--kontur);
+  border-radius: var(--r-mittel);
+  padding: var(--a4);
+  margin-bottom: var(--a4);
+}
+
+.vorschlag h4 {
+  margin: 0 0 var(--a3);
+  font-size: 1rem;
+}
+
+.vorschlag ol {
+  margin: 0 0 var(--a4);
+  padding-inline-start: var(--a6);
+  display: grid;
+  gap: var(--a2);
+}
+
+.vorschlag li.unveraendert {
+  opacity: 0.55;
+}
+
+.schritt-anriss {
+  font-size: 0.85rem;
+  color: var(--tinte-leise);
+}
+
+.vorher-nachher {
+  display: grid;
+  gap: var(--a1);
+  margin-top: var(--a1);
+  font-size: 0.85rem;
+}
+
+/* Rot durchgestrichen weg, grün dazu - ohne Farbe allein zu bedeuten: die
+   Durchstreichung trägt die Aussage auch ohne Farbwahrnehmung. */
+.vorher-nachher .weg {
+  color: var(--favorit);
+  text-decoration: line-through;
+}
+
+.vorher-nachher .hin {
+  color: color-mix(in srgb, var(--erfolg) 78%, var(--tinte));
+  font-weight: 500;
+}
+
+.vorher-nachher .hin::before {
+  content: '→ ';
+  text-decoration: none;
+}
+
+.zutat-uebergabe { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.zutat-uebergabe button { flex-shrink: 0; min-width: 44px; min-height: 44px; }
+
+.portionswahl { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.bild-platzhalter { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; padding: var(--a4); color: var(--tinte-leise); background: var(--flaeche-leise); text-align: center; }
+.offline-speicher { margin: 1rem 0; }

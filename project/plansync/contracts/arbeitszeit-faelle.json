@@ -1,0 +1,94 @@
+{
+  "hinweis": "Gemeinsame Prüffälle für die Arbeitszeitberechnung aus project/plansync/docs/DATENFORMAT.md. Der Kotlin-Test in :core-model und der Node-Test in project/web/ lesen dieselbe Datei. Weichen beide Seiten voneinander ab, schlägt genau eine von ihnen fehl. Abwesenheitsarten (SCHOOL, VACATION, SICK) fehlen bewusst: dort weichen die Seiten heute ab, siehe 'Bekannte Abweichungen' in datenformat.md.",
+  "toleranzStunden": 0.001,
+  "faelle": [
+    {
+      "name": "DB Sicherheit rechnet ohne Pause",
+      "unternehmen": "DB Sicherheit",
+      "typ": "MORNING",
+      "startEpoch": 1751356800,
+      "endEpoch": 1751385600,
+      "erwarteteStunden": 8.0
+    },
+    {
+      "name": "Nachtschicht über Mitternacht zählt voll",
+      "unternehmen": "DB Sicherheit",
+      "typ": "NIGHT",
+      "startEpoch": 1751356800,
+      "endEpoch": 1751392800,
+      "erwarteteStunden": 10.0
+    },
+    {
+      "name": "B&O zieht ab mehr als sechs Stunden 30 Minuten ab",
+      "unternehmen": "B&O Service",
+      "typ": "MORNING",
+      "startEpoch": 1751356800,
+      "endEpoch": 1751387400,
+      "erwarteteStunden": 8.0
+    },
+    {
+      "name": "B&O zieht ab mehr als neun Stunden 45 Minuten ab",
+      "unternehmen": "B&O Service",
+      "typ": "LATE",
+      "startEpoch": 1751356800,
+      "endEpoch": 1751392800,
+      "erwarteteStunden": 9.25
+    },
+    {
+      "name": "B&O unter sechs Stunden ohne Pause",
+      "unternehmen": "B&O Service",
+      "typ": "MIDDLE",
+      "startEpoch": 1751356800,
+      "endEpoch": 1751374800,
+      "erwarteteStunden": 5.0
+    },
+    {
+      "name": "B&O genau sechs Stunden bleibt pausenfrei",
+      "unternehmen": "B&O Service",
+      "typ": "MIDDLE",
+      "startEpoch": 1751356800,
+      "endEpoch": 1751378400,
+      "erwarteteStunden": 6.0
+    },
+    {
+      "name": "B&O sieben Stunden mit halber Stunde Pause",
+      "unternehmen": "B&O Service",
+      "typ": "LATE_2",
+      "startEpoch": 1751356800,
+      "endEpoch": 1751382000,
+      "erwarteteStunden": 6.5
+    },
+    {
+      "name": "B&O genau neun Stunden bleibt bei 30 Minuten",
+      "unternehmen": "B&O Service",
+      "typ": "MORNING_2",
+      "startEpoch": 1751356800,
+      "endEpoch": 1751389200,
+      "erwarteteStunden": 8.5
+    },
+    {
+      "name": "B&O neuneinhalb Stunden mit 45 Minuten Pause",
+      "unternehmen": "B&O Service",
+      "typ": "MORNING_2",
+      "startEpoch": 1751356800,
+      "endEpoch": 1751391000,
+      "erwarteteStunden": 8.75
+    },
+    {
+      "name": "Freier Tag zählt nicht",
+      "unternehmen": "B&O Service",
+      "typ": "FREE",
+      "startEpoch": 1751356800,
+      "endEpoch": 1751356800,
+      "erwarteteStunden": 0.0
+    },
+    {
+      "name": "Freier Tag zählt auch bei DB Sicherheit nicht",
+      "unternehmen": "DB Sicherheit",
+      "typ": "FREE",
+      "startEpoch": 1751356800,
+      "endEpoch": 1751385600,
+      "erwarteteStunden": 0.0
+    }
+  ]
+}

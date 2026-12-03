@@ -1,0 +1,24 @@
+{
+  "name": "Solvex Appstore",
+  "short_name": "Solvex",
+  "description": "Privater Appstore für eigene Android-Apps.",
+  "start_url": "/login",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/favicon-128.png?v=8",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/solvex-icon.png?v=8",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

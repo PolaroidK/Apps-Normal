@@ -1,0 +1,14 @@
+{
+  "format": "WEBP_LOSSY",
+  "quality": 90,
+  "synthetic_media": true,
+  "emulator_api": "35",
+  "emulator_image": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+  "ui_sha256": "ae7007f775d2eb4c917a5533abb43d544ed3b1fe5be74851672b66343cce8463",
+  "files": {
+    "01_start.webp": "3b2c86ea78fb98ca894c670e03851bf9a2541272122786c57a2d42054aa04cb8",
+    "02_downloads.webp": "731b15d1fa441b58d059bd2ca2c64450100ff40781e5b5e4a71bc0b8e7cb06e8",
+    "03_player.webp": "5d1e43a6d8eb373603081d4dd514e587c08fc5dfd420001934cead2d65523ffe",
+    "04_foto.webp": "9a7110e17f392c86d6dcd1fc32ed19df69f8fccfe25fa7acbf1c5ae1d6a58cab"
+  }
+}

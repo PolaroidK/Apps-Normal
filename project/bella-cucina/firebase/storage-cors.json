@@ -1,0 +1,8 @@
+[
+  {
+    "origin": ["https://rezeptapp-37253.web.app", "https://rezeptapp-37253.firebaseapp.com", "http://localhost:5173", "http://127.0.0.1:4173"],
+    "method": ["GET", "HEAD"],
+    "responseHeader": ["Content-Type", "Content-Length"],
+    "maxAgeSeconds": 3600
+  }
+]

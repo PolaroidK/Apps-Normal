@@ -1,0 +1,28 @@
+{
+  "produkt": "PlanSync",
+  "paket": "de.solvex.plansync",
+  "gradleTasks": [
+    ":app:assembleRelease",
+    ":wear:assembleRelease"
+  ],
+  "apks": [
+    {
+      "art": "App",
+      "modul": "app",
+      "datei": "PlanSync_{version}_APP.apk",
+      "assets": [
+        "assets/changelog.txt",
+        "assets/store-icon.png",
+        "assets/store-description.txt"
+      ]
+    },
+    {
+      "art": "Watch",
+      "modul": "wear",
+      "datei": "PlanSync_{version}_WATCH.apk",
+      "assets": [
+        "assets/store-icon.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+name: PlanSync prüfen
+on:
+  push:
+    branches: ['**']
+    paths: ['project/plansync/**', 'project/gradle/**', 'project/tools/android-grundtest/**', '.github/workflows/plansync-check.yml', '.github/workflows/repository-android-check.yml']
+  pull_request:
+    paths: ['project/plansync/**', 'project/gradle/**', 'project/tools/android-grundtest/**', '.github/workflows/plansync-check.yml', '.github/workflows/repository-android-check.yml']
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    uses: ./.github/workflows/repository-android-check.yml
+    with:
+      area: plansync
+      android-platform: android-37.0
+      build-tools: 37.0.0
+      tasks: :app:testDebugUnitTest :app:lintDebug :wear:testDebugUnitTest :wear:lintDebug :core-model:testDebugUnitTest :app:assembleDebug :wear:assembleDebug

@@ -1,0 +1,150 @@
+rules_version = '2';
+
+// Sicherheitsregeln für Bella Cucina.
+//
+// Diese Datei ist die verbindliche Fassung der Regeln. Sie wird versioniert, weil
+// die Regeln zuvor ausschließlich in der Firebase Console lagen und damit weder
+// nachvollziehbar noch wiederherstellbar waren.
+//
+// Geprüft werden sie durch `project/bella-cucina/firebase/tests/firestore.test.ts` gegen den Emulator:
+//   npm --prefix project/bella-cucina/firebase/tests test
+// Jede Änderung hier braucht dort einen Test – besonders für das, was verboten
+// bleiben muss.
+//
+// Veröffentlichen:
+//   firebase deploy --config project/bella-cucina/firebase.json --only firestore:rules --project rezeptapp-37253
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function angemeldet() {
+      return request.auth != null;
+    }
+
+    /**
+     * Prüft, ob das anfragende Konto Schreibrechte auf den Bestand hat.
+     */
+    function istImporteur() {
+      return angemeldet() && request.auth.uid in [
+        'OHKvBQmTHxaUBImcnjbOZCUbL172'
+      ];
+    }
+
+    /**
+     * Der Haushalt des anfragenden Kontos.
+     *
+     * Steht als Feld `haushaltId` im Kontodokument. Ist keines gesetzt, gilt die
+     * eigene uid – dann ist das Konto sein eigener Haushalt. `exists` davor, weil
+     * `get` auf ein fehlendes Dokument die ganze Auswertung abbrechen lässt.
+     */
+    function meinHaushalt() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid))
+            .data.get('haushaltId', request.auth.uid)
+        : request.auth.uid;
+    }
+
+    // Rezepte: alle können lesen (auch ohne Anmeldung); schreiben darf nur der Importeur.
+    match /rezepte/{rezept} {
+      allow read: if true;
+      allow write: if istImporteur();
+    }
+
+    // Eigene Kategorien: alle können lesen; schreiben nur der Importeur.
+    match /kategorien/eigene {
+      allow read: if true;
+      allow write: if istImporteur();
+    }
+
+    // Rezeptvorschläge: jedes Konto kann Vorschläge einreichen; der Importeur
+    // sichtet sie.
+    match /vorschlaege/{vorschlag} {
+      // Der Importeur liest alles; andere nur ihre eigenen Vorschläge.
+      allow read: if istImporteur()
+        || (angemeldet() && resource.data.vorgeschlagenVon == request.auth.uid);
+
+      // Jeder kann einen Vorschlag einreichen, aber nur unter eigenem Namen
+      // und mit Status "offen".
+      allow create: if angemeldet()
+        && request.resource.data.vorgeschlagenVon == request.auth.uid
+        && request.resource.data.status == "offen";
+
+      // Den Status darf nur der Importeur ändern.
+      allow update: if istImporteur();
+
+      // Löschen darf der Importeur zum Aufräumen – oder der Ersteller selbst,
+      // solange sein Vorschlag noch nicht bearbeitet wurde.
+      allow delete: if istImporteur()
+        || (angemeldet() && resource.data.vorgeschlagenVon == request.auth.uid
+            && resource.data.status == "offen");
+    }
+
+    // Nutzerdaten und Unterkollektionen: nur das eigene Konto. Darunter liegen der
+    // Anzeigename, die Haushaltszuordnung, die gesicherten Favoriten und die
+    // persönliche Einkaufsliste.
+    function gueltigerHaushaltswechsel(userId) {
+      let ziel = request.resource.data.get('haushaltId', userId);
+      let vorher = exists(/databases/$(database)/documents/users/$(userId))
+        ? get(/databases/$(database)/documents/users/$(userId)).data.get('haushaltId', userId)
+        : userId;
+      let code = request.resource.data.get('haushaltCode', '');
+      return ziel == userId || ziel == vorher
+        || (code is string && code.size() == 6
+          && exists(/databases/$(database)/documents/sync_codes/$(code))
+          && get(/databases/$(database)/documents/sync_codes/$(code)).data.haushaltId == ziel
+          && get(/databases/$(database)/documents/sync_codes/$(code)).data.createdAt <= request.time
+          && get(/databases/$(database)/documents/sync_codes/$(code)).data.createdAt > request.time - duration.value(15, 'm')
+          && !existsAfter(/databases/$(database)/documents/sync_codes/$(code)));
+    }
+
+    match /users/{userId} {
+      allow read, delete: if angemeldet() && request.auth.uid == userId;
+      // Der eigene Profilzugriff darf keine fremden Haushaltsrechte erzeugen.
+      allow create, update: if angemeldet() && request.auth.uid == userId
+        && gueltigerHaushaltswechsel(userId);
+      match /{collection}/{document=**} {
+        allow read, write: if angemeldet() && request.auth.uid == userId;
+      }
+    }
+
+    // Gemeinsame Favoriten und historische Einkaufslisten eines Haushalts.
+    //
+    // Zugriff hat, wessen Kontodokument auf diesen Haushalt zeigt – und der, dessen
+    // uid die Haushalts-ID ist (er hat den Haushalt angelegt und trägt sich selbst
+    // nicht ein).
+    //
+    // Vorher stand hier `haushaltId.contains(request.auth.uid)`. Diese Funktion gibt
+    // es für Zeichenketten nicht; die Auswertung brach mit einem Fehler ab und der
+    // Zugriff wurde verweigert. Aufgefallen ist es nie, weil der davorstehende
+    // Vergleich `haushaltId == request.auth.uid` für den Ersteller wahr ist und die
+    // Oder-Verknüpfung dann nicht weiter auswertet. Für jedes beigetretene Konto
+    // war die gemeinsame Liste damit unerreichbar – ohne sichtbare Fehlermeldung,
+    // weil der Abgleich im Hintergrund läuft.
+    match /haushalte/{haushaltId}/{document=**} {
+      allow read, write: if angemeldet()
+        && (haushaltId == request.auth.uid || meinHaushalt() == haushaltId);
+    }
+
+    // Sync-Codes für den Haushaltsbeitritt: sechsstellig, zum Abtippen gedacht,
+    // werden beim Beitritt gelöscht.
+    match /sync_codes/{code} {
+      // Gezielt abrufen darf jedes angemeldete Konto – das ist der Beitritt selbst.
+      // Auflisten dagegen nicht: sonst könnte jeder alle offenen Codes einsammeln
+      // und sich in einen beliebigen fremden Haushalt einladen.
+      allow get: if angemeldet();
+      allow list: if false;
+
+      // Ein Code darf nur auf den eigenen Haushalt zeigen. Ohne diese Prüfung
+      // könnte jemand einen Code mit fremder Haushalts-ID anlegen, ihn selbst
+      // einlösen und säße in einer fremden Einkaufsliste.
+      allow create: if angemeldet()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.haushaltId in [request.auth.uid, meinHaushalt()];
+
+      // Löschen bleibt offen, weil der Beitretende den verbrauchten Code entfernt
+      // und dabei nicht sein Ersteller ist. Ein gelöschter fremder Code ist ein
+      // Ärgernis, kein Datenabfluss.
+      allow delete: if angemeldet();
+      allow update: if false;
+    }
+  }
+}

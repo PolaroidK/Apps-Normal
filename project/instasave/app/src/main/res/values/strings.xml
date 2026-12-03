@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InstaSave</string>
+    <string name="home">Startseite</string>
+    <string name="downloads">Downloads</string>
+    <string name="link_hint">Link hier einfügen</string>
+    <string name="paste">Einfügen</string>
+    <string name="download">Herunterladen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="how_to">So funktioniert’s</string>
+    <string name="working">Medien werden gesucht …</string>
+    <string name="empty_clipboard">Die Zwischenablage enthält keinen Text.</string>
+    <string name="invalid_link">Bitte füge einen gültigen Instagram- oder Facebook-Video-Link ein.</string>
+    <string name="no_media">Keine herunterladbaren Medien gefunden. Der Beitrag muss öffentlich und ohne Anmeldung zugänglich sein. Prüfe deine Verbindung und den Link oder versuche es später erneut.</string>
+    <plurals name="queued">
+        <item quantity="one">%1$d Datei zum Herunterladen hinzugefügt.</item>
+        <item quantity="other">%1$d Dateien zum Herunterladen hinzugefügt.</item>
+    </plurals>
+    <string name="empty_title">Deine Downloads warten auf dich.</string>
+    <string name="empty_downloads">Sobald du etwas herunterlädst, findest du es hier.</string>
+    <string name="share">Teilen</string>
+    <string name="remove">Entfernen</string>
+    <string name="remove_title">Download entfernen?</string>
+    <string name="remove_message">Die Datei wird vom Gerät gelöscht. Ein laufender Download wird abgebrochen.</string>
+    <string name="waiting">Wartet auf Download …</string>
+    <string name="paused">Download pausiert</string>
+    <string name="failed">Download fehlgeschlagen</string>
+    <string name="complete">Gespeichert</string>
+    <string name="progress_unknown">Wird heruntergeladen …</string>
+    <string name="no_viewer">Keine passende App zum Öffnen gefunden.</string>
+    <string name="download_error">Download konnte nicht gestartet werden.</string>
+    <string name="cancelled">Suche abgebrochen.</string>
+    <string name="history_error">Downloads konnten nicht geladen werden.</string>
+    <string name="media_video">Instagram-Video</string>
+    <string name="media_photo">Instagram-Foto</string>
+    <string name="facebook_video">Facebook-Reel</string>
+    <string name="collection_title">Deine Sammlung</string>
+    <string name="collection_hint">Deine Lieblingsmomente. Jederzeit bei dir.</string>
+    <plurals name="saved_count">
+        <item quantity="one">%1$d gespeicherter Moment</item>
+        <item quantity="other">%1$d gespeicherte Momente</item>
+    </plurals>
+    <string name="play_video">Video abspielen</string>
+    <string name="pause_video">Video pausieren</string>
+    <string name="video_position">Wiedergabeposition</string>
+    <string name="player_clock">%1$s / %2$s</string>
+    <string name="download_metadata">%1$s · %2$s · %3$s</string>
+    <string name="playback_error">Dieses Video lässt sich hier nicht abspielen. Versuche es über „Extern öffnen“.</string>
+    <string name="file_missing">Datei nicht mehr vorhanden</string>
+    <string name="open_external">Extern öffnen</string>
+    <string name="link_label">DEIN LINK</string>
+    <string name="home_heading">Zum Behalten schön.</string>
+    <string name="home_intro">Instagram-Momente und Facebook-Reels – vom Link in deine Sammlung.</string>
+    <string name="step_copy">Einen öffentlichen Link kopieren.</string>
+    <string name="step_save">Einfügen und herunterladen.</string>
+    <string name="step_enjoy">In deiner Sammlung ansehen und teilen.</string>
+    <string name="today">Heute</string>
+    <string name="size_unknown">Größe noch offen</string>
+    <string name="tile_metadata">%1$s · %2$s</string>
+    <string name="close_preview">Zurück zur Sammlung</string>
+    <string name="view_media_description">%1$s ansehen. %2$s. %3$s</string>
+</resources>

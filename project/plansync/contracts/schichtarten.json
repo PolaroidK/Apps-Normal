@@ -1,0 +1,36 @@
+{
+  "hinweis": "Maschinenlesbarer Teil des Vertrags aus project/plansync/docs/DATENFORMAT.md. Diese Liste ist die einzige Wahrheit für Schicht-IDs und ihre Bezeichnungen. Android (:core-model ShiftType), die WebApp (project/web/src/shift-config.js) und die Cloud Functions (project/firebase/functions/index.js) werden in ihren Tests dagegen geprüft. Wer hier etwas ändert, ändert alle drei Seiten im selben Pull Request.",
+  "typen": [
+    {"id": "MORNING", "bezeichnung": "Früh"},
+    {"id": "MORNING_2", "bezeichnung": "Früh 2"},
+    {"id": "MORNING_3", "bezeichnung": "Früh 3"},
+    {"id": "MORNING_4", "bezeichnung": "Früh 4"},
+    {"id": "MIDDLE", "bezeichnung": "Mittel"},
+    {"id": "MIDDLE_2", "bezeichnung": "Mittel 2"},
+    {"id": "LATE", "bezeichnung": "Spät"},
+    {"id": "LATE_2", "bezeichnung": "Spät 2"},
+    {"id": "LATE_3", "bezeichnung": "Spät 3"},
+    {"id": "NIGHT", "bezeichnung": "Nacht"},
+    {"id": "DISPO", "bezeichnung": "Dispo"},
+    {"id": "EMERGENCY", "bezeichnung": "Notdienst"},
+    {"id": "SCHOOL", "bezeichnung": "Berufsschule"},
+    {"id": "FREE", "bezeichnung": "Frei"},
+    {"id": "VACATION", "bezeichnung": "Urlaub"},
+    {"id": "SICK", "bezeichnung": "Krank"},
+    {"id": "CUSTOM", "bezeichnung": "Eigener Text"}
+  ],
+  "auswahlkennungen": {
+    "hinweis": "Die WebApp bietet zwei Auswahleinträge an, die auf den Typ CUSTOM abgebildet werden. Sie sind keine eigenen Schichtarten und werden nie nach Firestore geschrieben.",
+    "CUSTOM_TEXT": "CUSTOM",
+    "ADDITIONAL": "CUSTOM"
+  },
+  "unternehmensbezeichnungen": {
+    "hinweis": "B&O nummeriert die Frühschichten nach Beginn: 06:00, 06:30, 07:00, 08:00. Die IDs bleiben stabil; bei einer neuen frühesten Schicht rücken die Bezeichnungen der bestehenden nach hinten.",
+    "B&O Service": {
+      "MORNING_4": "Früh",
+      "MORNING_3": "Früh 2",
+      "MORNING": "Früh 3",
+      "MORNING_2": "Früh 4"
+    }
+  }
+}

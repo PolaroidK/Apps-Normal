@@ -1,0 +1,16 @@
+name = "bella-cucina-import"
+main = "src/index.ts"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Öffentliche Konfiguration. Geheimnisse gehören NICHT hierher, sondern in
+# Wrangler-Secrets (siehe project/bella-cucina/docs/WEB.md): ANTHROPIC_API_KEY und ERLAUBTE_UIDS.
+[vars]
+FIREBASE_PROJEKT_ID = "rezeptapp-37253"
+
+# Erlaubte Herkünfte der WebApp für CORS, kommagetrennt: die veröffentlichte
+# Adresse und die lokale Entwicklung. Die Android-App braucht CORS nicht.
+ERLAUBTE_HERKUNFT = "https://rezeptapp-37253.web.app,https://rezeptapp-37253.firebaseapp.com,http://localhost:5173"
+
+[observability]
+enabled = true

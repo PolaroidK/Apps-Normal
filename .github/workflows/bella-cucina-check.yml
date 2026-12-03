@@ -1,0 +1,48 @@
+name: Bella Cucina prüfen
+on:
+  push:
+    branches: ['**']
+    paths: ['project/bella-cucina/**', 'project/gradle/**', 'project/tools/android-grundtest/**', '.github/workflows/bella-cucina-check.yml', '.github/workflows/repository-android-check.yml', '.github/workflows/repository-firebase-check.yml', '.github/workflows/repository-web-check.yml']
+  pull_request:
+    paths: ['project/bella-cucina/**', 'project/gradle/**', 'project/tools/android-grundtest/**', '.github/workflows/bella-cucina-check.yml', '.github/workflows/repository-android-check.yml', '.github/workflows/repository-firebase-check.yml', '.github/workflows/repository-web-check.yml']
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    uses: ./.github/workflows/repository-android-check.yml
+    with:
+      area: bella-cucina
+      android-platform: android-37.0
+      build-tools: 37.0.0
+  firebase:
+    uses: ./.github/workflows/repository-firebase-check.yml
+    with:
+      area: bella-cucina
+  web:
+    uses: ./.github/workflows/repository-web-check.yml
+    with:
+      area: bella-cucina
+      directory: web/frontend
+  worker:
+    uses: ./.github/workflows/repository-web-check.yml
+    with:
+      area: bella-cucina
+      directory: web/worker
+  werkzeuge:
+    name: Werkzeuge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Rezeptimport testen
+        run: python -B -m unittest discover -s project/bella-cucina/tools/rezept-import -p 'test_*.py'

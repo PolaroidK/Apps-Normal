@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "einheiten": {
+    "mengen": [
+      "app/src/main/java/de/solvex/bellacucina/data/Mengenangabe.kt",
+      "app/src/main/java/de/solvex/bellacucina/data/Portionsrechner.kt",
+      "app/src/test/resources/mengenarten-faelle.json",
+      "app/src/test/java/de/solvex/bellacucina/funktionen/mengen/**",
+      "web/frontend/src/portionen.ts",
+      "web/frontend/src/rezepte.ts",
+      "web/frontend/tests/funktionen/mengen/**"
+    ],
+    "kategorien": [
+      "app/src/main/java/de/solvex/bellacucina/data/Kategoriezuordnung.kt",
+      "app/src/test/java/de/solvex/bellacucina/funktionen/kategorien/**"
+    ],
+    "kochtimer": [
+      "app/src/main/java/de/solvex/bellacucina/data/KochTimerRepository.kt",
+      "app/src/main/java/de/solvex/bellacucina/data/lokal/AndroidKochTimer.kt",
+      "app/src/test/java/de/solvex/bellacucina/funktionen/kochtimer/**",
+      "web/frontend/src/kochzeit.ts",
+      "web/frontend/tests/funktionen/kochtimer/**"
+    ],
+    "korbi": [
+      "app/src/main/java/de/solvex/bellacucina/data/KorbiUebergabe.kt",
+      "app/src/main/java/de/solvex/bellacucina/ui/navigation/KorbiImportContract.kt",
+      "app/src/main/java/de/solvex/bellacucina/ui/navigation/KorbiUebergabeAktion.kt",
+      "app/src/test/java/de/solvex/bellacucina/funktionen/korbi/**",
+      "web/frontend/src/korbi.ts",
+      "web/frontend/tests/funktionen/korbi/**"
+    ],
+    "navigation": [
+      "app/src/main/java/de/solvex/bellacucina/ui/navigation/Navigationsverlauf.kt",
+      "app/src/test/java/de/solvex/bellacucina/funktionen/navigation/**"
+    ],
+    "rezeptdetail": [
+      "app/src/main/java/de/solvex/bellacucina/ui/viewmodels/RecipeDetailViewModel.kt",
+      "app/src/main/java/de/solvex/bellacucina/data/FavoritenZugriff.kt",
+      "app/src/test/java/de/solvex/bellacucina/funktionen/rezeptdetail/**"
+    ],
+    "rezeptimport": [
+      "app/src/main/java/de/solvex/bellacucina/ui/viewmodels/RezeptImportViewModel.kt",
+      "app/src/main/java/de/solvex/bellacucina/data/ImportRepository.kt",
+      "app/src/main/java/de/solvex/bellacucina/data/RezeptImportDaten.kt",
+      "app/src/test/java/de/solvex/bellacucina/funktionen/rezeptimport/**",
+      "web/shared/rezept-schema.ts",
+      "web/worker/src/**",
+      "web/frontend/tests/funktionen/rezeptimport/**",
+      "web/worker/tests/funktionen/rezeptimport/**"
+    ],
+    "zutatenabgleich": [
+      "app/src/main/java/de/solvex/bellacucina/util/StepIngredientMatcher.kt",
+      "app/src/test/java/de/solvex/bellacucina/funktionen/zutatenabgleich/**"
+    ],
+    "offline": [
+      "web/frontend/src/lokaler-bestand.ts",
+      "web/frontend/tests/funktionen/offline/**"
+    ],
+    "regeln": [
+      "firebase/firestore.rules",
+      "firebase/storage.rules",
+      "firebase/tests/tests/funktionen/regeln/**"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md"
+  ]
+}

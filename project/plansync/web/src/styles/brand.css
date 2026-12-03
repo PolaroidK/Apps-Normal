@@ -1,0 +1,53 @@
+/* Flache Web-Marke mit kompaktem Schriftzug und skalierbarem Dienstplanzeichen. */
+.brand {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--text);
+}
+
+.brand-symbol {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  color: var(--accent-text);
+}
+
+.brand-text {
+  display: grid;
+  min-width: 0;
+  gap: 0.375rem;
+}
+
+.brand-name {
+  font-size: 1.55rem;
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.brand-name span {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.brand-tagline {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@media (min-width: 1100px) and (max-height: 800px) {
+  .dashboard-header .brand-symbol {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .dashboard-header .brand-name {
+    font-size: 1.25rem;
+  }
+}

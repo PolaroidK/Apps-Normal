@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "einheiten": {
+    "logo": [
+      "app/src/main/java/de/solvex/plansync/data/LogoCrop.kt",
+      "app/src/main/java/de/solvex/plansync/data/CompanyLogoImage.kt",
+      "app/src/test/java/de/solvex/plansync/funktionen/logo/**"
+    ],
+    "partner": [
+      "app/src/main/java/de/solvex/plansync/domain/PartnerLinkPolicy.kt",
+      "app/src/test/java/de/solvex/plansync/funktionen/partner/**",
+      "web/src/partner-link-utils.js",
+      "web/src/data/scheduleSubscription.js",
+      "firebase/firestore.rules",
+      "web/tests/funktionen/partner/**",
+      "firebase/tests/tests/funktionen/partner/**"
+    ],
+    "zusammenfassung": [
+      "app/src/main/java/de/solvex/plansync/domain/ScheduleSummary.kt",
+      "app/src/test/java/de/solvex/plansync/funktionen/zusammenfassung/**",
+      "web/src/summary-utils.js",
+      "web/tests/funktionen/zusammenfassung/**"
+    ],
+    "kalender": [
+      "app/src/main/java/de/solvex/plansync/ui/screens/main/CalendarNavigation.kt",
+      "app/src/main/java/de/solvex/plansync/ui/screens/main/CalendarPosition.kt",
+      "app/src/test/java/de/solvex/plansync/funktionen/kalender/**",
+      "web/src/date-utils.js",
+      "web/tests/funktionen/kalender/**"
+    ],
+    "farben": [
+      "app/src/main/java/de/solvex/plansync/ui/theme/Palette.kt",
+      "core/model/src/main/kotlin/de/solvex/plansync/data/Shift.kt",
+      "app/src/test/java/de/solvex/plansync/funktionen/farben/**",
+      "core/model/src/test/kotlin/de/solvex/plansync/funktionen/farben/**"
+    ],
+    "feiertage": [
+      "app/src/main/java/de/solvex/plansync/util/Holidays.kt",
+      "core/model/src/main/kotlin/de/solvex/plansync/data/GermanHolidays.kt",
+      "app/src/test/java/de/solvex/plansync/funktionen/feiertage/**"
+    ],
+    "freietage": [
+      "app/src/main/java/de/solvex/plansync/util/SharedFreeDay.kt",
+      "app/src/test/java/de/solvex/plansync/funktionen/freietage/**"
+    ],
+    "urlaub": [
+      "app/src/main/java/de/solvex/plansync/util/VacationMath.kt",
+      "app/src/test/java/de/solvex/plansync/funktionen/urlaub/**"
+    ],
+    "schichten": [
+      "core/model/src/main/kotlin/de/solvex/plansync/data/Shift.kt",
+      "core/model/src/main/kotlin/de/solvex/plansync/data/ShiftDefaults.kt",
+      "core/model/src/test/kotlin/de/solvex/plansync/funktionen/schichten/**",
+      "web/src/shift-config.js",
+      "web/src/schedule-utils.js",
+      "web/src/company-utils.js",
+      "contracts/schichtarten.json",
+      "firebase/functions/schichten.js",
+      "web/tests/funktionen/schichten/**",
+      "firebase/functions/tests/funktionen/schichten/**"
+    ],
+    "arbeitszeit": [
+      "core/model/src/main/kotlin/de/solvex/plansync/data/WorkTimeRule.kt",
+      "contracts/arbeitszeit-faelle.json",
+      "core/model/src/test/kotlin/de/solvex/plansync/funktionen/arbeitszeit/**",
+      "web/src/work-time-utils.js",
+      "web/tests/funktionen/arbeitszeit/**"
+    ],
+    "zeit": [
+      "core/model/src/main/kotlin/de/solvex/plansync/util/PlanSyncTime.kt",
+      "core/model/src/test/kotlin/de/solvex/plansync/funktionen/zeit/**"
+    ],
+    "uhrkachel": [
+      "wear/src/main/java/de/solvex/plansync/widget/**",
+      "wear/src/main/java/de/solvex/plansync/tile/**",
+      "wear/src/test/java/de/solvex/plansync/funktionen/uhrkachel/**"
+    ],
+    "bereitstellung": [
+      "web/scripts/deploy-hosting.mjs",
+      "web/tests/funktionen/bereitstellung/**"
+    ],
+    "fehlermeldungen": [
+      "web/src/error-utils.js",
+      "web/tests/funktionen/fehlermeldungen/**"
+    ],
+    "kopplung": [
+      "firebase/functions/pairing.js",
+      "firebase/functions/wear-pairing.js",
+      "firebase/functions/index.js",
+      "firebase/functions/tests/funktionen/kopplung/**",
+      "firebase/tests/tests/funktionen/kopplung/**"
+    ],
+    "regeln": [
+      "firebase/firestore.rules",
+      "firebase/firestore.indexes.json",
+      "firebase/tests/tests/funktionen/regeln/**"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md"
+  ]
+}

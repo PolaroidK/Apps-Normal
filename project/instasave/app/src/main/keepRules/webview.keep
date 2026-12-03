@@ -1,0 +1,4 @@
+# JavaScript ruft diese Methode über ihren Namen auf; die übrige App bleibt optimierbar.
+-keepclassmembers,allowoptimization class de.solvex.instasave.parse.ParserEngine$HttpBridge {
+    @android.webkit.JavascriptInterface public <methods>;
+}

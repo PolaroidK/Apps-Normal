@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "einheiten": {
+    "medientypen": [
+      "app/src/main/java/de/solvex/instasave/download/MediaTypes.java",
+      "app/src/test/java/de/solvex/instasave/funktionen/medientypen/**"
+    ],
+    "linkpruefung": [
+      "app/src/main/java/de/solvex/instasave/parse/UrlPolicy.java",
+      "app/src/main/java/de/solvex/instasave/parse/MediaPlatform.java",
+      "app/src/test/java/de/solvex/instasave/funktionen/linkpruefung/**"
+    ],
+    "parser": [
+      "app/src/main/assets/parsers/**",
+      "tests/funktionen/parser/**"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md"
+  ]
+}

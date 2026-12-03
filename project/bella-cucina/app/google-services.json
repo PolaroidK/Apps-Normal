@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "141712072241",
+    "project_id": "rezeptapp-37253",
+    "storage_bucket": "rezeptapp-37253.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:141712072241:android:c5ad77dfd176ab22c7ff10",
+        "android_client_info": {
+          "package_name": "de.solvex.bellacucina"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqNc6KvcXEMJV_kys9lGNLWWxT6BA8H9E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

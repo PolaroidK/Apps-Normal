@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Ab Android 17 erreichen Apps die lokalen Firebase-Emulatoren (10.0.2.2) nur mit
+         dieser Berechtigung; sie gilt nur für Debug- und Gerätetest-Builds. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <application android:networkSecurityConfig="@xml/debug_network_security">
+        <!-- Die leere Compose-Test-Activity behält ihren vom Test gesetzten Inhalt
+             beim Drehen für Store-Aufnahmen. Die echte App-Activity bleibt unverändert. -->
+        <activity android:name="androidx.activity.ComponentActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
+        <activity android:name="de.solvex.plansync.preview.CompanyPreviewActivity" android:exported="true" android:theme="@style/Theme.PlanSync" />
+        <activity android:name="de.solvex.plansync.preview.ReadabilityPreviewActivity" android:exported="true" android:theme="@style/Theme.PlanSync" />
+    </application>
+</manifest>

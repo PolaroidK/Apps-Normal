@@ -1,0 +1,36 @@
+# Ergänzt die .gitignore im Repository-Stamm um Einträge, die nur PlanSync betreffen.
+
+# Android Studio, Kotlin und native Builds.
+**/.kotlin/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Build- und Profiling-Artefakte außerhalb von build/.
+*.apk
+*.aab
+*.ap_
+output-metadata.json
+*.hprof
+
+# Private Schlüssel und Zertifikate.
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+
+# Firebase CLI und JavaScript-Abhängigkeiten.
+.firebase/
+**/node_modules/
+
+# Protokolle und Temporäres.
+*.log
+*.tmp
+*.temp
+
+# Betriebssystem.
+.DS_Store
+Thumbs.db
+Desktop.ini

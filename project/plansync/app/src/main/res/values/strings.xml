@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">PlanSync</string>
+    <string name="widget_description">Zeigt deine heutige oder nächste PlanSync-Schicht.</string>
+    <string name="widget_today">Heute</string>
+    <string name="widget_open_schedule">Dienstplan öffnen</string>
+    <string name="widget_home_office">Homeoffice</string>
+</resources>

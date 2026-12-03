@@ -1,0 +1,51 @@
+# Ergänzt die .gitignore im Repository-Stamm um Einträge, die nur Bella Cucina betreffen.
+
+# Gradle und Kotlin
+.kotlin/
+**/build/
+
+# Android Studio / IntelliJ
+*.iml
+captures/
+
+# Native Builds
+.externalNativeBuild/
+.cxx/
+
+# Build- und Profiling-Artefakte
+*.apk
+*.aab
+*.ap_
+output-metadata.json
+*.hprof
+*.log
+
+# Dienstkonto-Schlüssel des Importwerkzeugs. google-services.json wird bewusst
+# versioniert: Sie enthält kein Geheimnis und steckt in jeder ausgelieferten APK.
+serviceAccountKey.json
+
+# Importwerkzeug: Rezeptdateien und lokale Python-Umgebung
+tools/rezept-import/eingang/
+tools/rezept-import/erledigt/
+*.pyc
+.venv/
+
+# Web-Teil: Abhängigkeiten und Werkzeugausgaben
+node_modules/
+.wrangler/
+.vite/
+*.tsbuildinfo
+
+# Web-Teil: lokale Geheimnisse
+.dev.vars
+!.dev.vars.example
+
+# Firebase-Werkzeug: lokaler Deploy-Cache
+.firebase/
+
+# Betriebssystem und Editoren
+.DS_Store
+Thumbs.db
+Desktop.ini
+.claude/
+.vscode/

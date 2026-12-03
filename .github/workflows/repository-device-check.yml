@@ -1,0 +1,54 @@
+name: Gemeinsame Geräteprüfung
+# Wiederverwendbarer Baustein (Prüfstufe 3): Gerätetests eines Bereichs auf einem
+# isolierten Emulator über project/tools/run_device_tests.py. Läuft nur vor Releases.
+on:
+  workflow_call:
+    inputs:
+      area: {type: string, required: true}
+      android-platform: {type: string, required: true}
+      build-tools: {type: string, required: true}
+      system-image: {type: string, default: 'system-images;android-35;google_apis;x86_64'}
+permissions:
+  contents: read
+jobs:
+  device:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Hardwarebeschleunigung für den Emulator freigeben
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Android SDK und Systemabbild bereitstellen
+        env:
+          PLATFORM: ${{ inputs.android-platform }}
+          BUILD_TOOLS: ${{ inputs.build-tools }}
+          IMAGE: ${{ inputs.system-image }}
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;$PLATFORM" "build-tools;$BUILD_TOOLS" emulator platform-tools "$IMAGE" > /dev/null
+      - name: Firebase-Emulatoren bereitstellen, falls der Bereich sie nutzt
+        env:
+          AREA: ${{ inputs.area }}
+        run: |
+          if [ -f "project/$AREA/firebase/tests/package.json" ]; then
+            npm ci --engine-strict --prefix "project/$AREA/firebase/tests"
+            # Vorbereitungshaken nutzen das Admin-SDK aus den Functions des Bereichs.
+            if [ -f "project/$AREA/firebase/functions/package.json" ]; then
+              npm ci --engine-strict --prefix "project/$AREA/firebase/functions"
+            fi
+          fi
+      - name: Gerätetests ausführen
+        env:
+          AREA: ${{ inputs.area }}
+          IMAGE: ${{ inputs.system-image }}
+        run: python3 -B project/tools/run_device_tests.py --area "$AREA" --system-image "$IMAGE"

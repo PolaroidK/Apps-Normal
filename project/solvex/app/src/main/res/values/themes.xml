@@ -1,0 +1,15 @@
+<resources>
+
+    <style name="Theme.Solvex" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:windowBackground">@color/solvex_start_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowLightStatusBar">@bool/solvex_light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/solvex_light_system_bars</item>
+        <item name="android:navigationBarColor">@color/solvex_start_background</item>
+        <item name="android:statusBarColor">@color/solvex_start_background</item>
+        <item name="android:windowSplashScreenBackground">@color/solvex_start_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon_empty</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
+    </style>
+</resources>

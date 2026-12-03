@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">PlanSync Wear</string>
+    <string name="tile_label">PlanSync Dienstplan</string>
+    <string name="complication_label">PlanSync Schicht</string>
+</resources>

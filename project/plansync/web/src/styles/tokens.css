@@ -1,0 +1,115 @@
+/*
+ * Farb-, Abstands- und Formtokens. Jede Komponente nutzt ausschließlich diese
+ * Variablen; Hell und Dunkel unterscheiden sich nur hier.
+ * --accent, --accent-strong und --accent-soft setzt das gewählte Farbschema.
+ */
+:root {
+  color-scheme: light;
+  --font: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --accent: #a7c7e7;
+  --accent-strong: #7daed5;
+  --on-accent: #1d2a36;
+
+  --bg: #e9e7e3;
+  --surface: #ffffff;
+  --surface-2: #f6f4f1;
+  --surface-3: #eeebe6;
+  --border: #dcd7d0;
+  --border-strong: #c4beb5;
+  --text: #2f2e2c;
+  --text-muted: #625f59;
+  --text-subtle: #7d7972;
+
+  --danger: #b4463f;
+  --danger-tint: #fbe9e7;
+  --success: #3f7a46;
+  --success-tint: #e8f3e7;
+  --info-tint: #eef2f6;
+  --away: #5f8a58;
+  /* Partnerfarbe bewusst fest: Indigo kommt in keinem Farbschema vor. */
+  --partner: #5a5fc8;
+  /* Arten im Dienstplan: Urlaub nutzt --away, Krank --danger. */
+  --free: #b38f1d;
+  --emergency: #b8650f;
+
+  /* Anteile der Akzentfarbe in den abgeleiteten Tönen (siehe unten). */
+  --tint-mix: 24%;
+  --tint-strong-mix: 45%;
+  --weekend-mix: 7%;
+  --focus: color-mix(in srgb, var(--accent-strong) 80%, #000);
+
+  --radius-s: 0.5rem;
+  --radius-m: 0.75rem;
+  --radius-l: 1.125rem;
+  --shadow-s: 0 1px 2px rgb(40 32 24 / 8%);
+  --shadow-m: 0 0.5rem 1.5rem rgb(40 32 24 / 12%);
+  --shadow-l: 0 1.5rem 4rem rgb(40 32 24 / 22%);
+  --gutter: 1rem;
+  --drawer-width: 26.25rem;
+}
+
+:root[data-color-scheme='dark'] {
+  color-scheme: dark;
+  --on-accent: #151a1f;
+  --bg: #141413;
+  --surface: #1f1e1c;
+  --surface-2: #262523;
+  --surface-3: #2e2c29;
+  --border: #3b3935;
+  --border-strong: #514e49;
+  --text: #ecebe7;
+  --text-muted: #bcb7af;
+  --text-subtle: #9d988f;
+  --danger: #f08a82;
+  --danger-tint: #3a2321;
+  --success: #8fca8c;
+  --success-tint: #1f3320;
+  --info-tint: #23272c;
+  --away: #9cc893;
+  --partner: #979af0;
+  --free: #f2d45c;
+  --emergency: #eea25a;
+  --tint-mix: 18%;
+  --tint-strong-mix: 34%;
+  --weekend-mix: 6%;
+  --focus: var(--accent);
+  --shadow-s: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-m: 0 0.5rem 1.5rem rgb(0 0 0 / 45%);
+  --shadow-l: 0 1.5rem 4rem rgb(0 0 0 / 60%);
+}
+
+/*
+ * Aus der Akzentfarbe abgeleitete Töne. Das gewählte Farbschema setzt
+ * --accent am angemeldeten Bereich; deshalb werden die Töne dort erneut
+ * berechnet, sonst blieben sie in der Standardfarbe.
+ */
+:root,
+.app-shell {
+  --tint: color-mix(in srgb, var(--accent) var(--tint-mix), var(--surface));
+  --tint-strong: color-mix(in srgb, var(--accent) var(--tint-strong-mix), var(--surface));
+  /* Warme neutrale Fläche für Kennzahlen und Monatsleiste; Farbe bleibt Akzent. */
+  --band: var(--surface-2);
+  --band-divider: var(--border);
+  --weekend: color-mix(in srgb, var(--accent) var(--weekend-mix), var(--surface));
+  /* Akzent für kleine Schrift, lesbar auf hellen und dunklen Flächen */
+  --accent-text: color-mix(in srgb, var(--accent-strong) 50%, var(--text));
+  --grid-line: color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+@media (min-width: 720px) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+/*
+ * Große Bildschirme: Alle Maße hängen an der Grundschrift. Ab 1600 px Breite
+ * wächst sie stufenlos mit – begrenzt durch die Fensterhöhe, damit der Monat
+ * auch auf breiten, aber niedrigen Bildschirmen sichtbar bleibt – bis 22 px.
+ */
+@media (min-width: 1600px) {
+  html {
+    font-size: clamp(16px, min(0.625vw + 6px, 1.3333vh + 4px), 22px);
+  }
+}

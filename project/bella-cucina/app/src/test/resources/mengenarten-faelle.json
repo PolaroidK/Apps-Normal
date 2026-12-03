@@ -1,0 +1,105 @@
+{
+  "mengenarten": [
+    {
+      "kategorien": [
+        "Gebäck"
+      ],
+      "anzahl": 12,
+      "wort": "Stücke"
+    },
+    {
+      "kategorien": [
+        "Gebäck"
+      ],
+      "anzahl": 1,
+      "wort": "Stück"
+    },
+    {
+      "kategorien": [
+        "Gebäck / Kuchen"
+      ],
+      "anzahl": 8,
+      "wort": "Stücke"
+    },
+    {
+      "kategorien": [
+        "Marmelade"
+      ],
+      "anzahl": 4,
+      "wort": "Gläser"
+    },
+    {
+      "kategorien": [
+        "Marmelade"
+      ],
+      "anzahl": 1,
+      "wort": "Glas"
+    },
+    {
+      "kategorien": [
+        "Mocktails"
+      ],
+      "anzahl": 2,
+      "wort": "Gläser"
+    },
+    {
+      "kategorien": [
+        "Cocktails"
+      ],
+      "anzahl": 2,
+      "wort": "Gläser"
+    },
+    {
+      "kategorien": [
+        "Fleisch"
+      ],
+      "anzahl": 4,
+      "wort": "Portionen"
+    },
+    {
+      "kategorien": [
+        "Fleisch"
+      ],
+      "anzahl": 1,
+      "wort": "Portion"
+    },
+    {
+      "kategorien": [],
+      "anzahl": 2,
+      "wort": "Portionen"
+    },
+    {
+      "kategorien": [
+        "Glutenfrei"
+      ],
+      "anzahl": 2,
+      "wort": "Portionen",
+      "hinweis": "Eine Eigenschaft, keine Speiseart - sie bestimmt die Einheit nicht."
+    },
+    {
+      "kategorien": [
+        "Gebäck",
+        "Marmelade"
+      ],
+      "anzahl": 3,
+      "wort": "Gläser",
+      "hinweis": "Wird eingekocht, nicht gebacken: die Reihenfolge der Pruefungen entscheidet."
+    },
+    {
+      "kategorien": [
+        "Dessert",
+        "Gebäck"
+      ],
+      "anzahl": 6,
+      "wort": "Stücke"
+    },
+    {
+      "kategorien": [
+        "GEBÄCK"
+      ],
+      "anzahl": 2,
+      "wort": "Stücke",
+      "hinweis": "Gross- und Kleinschreibung ist unerheblich."
+    }
+  ]
+}

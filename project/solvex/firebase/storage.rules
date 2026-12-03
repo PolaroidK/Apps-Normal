@@ -1,0 +1,66 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Admin-Recht kommt aus dem Custom Claim im ID-Token. Die Rolle in
+    // users/{uid} bleibt die führende Quelle; die Cloud Function syncAdminClaim
+    // hält den Claim automatisch nach.
+    //
+    // Zuvor standen hier zwei UIDs fest verdrahtet, weil firestore.get() im
+    // Storage-Regelkontext nicht verlässlich war. Das bedeutete aber, dass ein
+    // Rollenentzug in Firestore die Schreibrechte auf Storage nicht beendete.
+    function isAdmin() {
+      return signedIn() && request.auth.token.get('admin', false) == true;
+    }
+
+    // Jedes angemeldete Konto darf lesen. Eine Rollenprüfung über
+    // firestore.get() wäre hier weder verlässlich noch nötig: Die Dateinamen
+    // sind ohnehin nur über den Katalog auffindbar, und die Rechtevergabe
+    // erfolgt schreibseitig.
+    function hasAppAccess() {
+      return signedIn();
+    }
+
+    function isKnownUploadFolder(folder) {
+      return folder in ['apks', 'icons', 'screenshots', 'web-app-icons'];
+    }
+
+    // Dateien eines Bereichs mit eingeschränktem Zugang. Sie liegen bewusst nicht
+    // in `apks`/`icons`/`screenshots`: Dort darf jedes angemeldete Konto lesen.
+    //
+    // Die Freischaltung kommt wie das Admin-Recht aus dem Custom Claim im
+    // ID-Token; die Cloud Function syncAppAreaMembers hält ihn nach. Ein
+    // Rollen- oder Bereichsentzug wirkt hier deshalb erst mit einem frischen
+    // Token, spätestens nach einer Stunde.
+    function memberAreas() {
+      return signedIn() ? request.auth.token.get('areas', []) : [];
+    }
+
+    match /restricted/{areaId}/{fileName} {
+      allow read: if isAdmin() || (signedIn() && areaId in memberAreas());
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /windows/{fileName} {
+      // Neue Uploads sind bis zur serverseitigen Zuordnung nur für Admins lesbar.
+      // Die Android-Freischaltung `areas` öffnet keine Windows-Dateien.
+      allow read: if isAdmin() || (signedIn()
+        && resource.metadata.get('windowsCatalogReady', 'false') == 'true'
+        && resource.metadata.get('windowsAreaId', '') != ''
+        && resource.metadata.get('windowsAreaId', '') in request.auth.token.get('windowsAreas', []));
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /{folder}/{fileName} {
+      allow read: if isKnownUploadFolder(folder)
+        && hasAppAccess();
+      allow create, update: if isAdmin() && isKnownUploadFolder(folder);
+      allow delete: if isAdmin() && isKnownUploadFolder(folder);
+    }
+  }
+}

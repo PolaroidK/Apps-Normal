@@ -1,0 +1,21 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "vorschlaege",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "erstelltAm", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "vorschlaege",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "vorgeschlagenVon", "order": "ASCENDING" },
+        { "fieldPath": "erstelltAm", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

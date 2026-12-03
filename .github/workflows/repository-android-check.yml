@@ -1,0 +1,79 @@
+name: Gemeinsame Android-Prüfung
+# Wiederverwendbarer Baustein: Unit-Tests, Lint und Debug-Build eines Bereichs.
+# tasks nennt die Gradle-Aufgaben, wenn der Bereich weitere Module (Uhr, Kern) prüft.
+# Funktionstests (Stufe 3, Paket <hauptpaket>.funktionen.<einheit>) wählt select_tests.py aus
+# testplan.json: bei Push und Pull Request die geänderten Einheiten, sonst (manueller Start,
+# Release-Weg) alle. Sie laufen nach Stufe 1 und 2 mit -Pfunktionen und --tests.
+on:
+  workflow_call:
+    inputs:
+      area: {type: string, required: true}
+      java-version: {type: string, default: '21'}
+      android-platform: {type: string, required: true}
+      build-tools: {type: string, required: true}
+      tasks: {type: string, default: ':app:testDebugUnitTest :app:lintDebug :app:assembleDebug'}
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: project/${{ inputs.area }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+      - name: Android SDK bereitstellen
+        env:
+          PLATFORM: ${{ inputs.android-platform }}
+          BUILD_TOOLS: ${{ inputs.build-tools }}
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;$PLATFORM" "build-tools;$BUILD_TOOLS"'
+      - name: Funktionstests auswählen
+        id: auswahl
+        env:
+          AREA: ${{ inputs.area }}
+          EVENT: ${{ github.event_name }}
+          PUSH_BASE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          auswahl=''
+          if [ -f testplan.json ]; then
+            case "$EVENT" in
+              pull_request) base="$PR_BASE" ;;
+              push) base="$PUSH_BASE" ;;
+              *) base='' ;;
+            esac
+            if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+              auswahl=alle
+            else
+              plan="$(python3 -B ../../project/tools/select_tests.py --base "$base")"
+              auswahl="$(printf '%s' "$plan" | python3 -c 'import json, os, sys; print(" ".join(json.load(sys.stdin).get(os.environ["AREA"], [])))')"
+            fi
+          fi
+          echo "Funktionstests: ${auswahl:-keine}"
+          echo "einheiten=$auswahl" >> "$GITHUB_OUTPUT"
+      - name: Unit-Tests, Lint und Debug-Build (Stufe 1 und 2)
+        env:
+          TASKS: ${{ inputs.tasks }}
+        run: bash gradlew --no-daemon $TASKS
+      - name: Funktionstests (Stufe 3)
+        if: steps.auswahl.outputs.einheiten != ''
+        env:
+          EINHEITEN: ${{ steps.auswahl.outputs.einheiten }}
+        run: |
+          set -euo pipefail
+          filter=()
+          if [ "$EINHEITEN" = alle ]; then
+            filter=(--tests '*.funktionen.*')
+          else
+            for einheit in $EINHEITEN; do filter+=(--tests "*.funktionen.$einheit.*"); done
+          fi
+          bash gradlew --no-daemon -Pfunktionen testDebugUnitTest "${filter[@]}"

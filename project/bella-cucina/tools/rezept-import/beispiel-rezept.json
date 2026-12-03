@@ -1,0 +1,22 @@
+{
+  "name": "Lasagne al forno",
+  "kategorien": ["pasta", "aufläufe"],
+  "portionen": 4,
+  "zeit": "90 min",
+  "schwierigkeit": "mittel",
+  "zutatenGruppiert": [
+    { "gruppe": "Für die Bolognese", "zutaten": ["500 g Hackfleisch", "1 Zwiebel"] },
+    { "gruppe": "Für die Béchamel", "zutaten": ["500 ml Milch", "40 g Butter"] }
+  ],
+  "zubereitung": [
+    "Hackfleisch mit der Zwiebel anbraten.",
+    "Butter schmelzen und mit Milch zur Béchamel verrühren.",
+    "Schichten und 45 Minuten backen."
+  ],
+  "zubereitungZutaten": [
+    ["500 g Hackfleisch", "1 Zwiebel"],
+    ["500 ml Milch", "40 g Butter"],
+    []
+  ],
+  "tipps": "Vor dem Anschneiden 10 Minuten ruhen lassen."
+}

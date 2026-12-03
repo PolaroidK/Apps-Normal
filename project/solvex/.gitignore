@@ -1,0 +1,31 @@
+# Ergänzt die .gitignore im Repository-Stamm um Einträge, die nur Solvex betreffen.
+
+# Android Studio, Kotlin und native Builds.
+*.iml
+captures/
+.kotlin/
+.externalNativeBuild/
+.cxx/
+
+# Build- und Profiling-Artefakte außerhalb von build/.
+*.apk
+*.aab
+*.ap_
+output-metadata.json
+*.hprof
+*.log
+
+# Private Schlüssel. google-services.json ist bewusst versioniert: Sie enthält
+# kein Geheimnis und steckt ohnehin in jeder ausgelieferten APK.
+*.p12
+*.pem
+*.key
+
+# Firebase CLI und JavaScript-Abhängigkeiten.
+.firebase/
+node_modules/
+
+# Betriebssystem.
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,44 @@
+{
+  "name": "solvex-console",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:apk-parser": "node scripts/build-apk-parser.mjs",
+    "prebuild": "npm run build:apk-parser",
+    "predev": "npm run build:apk-parser",
+    "test:ratings": "node tests/hilfen/ratings-production.mjs",
+    "setup:firebase": "node scripts/setup-firebase.mjs",
+    "test:build": "npm run build"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.11.0",
+    "@emotion/styled": "^11.11.0",
+    "@mui/icons-material": "^5.14.0",
+    "@mui/material": "^5.14.0",
+    "app-info-parser": "^1.1.6",
+    "firebase": "^13.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "vite": "^8.3.6",
+    "@playwright/test": "^1.65.0",
+    "esbuild": "^0.28.2",
+    "buffer": "^6.0.3",
+    "path-browserify": "^1.0.1"
+  },
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "overrides": {
+    "@grpc/grpc-js@<1.13.6": "1.14.7"
+  }
+}

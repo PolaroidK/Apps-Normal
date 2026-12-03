@@ -1,0 +1,18 @@
+# Gemeinsame Android-Plattformwerte und der gemeinsame Grundtest aller Produktbereiche.
+# Jeder Android-Build bindet diese Datei als Version Catalog „androidCommon“ ein.
+[versions]
+minSdk = "35"
+compileSdk = "37"
+targetSdk = "37"
+java = "17"
+junit = "4.13.2"
+robolectric = "4.16.1"
+androidxTestCore = "1.7.0"
+
+[libraries]
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+androidx-test-core = { group = "androidx.test", name = "core", version.ref = "androidxTestCore" }
+
+[bundles]
+grundtest = ["junit", "robolectric", "androidx-test-core"]

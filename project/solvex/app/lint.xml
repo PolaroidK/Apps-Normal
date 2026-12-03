@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!--
+      The launcher deliberately combines the vector foreground used by adaptive
+      icons with density-specific fallback bitmaps. Keep this exception scoped
+      to that resource instead of storing an OS-dependent message in the baseline.
+    -->
+    <issue id="IconXmlAndPng">
+        <ignore regexp="ic_launcher_foreground\.(xml|png)" />
+    </issue>
+</lint>

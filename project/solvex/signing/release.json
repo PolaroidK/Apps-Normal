@@ -1,0 +1,19 @@
+{
+  "produkt": "Solvex",
+  "paket": "de.solvex.store",
+  "gradleTasks": [
+    "assembleRelease"
+  ],
+  "apks": [
+    {
+      "art": "App",
+      "modul": "app",
+      "datei": "Solvex_{version}_APP.apk"
+    },
+    {
+      "art": "Watch",
+      "modul": "wear",
+      "datei": "Solvex_{version}_WATCH.apk"
+    }
+  ]
+}

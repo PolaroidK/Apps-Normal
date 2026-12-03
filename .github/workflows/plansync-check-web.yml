@@ -1,0 +1,21 @@
+name: PlanSync Web prüfen
+on:
+  push:
+    branches: ['**']
+    paths: ['project/plansync/web/**', 'project/plansync/contracts/**', '.github/workflows/plansync-check-web.yml', '.github/workflows/repository-web-check.yml']
+  pull_request:
+    paths: ['project/plansync/web/**', 'project/plansync/contracts/**', '.github/workflows/plansync-check-web.yml', '.github/workflows/repository-web-check.yml']
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  web:
+    uses: ./.github/workflows/repository-web-check.yml
+    with:
+      area: plansync
+      audit: true
+      prepare: setup:firebase

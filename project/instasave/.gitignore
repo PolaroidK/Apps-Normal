@@ -1,0 +1,12 @@
+# Ergänzt die .gitignore im Repository-Stamm um Einträge, die nur InstaSave betreffen.
+
+# Private Signier- und Zugangsdateien.
+*.p12
+credentials.json
+
+# Lokale Werkzeugausgaben und Caches.
+.kotlin/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db

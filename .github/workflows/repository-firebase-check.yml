@@ -1,0 +1,49 @@
+name: Gemeinsame Firebase-Regelprüfung
+# Wiederverwendbarer Baustein: Regeltests eines Bereichs im lokalen Emulator. directory ist das npm-Paket
+# der Regeltests relativ zur Bereichswurzel; test:changed (Baustein npm-tests) wählt die Funktionstests bei
+# Push und Pull Request nach Änderung, sonst alle.
+on:
+  workflow_call:
+    inputs:
+      area: {type: string, required: true}
+      directory: {type: string, default: 'firebase/tests'}
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: project/${{ inputs.area }}/${{ inputs.directory }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: project/${{ inputs.area }}/${{ inputs.directory }}/package-lock.json
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Testabhängigkeiten installieren
+        run: npm ci --engine-strict
+      - name: Tests (Stufe 1 und 2)
+        run: npm test
+      - name: Funktionstests (Stufe 3)
+        env:
+          EVENT: ${{ github.event_name }}
+          PUSH_BASE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          case "$EVENT" in
+            pull_request) base="$PR_BASE" ;;
+            push) base="$PUSH_BASE" ;;
+            *) base='' ;;
+          esac
+          TEST_BASIS="${base:-0000000000000000000000000000000000000000}" npm run test:changed

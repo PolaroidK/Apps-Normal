@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Trinkglas mit Strohhalm – Mengenangabe für Mocktails und Cocktails.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="1.75"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M8.2 5.4 L15.8 5.4 L14.4 19.4 L9.6 19.4 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="1.25"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M8.75 10.4 L15.25 10.4" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M15.4 2.6 L12.4 10.4" />
+</vector>

@@ -1,0 +1,11 @@
+<resources>
+    <item type="id" name="instagram_link" />
+    <item type="id" name="download_button" />
+    <item type="id" name="home_tab" />
+    <item type="id" name="downloads_tab" />
+    <item type="id" name="download_grid" />
+    <item type="id" name="media_viewer_close" />
+    <item type="id" name="player_toggle" />
+    <item type="id" name="player_seek" />
+    <item type="id" name="player_clock" />
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Tortenstück von oben – Mengenangabe für Gebäck.
+
+    Draufsicht statt Seitenansicht, weil das Symbol in 28dp Größe neben einer Zahl
+    steht: eine einzige geschlossene Form bleibt dort lesbar, während eine
+    Seitenansicht mit Schichtlinie und Kirsche zu einem Gekrakel zerfällt.
+
+    Die innere Bogenlinie ist die Glasurkante und liegt parallel zum Außenrand
+    (gleicher Mittelpunkt, Radius um 3,2 kleiner). Sie unterscheidet den Keil von
+    einem bloßen Dreieck.
+
+    Die Farbe wird von RecipeDetailItem getönt; der Wert hier ist nur die Vorschau
+    in Android Studio.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="1.75"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12 19.8 L4.96 6.56 A15 15 0 0 1 19.04 6.56 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="1.3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M6.47 9.38 A11.8 11.8 0 0 1 17.53 9.38" />
+</vector>

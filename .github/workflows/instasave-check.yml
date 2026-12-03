@@ -1,0 +1,28 @@
+name: InstaSave prüfen
+on:
+  push:
+    branches: ['**']
+    paths: ['project/instasave/**', 'project/gradle/**', 'project/tools/android-grundtest/**', '.github/workflows/instasave-check.yml', '.github/workflows/repository-android-check.yml', '.github/workflows/repository-web-check.yml']
+  pull_request:
+    paths: ['project/instasave/**', 'project/gradle/**', 'project/tools/android-grundtest/**', '.github/workflows/instasave-check.yml', '.github/workflows/repository-android-check.yml', '.github/workflows/repository-web-check.yml']
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    uses: ./.github/workflows/repository-android-check.yml
+    with:
+      area: instasave
+      android-platform: android-37.0
+      build-tools: 37.0.0
+      tasks: :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease
+  parser:
+    # Parser-Funktionstests (npm-Paket der Bereichswurzel).
+    uses: ./.github/workflows/repository-web-check.yml
+    with:
+      area: instasave
+      directory: .

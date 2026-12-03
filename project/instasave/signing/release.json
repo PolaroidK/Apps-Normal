@@ -1,0 +1,20 @@
+{
+  "produkt": "InstaSave",
+  "paket": "de.solvex.instasave",
+  "gradleTasks": [
+    "assembleRelease"
+  ],
+  "r8Diagnosen": true,
+  "apks": [
+    {
+      "art": "App",
+      "modul": "app",
+      "datei": "InstaSave-{version}.apk",
+      "assets": [
+        "assets/changelog.txt",
+        "assets/store-icon.png",
+        "assets/store-description.txt"
+      ]
+    }
+  ]
+}

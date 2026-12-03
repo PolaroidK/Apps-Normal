@@ -1,0 +1,27 @@
+# Einheitliche Zeilenenden; nur Windows-Batchdateien bleiben CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# Binärdateien
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.jar binary
+*.exe binary
+*.dll binary
+*.gpg binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+
+# Unveränderten Lizenztext des Fonts einschließlich seiner Leerzeichen erhalten.
+project/instasave/licenses/fonts/GrandHotel-OFL.txt -whitespace

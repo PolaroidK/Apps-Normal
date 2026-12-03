@@ -1,0 +1,14 @@
+{
+  "produkt": "Bella Cucina",
+  "paket": "de.solvex.bellacucina",
+  "gradleTasks": [
+    "assembleRelease"
+  ],
+  "apks": [
+    {
+      "art": "App",
+      "modul": "app",
+      "datei": "Bella Cucina_{version}_APP.apk"
+    }
+  ]
+}

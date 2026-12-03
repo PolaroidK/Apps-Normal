@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "einheiten": {
+    "wartung": [
+      "app/src/main/java/de/solvex/store/data/MaintenanceRepository.kt",
+      "app/src/test/java/de/solvex/store/funktionen/wartung/**"
+    ],
+    "changelog": [
+      "app/src/main/java/de/solvex/store/domain/model/AppChangelog.kt",
+      "app/src/test/java/de/solvex/store/funktionen/changelog/**"
+    ],
+    "navigation": [
+      "app/src/main/java/de/solvex/store/ui/navigation/**",
+      "app/src/main/java/de/solvex/store/ui/store/StoreViewModel.kt",
+      "app/src/test/java/de/solvex/store/funktionen/navigation/**"
+    ],
+    "aktualisierung": [
+      "app/src/main/java/de/solvex/store/domain/model/RefreshPolicy.kt",
+      "app/src/test/java/de/solvex/store/funktionen/aktualisierung/**"
+    ],
+    "katalog": [
+      "app/src/main/java/de/solvex/store/domain/model/StoreCatalog.kt",
+      "app/src/main/java/de/solvex/store/domain/model/AppModel.kt",
+      "app/src/test/java/de/solvex/store/funktionen/katalog/**",
+      "firebase/functions/catalogReleases.js",
+      "firebase/functions/tests/funktionen/katalog/**"
+    ],
+    "updates": [
+      "app/src/main/java/de/solvex/store/domain/model/UpdateRequest.kt",
+      "app/src/test/java/de/solvex/store/funktionen/updates/**"
+    ],
+    "konto": [
+      "app/src/main/java/de/solvex/store/domain/model/UserModel.kt",
+      "app/src/main/java/de/solvex/store/ui/auth/AuthViewModel.kt",
+      "app/src/test/java/de/solvex/store/funktionen/konto/**"
+    ],
+    "benachrichtigungen": [
+      "app/src/main/java/de/solvex/store/service/NotificationTopics.kt",
+      "app/src/main/java/de/solvex/store/service/NotificationContract.kt",
+      "app/src/test/java/de/solvex/store/funktionen/benachrichtigungen/**",
+      "firebase/functions/notificationTopics.js",
+      "firebase/functions/tests/funktionen/benachrichtigungen/**"
+    ],
+    "einladung": [
+      "firebase/functions/invitationMail.js",
+      "firebase/functions/tests/funktionen/einladung/**"
+    ],
+    "regeln": [
+      "firebase/firestore.rules",
+      "firebase/storage.rules",
+      "firebase/rules-tests/tests/funktionen/regeln/**"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md"
+  ]
+}

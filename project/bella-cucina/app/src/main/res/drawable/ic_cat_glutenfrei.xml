@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Durchgestrichene Getreideähre – Kategoriesymbol für Glutenfrei.
+
+    Die Ähre liegt schräg und der Balken kreuzt sie im rechten Winkel, wie beim
+    bekannten Zöliakie-Zeichen. Eine senkrechte Ähre mit senkrechtem Strich darüber
+    wurde in 28dp Größe zu einem unlesbaren Knoten – die Kreuzung muss deutlich
+    sein, damit "frei von" erkennbar bleibt.
+
+    Die Blattkurven sind gerechnet, nicht geschätzt: jedes Blatt ist dieselbe
+    Mandelform, um 40 Grad von der Ährenachse abgespreizt und an seinen Ansatzpunkt
+    gedreht. Wer die Ähre ändern will, rechnet die Punkte besser neu, statt sie
+    einzeln zu verschieben.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M7.2 19.6 L11.33 13.95" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M10.5 15.08 Q8.81 13.04 10.21 10.79 Q11.9 12.83 10.5 15.08 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M10.5 15.08 Q12.22 13.06 14.68 14.05 Q12.96 16.07 10.5 15.08 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12.51 12.33 Q10.82 10.29 12.22 8.04 Q13.91 10.08 12.51 12.33 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12.51 12.33 Q14.22 10.31 16.68 11.3 Q14.97 13.32 12.51 12.33 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M14.51 9.59 Q12.82 7.54 14.22 5.3 Q15.91 7.34 14.51 9.59 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M14.51 9.59 Q16.23 7.57 18.69 8.56 Q16.97 10.58 14.51 9.59 Z" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#6A4E3D"
+        android:strokeWidth="2.3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M5.2 8.09 L18.77 18.0" />
+</vector>

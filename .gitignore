@@ -1,0 +1,21 @@
+/build/
+# Gradle schreibt bei einem Konfigurationsfehler Berichte in die Bereichswurzel.
+/project/*/build/
+/dist/
+**/bin/
+**/obj/
+**/.gradle/
+**/.idea/
+**/local.properties
+**/*.jks
+**/*.keystore
+**/.env
+**/.env.*
+!**/.env.example
+**/*.user
+**/__pycache__/
+
+# Editor- und Agentenordner sowie lokale Konfiguration, Zugangsdaten und Sicherungen.
+/.vscode/
+/.claude/
+/.local/
