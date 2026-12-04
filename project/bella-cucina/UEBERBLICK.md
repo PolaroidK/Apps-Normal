@@ -58,7 +58,7 @@ Import-Endpunkt beschreibt [WEB](docs/WEB.md).
 
 Rezepte, Favoriten und Bilder liegen in Firebase; wer was lesen und ändern darf,
 regeln die [Firebase-Sicherheitsregeln](docs/FIREBASE.md). Das gemeinsame
-Datenformat steht in [DATENFORMAT](docs/DATENFORMAT.md), die Übergabe an Korbi in
+Datenformat steht in [DATENFORMAT](docs/DATENFORMAT.md), die Schnittstelle zu Korbi in
 [KORBI-UEBERGABE](docs/KORBI-UEBERGABE.md). Zugangsdaten und persönliche
 Konfigurationen gehören nicht in Git.
 

@@ -76,7 +76,7 @@ eine Rückmeldung mit passender Auftragskennung, bevor Erfolg angezeigt wird.
 Web öffnet den Custom-Scheme-Link `korbi://import`; der Browser kann eine
 Speicherung in Korbi nicht bestätigen.
 
-Vertrag und Empfangsanforderungen stehen in [KORBI-UEBERGABE](KORBI-UEBERGABE.md),
+Die Schnittstelle steht in [KORBI-UEBERGABE](KORBI-UEBERGABE.md),
 die Entscheidung unter [Entscheidungen](#entscheidungen).
 
 ## Küchentimer unter Android

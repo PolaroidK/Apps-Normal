@@ -1420,7 +1420,7 @@
             "Versionsstelle: release.versionName und release.versionCode in project/bella-cucina/gradle.properties.",
             "Release-Titel: Bella Cucina <Version>. Auslieferung: signierte APK Bella Cucina_<Version>_APP.apk als GitHub-Release über .github/workflows/bella-cucina-release.yml; die Web-App wird über Firebase Hosting (rezeptapp-37253) aus build/bella-cucina/web/, der Import-Endpunkt als Cloudflare-Worker bereitgestellt.",
             "Releases-Ablage: <Dokumente>\\Releases\\Android\\Bella Cucina\\App\\.",
-            "Kopplungen: Übergabe an die externe App Korbi nach project/bella-cucina/docs/KORBI-UEBERGABE.md; Store-Inhalte der APK für Solvex; gemeinsame Signieridentität."
+            "Kopplungen: Schnittstelle zur externen App Korbi nach project/bella-cucina/docs/KORBI-UEBERGABE.md; Store-Inhalte der APK für Solvex; gemeinsame Signieridentität."
           ],
           "sections": []
         },
@@ -1433,8 +1433,8 @@
             "- Der versionierte Vertrag steht in `project/bella-cucina/docs/KORBI-UEBERGABE.md`. Änderungen am",
             "  Datenformat werden in Android, Web und den Tests gemeinsam umgesetzt.",
             "- Android nutzt einen Activity-Result-Intent, Web `korbi://import` mit UTF-8-JSON.",
-            "  Solange Korbi keinen Empfänger implementiert, darf Bella keine erfolgreiche",
-            "  Übernahme behaupten. Web übergibt direkt über korbi://import; es gibt keine zusätzliche Importdatei.",
+            "  Erfolg zeigt Bella nur nach passender Rückmeldung des Empfängers.",
+            "  Web übergibt direkt über korbi://import; es gibt keine zusätzliche Importdatei.",
             "- Die Partner-Verknüpfung bleibt für gemeinsame Favoriten erhalten; sie verwaltet",
             "  keine Einkaufslisten. Ein Beitritt muss über einen gültigen Einmal-Code in einer",
             "  atomaren Operation abgesichert werden.",

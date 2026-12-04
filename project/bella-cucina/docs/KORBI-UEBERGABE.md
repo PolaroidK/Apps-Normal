@@ -1,18 +1,12 @@
-# Übermittlung von Bella Cucina an Korbi
+# Schnittstelle Bella Cucina → Korbi
 
-Übergabevertrag Version 1
+Vertragsversion 1
 
-## Auftrag an Korbi
-
-Bella Cucina entfernt seine eigene Einkaufsliste aus Android und Web. Das Plus
-neben einer Zutat bleibt und übergibt diese Zutat an Korbi. Im Web gibt es
-zusätzlich „Alle Zutaten an Korbi“. Korbi führt die Einkaufsliste, verarbeitet
-Mengen und Einheiten, verwaltet Haushalte und synchronisiert seine eigenen Daten.
-
-Die sendende Seite ist in Bella Cucina vorbereitet. Eine Korbi-Implementierung
-dieses Vertrags ist noch erforderlich; eine fertige Verbindung zu einer
-veröffentlichten Korbi-Version ist damit noch nicht nachgewiesen. Eine Paket-ID,
-HTTPS-Domain oder ein Korbi-Backend werden nicht vorausgesetzt oder erfunden.
+Bella Cucina führt keine eigene Einkaufsliste. Das Plus neben einer Zutat
+übergibt diese Zutat an die App Korbi, im Web zusätzlich „Alle Zutaten an Korbi“.
+Korbi führt die Einkaufsliste, verarbeitet Mengen und Einheiten, verwaltet
+Haushalte und synchronisiert seine eigenen Daten. Diese Seite legt fest, was Bella
+sendet und welche Antwort Bella als Erfolg wertet.
 
 ## Ein Datenformat für alle Eingangswege
 
@@ -166,66 +160,27 @@ bewusste Grenze dieses Vertrags, keine zugesicherte Browsergrenze. Größere
 
 Am Android-Handy öffnet der Browser die installierte Korbi-App, sofern diese den
 Filter hat und der Browser externe Protokolle erlaubt. Ein Desktop-Browser kann
-damit nicht automatisch eine App auf einem anderen Handy öffnen. Dafür braucht
-Korbi entweder einen lokalen Desktop-Protokollhandler oder später einen eigenen
-Web-Import mit Anmeldung und Synchronisation. Die Weboberfläche kann nicht
-zuverlässig erkennen, ob Korbi installiert ist oder den Import gespeichert hat;
-sie meldet deshalb keinen bestätigten Erfolg.
+damit keine App auf einem Handy öffnen. Die Weboberfläche kann nicht erkennen, ob
+Korbi installiert ist oder den Import gespeichert hat; sie meldet deshalb keinen
+bestätigten Erfolg.
 
-### Empfohlener Ausbau: verifizierter HTTPS-App-Link und Web-Import
+## Anforderungen an den Empfänger
 
-Korbi SOLL bei Vorliegen einer eigenen Domain zusätzlich eine HTTPS-Importseite
-bereitstellen und Android App Links über `assetlinks.json` verifizieren. Dann
-kann derselbe Link auf Mobilgeräten Korbi und am Rechner Korbis Web-Import öffnen.
-Eine echte Ziel-URL muss Korbi noch festlegen; Bella hat dafür keine Adresse erfunden.
+Damit Übergaben aus Android und mobilem Web ankommen, muss der Empfänger beide
+Intent-Filter umsetzen, das JSON lesen und prüfen, Originaltexte erhalten, das Ziel
+bestimmen, atomar speichern, `requestId` deduplizieren und beim direkten
+Android-Aufruf wie oben bestätigen. Eine Bella-Anmeldung oder Zugriff auf Bellas
+Firebase ist nicht nötig. Ungültiges JSON, eine unbekannte Version, eine leere Liste,
+mehr als 200 Einträge oder mehr als 65.536 Bytes werden ohne Teilimport abgelehnt.
 
-Für geräteübergreifenden Import kann Korbi nach ausdrücklichem Nutzerklick einen
-kurzlebigen Importauftrag auf seinem Backend speichern, einen einmaligen Code
-ausgeben und ihn beim angemeldeten Zielkonto atomar einlösen. Niemals Firebase-
-Tokens in einen Link schreiben. Das ist ein späterer Ausbau, **kein bereits
-implementierter Cloud-Transport**. Sobald Korbi Domain und Ablauf liefert, ersetzt
-Bella den Custom-Scheme-Link durch diese verifizierte Schnittstelle.
+## Abgrenzung
 
-## Was Korbi muss, soll und kann
-
-**MUSS für Android und mobile Web-Übergabe:** beide Intent-Filter implementieren,
-JSON lesen und validieren, Originaltexte erhalten, Ziel bestimmen, atomar
-speichern, `requestId` deduplizieren und beim direkten Android-Aufruf passend
-bestätigen. Keine Bella-Anmeldung oder Zugriffsrechte auf Bellas Firebase nötig.
-
-**SOLL:** verständliche Vorschau und Korrektur, offline dauerhaft speichern,
-Mengen nur bei kompatiblen Einheiten zusammenführen,
-Originalrezept als Herkunft anzeigen und später verifizierte HTTPS-App-Links
-sowie einen Desktop-Web-Import anbieten.
-
-**KANN:** standardmäßige Zielliste merken, Supermarktkategorien zuordnen,
-einen Rückgängig-Vorgang anbieten, Haushaltslisten synchronisieren oder passende
-Produkte vorschlagen. Diese Funktionen bleiben vollständig in Korbi.
-
-## Abnahmefälle auf Korbis Seite
-
-1. Einzelzutat aus Bella Android empfangen, speichern, passende Bestätigung senden.
-2. Browser-Link für eine und mehrere Zutaten empfangen; Sonderzeichen bleiben gleich.
-3. Dieselbe Kennung erneut als Link: kein doppelter Einkaufseintrag.
-4. Neue Kennung für dieselbe Zutat: bewusste erneute Übergabe korrekt behandeln.
-5. `½ Bund`, `1,5 l`, `2 Bio Eier` und `nach Geschmack` bleiben verständlich.
-6. Fehlende Anmeldung, Abbruch, Neustart und Speicherfehler führen nicht zu falschem Erfolg.
-7. Ungültiges JSON, unbekannte Version, leere Liste, mehr als 200 Einträge und
-   mehr als 65.536 Bytes werden ohne Teilimport abgelehnt.
-8. Android-Rückgabe enthält exakt dieselbe Kennung wie die Anfrage.
-9. Freigegebene URLs, Intent-Auflösung und Browser-Verhalten mit der echten Korbi-App testen.
-
-## Altbestand und Zuständigkeit
-
-Bella liest und schreibt keine Einkaufslisten mehr. Vorhandene lokale Tabellen
-und Firestore-Daten werden nicht automatisch gelöscht oder an Korbi übertragen.
-Favoriten werden separat mit `merge` gesichert, damit frühere Einkaufsfelder
-unangetastet bleiben. Alte Clients können ihre bisherigen Einkaufsdaten noch verwenden.
-Die Partner-Verknüpfung bleibt in Bella für gemeinsame Favoriten erhalten.
-
-Eine Migration alter Einkaufslisten ist ein eigener, später zu vereinbarender
-Vorgang. Die neue Schnittstelle übergibt ausschließlich bewusst ausgewählte
-Rezeptzutaten. Sie gibt Korbi keine Rechte auf Bellas Konten oder Haushalte.
+Bella liest und schreibt keine Einkaufslisten. Vorhandene lokale Tabellen und
+Firestore-Daten aus älteren Versionen werden weder gelöscht noch an Korbi
+übertragen. Favoriten werden mit `merge` gesichert, damit frühere Einkaufsfelder
+unangetastet bleiben; die Partner-Verknüpfung bleibt für gemeinsame Favoriten
+erhalten. Die Schnittstelle übergibt ausschließlich bewusst ausgewählte
+Rezeptzutaten und gibt Korbi keine Rechte auf Bellas Konten oder Haushalte.
 
 ## Implementierungsorte in Bella Cucina
 
@@ -233,7 +188,6 @@ Rezeptzutaten. Sie gibt Korbi keine Rechte auf Bellas Konten oder Haushalte.
 - Android-Intent: `project/bella-cucina/app/src/main/java/de/solvex/bellacucina/ui/navigation/KorbiImportContract.kt`
 - Android-Start und Rückmeldung: `project/bella-cucina/app/src/main/java/de/solvex/bellacucina/ui/navigation/KorbiUebergabeAktion.kt`
 - Web-Datenformat und Link: `project/bella-cucina/web/frontend/src/korbi.ts`
-- Vertrag im Repository: `project/bella-cucina/docs/KORBI-UEBERGABE.md`
 
 ## Offizielle technische Referenzen
 

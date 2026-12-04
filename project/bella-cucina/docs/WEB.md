@@ -17,8 +17,8 @@ Adresse ist im Worker ebenfalls für CORS freigegeben.
   und gibt sie strukturiert zurück.
 - **`web/frontend/`** – WebApp mit Anmeldung, Rezeptliste, Reiter „Rezepte
   hinzufügen", Kochmodus, Favoriten und Korbi-Übergabe. Eine eigene
-  Einkaufsliste gibt es nicht; Korbi muss den Empfänger aus
-  [dem Übergabevertrag](KORBI-UEBERGABE.md) implementieren.
+  Einkaufsliste gibt es nicht; die Übergabe folgt der
+  [Schnittstelle zu Korbi](KORBI-UEBERGABE.md).
 - **`web/shared/`** – Rezeptschema und Prüfregeln, von Worker und Frontend genutzt.
 
 Die Android-App ruft denselben Endpunkt auf, sodass Rezepte auch per Foto am Handy
