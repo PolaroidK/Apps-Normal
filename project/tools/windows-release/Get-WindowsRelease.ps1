@@ -31,9 +31,9 @@ if ($version -notmatch '^\d+\.\d+$') { throw 'Die Produktversion muss das Format
 $product = Get-Property 'Product'
 $names = @((Get-Property 'ReleaseAsset').Replace('$(Version)', $version).Split(';') | ForEach-Object { $_.Trim() })
 if (@($names | Where-Object { $_ -notmatch '^[A-Za-z0-9._-]+$' }).Count -or @($names | Select-Object -Unique).Count -ne $names.Count) { throw 'Ungültiger Name der Auslieferungsdatei.' }
-$targets = @($names | ForEach-Object { Join-Path $DestinationRoot $_ })
 $tag = "$Area/v$version"
 $DestinationRoot = Get-ReleaseDestination -Kind 'Windows' -Product $product -Override $DestinationRoot
+$targets = @($names | ForEach-Object { Join-Path $DestinationRoot $_ })
 if (-not $PSCmdlet.ShouldProcess("$tag → $DestinationRoot", 'Geprüfte GitHub-Auslieferung ablegen')) { return }
 $state = Get-ReleaseTagCommit -Root $repository -Area $Area -Tag $tag
 if (Test-ReleaseStored -Remote $state.Remote -Tag $tag -Names $names -Destinations $targets) { Write-Host "$tag liegt bereits geprüft in der Ablage."; return }

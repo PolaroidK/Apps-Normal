@@ -52,6 +52,9 @@ try {
     $target = Join-Path $run 'Releases/Windows/Probe'
     $file = Join-Path $target 'Probe-1.2-x64.msi'
 
+    # Ohne -DestinationRoot gilt die Standardablage; -WhatIf endet vor jedem Zugriff auf GitHub oder die Ablage.
+    & $tool -Area probe -WhatIf
+
     Set-Digest 'anderes Setup'
     Assert-Refused { & $tool -Area probe -DestinationRoot $target } 'Downloadprüfung'
     if (Test-Path -LiteralPath $file) { throw 'Bei falscher Prüfsumme wurde abgelegt.' }
