@@ -25,6 +25,11 @@ Sicherung wird nicht versioniert und muss in einem frischen Klon aus einer gesch
 (Passwortmanager oder private Ablage) dorthin gelegt werden. Das AES-256/GnuPG-Archiv enthält `solvex-release`, `signing.json` mit Alias und
 Signierpasswörtern sowie `WIEDERHERSTELLUNG.txt`. Sie gehört in keine APK und kein Release-Asset.
 
+`build_signed_release.py` und `verify_signing_backup.py` erwarten die Sicherung an diesem Ort. Die
+Umgebungsvariable `ANDROID_SIGNING_BACKUP_FILE` nennt bei Bedarf eine andere Datei; die Release-Wege
+setzen sie auf ihre kurzlebige temporäre Kopie aus dem Secret. Unter `project/tools/android-release/`
+liegt keine Sicherung.
+
 ## Lokal signiert bauen
 
 Benötigt werden Python 3.11 oder neuer, GnuPG, das passende JDK und das Android SDK. Git für Windows

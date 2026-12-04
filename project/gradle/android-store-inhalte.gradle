@@ -4,13 +4,16 @@
 // Hochladen der APK in den Store-Eintrag.
 //
 // Handy-App (Modul app):
-//   assets/changelog.txt          oberster Abschnitt von CHANGELOG.md; seine
-//                                 Überschrift muss „Version <versionName> – …“ lauten
+//   assets/changelog.txt          oberster Versionsabschnitt von CHANGELOG.md; ein
+//                                 Abschnitt „## Noch nicht veröffentlicht“ darüber
+//                                 wird übersprungen. Die Überschrift des Versions-
+//                                 abschnitts muss „Version <versionName> – …“ lauten.
 //   assets/store-description.txt  Abschnitt „## Beschreibung“ aus UEBERBLICK.md
 //   assets/store-icon.png         store-icon.png des Moduls
-//   assets/store-screenshots/     Bilder aus docs/screenshots/ (ohne Unterordner)
-// Uhr-App (Modul wear): nur Store-Icon und Bilder aus docs/screenshots/wear/.
-// Changelog und Beschreibung führt allein die Handy-App.
+//   assets/store-screenshots/     Bilder aus docs/screenshots/store/ (ohne Unterordner)
+// Uhr-App (Modul wear): nur Store-Icon und Bilder aus docs/screenshots/store/wear/.
+// Changelog und Beschreibung führt allein die Handy-App. Andere Bilder unter
+// docs/screenshots/ (Vorschauen, Web-Ansichten) gelangen nicht in die APK.
 //
 // Parameter: ext.storeIcon vor der Einbindung setzen, wenn das Icon nicht als
 // store-icon.png im Modul liegt.
@@ -36,12 +39,14 @@ abstract class StoreChangelogTask extends DefaultTask {
             if (zeile.startsWith('## ')) abschnitte << [titel: zeile.substring(3).trim(), zeilen: []]
             else if (abschnitte) abschnitte.last().zeilen << zeile
         }
-        def oberster = abschnitte ? abschnitte.first() : null
+        // Unveröffentlichte Änderungen stehen zuoberst und gehören noch zu keiner Version.
+        def oberster = abschnitte.find { !(it.titel ==~ /Noch nicht veröffentlicht( – .+)?/) }
         def version = appVersion.get()
         if (oberster == null || !(oberster.titel ==~ /Version ${java.util.regex.Pattern.quote(version)} – .+/)) {
-            throw new GradleException("Der oberste Abschnitt der CHANGELOG.md gehört nicht zu Version ${version}: " +
-                "„## ${oberster?.titel ?: ''}“. Zuoberst einen Abschnitt „## Version ${version} – <Datum>“ anlegen; " +
-                'sonst käme ein fremder Changelog in die APK und von dort in den Store-Eintrag.')
+            throw new GradleException("Der oberste Versionsabschnitt der CHANGELOG.md gehört nicht zu Version ${version}: " +
+                "„## ${oberster?.titel ?: ''}“. Unter einem etwaigen „## Noch nicht veröffentlicht“ muss " +
+                "„## Version ${version} – <Datum>“ folgen; sonst käme ein fremder Changelog in die APK und " +
+                'von dort in den Store-Eintrag.')
         }
         def punkte = StoreText.bloecke(oberster.zeilen).findAll { it.punkt }*.text
         if (!punkte) {
@@ -179,7 +184,7 @@ def erzeuger = []
 if (!istUhr) {
     erzeuger << tasks.register('generateChangelogAsset', StoreChangelogTask) {
         group = 'store'
-        description = 'Schreibt den obersten CHANGELOG.md-Abschnitt nach assets/changelog.txt.'
+        description = 'Schreibt den obersten Versionsabschnitt der CHANGELOG.md nach assets/changelog.txt.'
         changelog.from(bereich.file('CHANGELOG.md'))
         appVersion.set(versionName)
     }
@@ -197,7 +202,7 @@ erzeuger << tasks.register('generateStoreIconAsset', StoreIconTask) {
 erzeuger << tasks.register('generateScreenshotAssets', StoreScreenshotsTask) {
     group = 'store'
     description = 'Legt die Store-Bilder nummeriert unter assets/store-screenshots/ in die APK.'
-    screenshots.from(fileTree(bereich.dir(istUhr ? 'docs/screenshots/wear' : 'docs/screenshots')) { include '*.*' })
+    screenshots.from(fileTree(bereich.dir(istUhr ? 'docs/screenshots/store/wear' : 'docs/screenshots/store')) { include '*.*' })
 }
 
 androidComponents {

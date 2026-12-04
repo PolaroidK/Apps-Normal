@@ -68,10 +68,10 @@ androidComponents {
 
 // Persönliche Releasekopien werden ausschließlich durch die geprüfte GitHub-Exporthilfe abgelegt.
 
-val storeScreenshotsDirectory = rootProject.layout.projectDirectory.dir("docs/screenshots")
+val storeScreenshotsDirectory = rootProject.layout.projectDirectory.dir("docs/screenshots/store")
 
 // Nimmt die Store-Screenshots auf dem ausdrücklich gewählten Emulator auf
-// und legt sie in `docs/screenshots/` ab, von wo aus `generateScreenshotAssets` sie in
+// und legt sie in `docs/screenshots/store/` ab, von wo aus `generateScreenshotAssets` sie in
 // die APK packt. Damit entstehen die Bilder nicht von Hand.
 //
 // Der Task ruft `am instrument` selbst auf, statt an `connectedDebugAndroidTest`

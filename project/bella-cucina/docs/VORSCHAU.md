@@ -2,7 +2,7 @@
 
 ## Android-Store-Screenshots
 
-Die Bilder in `project/bella-cucina/docs/screenshots/` landen beim Build in der APK
+Die Bilder in `project/bella-cucina/docs/screenshots/store/` landen beim Build in der APK
 (`assets/store-screenshots/`) und ersetzen beim Hochladen die Bilderreihe des
 Store-Eintrags. Sie werden **nicht von Hand** erstellt oder hochgeladen.
 
@@ -17,7 +17,7 @@ Emulator starten und aus der Repository-Wurzel ausführen:
 Der Task startet `StoreScreenshotTest`, der die Screens mit erfundenen Daten
 rendert, und holt alle acht Bilder zunächst in den gewählten Prüf-Ausgabeordner. Die Kennung mit `adb devices` bestimmen. Der Task akzeptiert ausschließlich einen ausdrücklich gewählten Emulator und installiert nur dort. Unter PowerShell die vollständigen `-Pname=wert`-Argumente in Anführungszeichen setzen.
 
-Ohne `-PstoreScreenshotsOutput` ist das Ziel `project/bella-cucina/docs/screenshots/`. Bestehende Quellbilder werden erst nach vollständiger Übertragung und Formatprüfung in den Betriebssystem-Papierkorb verschoben. Steht dieser im aufnehmenden Prozess nicht zur Verfügung, einen neuen Ausgabeordner verwenden und die geprüften Bilder anschließend kontrolliert übernehmen.
+Ohne `-PstoreScreenshotsOutput` ist das Ziel `project/bella-cucina/docs/screenshots/store/`. Bestehende Quellbilder werden erst nach vollständiger Übertragung und Formatprüfung in den Betriebssystem-Papierkorb verschoben. Steht dieser im aufnehmenden Prozess nicht zur Verfügung, einen neuen Ausgabeordner verwenden und die geprüften Bilder anschließend kontrolliert übernehmen.
 
 **Aufnehmen und Bauen sind zwei getrennte Aufrufe.** Gradle erfasst die Eingaben
 beim Aufbau des Task-Graphen; stünde `captureStoreScreenshots` im selben Aufruf

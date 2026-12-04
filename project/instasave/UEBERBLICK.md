@@ -13,12 +13,12 @@ InstaSave ist ein Bereich des Monorepos; der gemeinsame Einstieg ist die [README
 ## Vorschau
 
 <p align="center">
-  <a href="docs/screenshots/01_start.webp"><img src="docs/screenshots/01_start.webp" width="300" alt="Startseite mit Grand Hotel und Link-Eingabe"></a>
-  <a href="docs/screenshots/02_downloads.webp"><img src="docs/screenshots/02_downloads.webp" width="300" alt="Mediengalerie mit künstlichen Beispielmedien"></a>
+  <a href="docs/screenshots/store/01_start.webp"><img src="docs/screenshots/store/01_start.webp" width="300" alt="Startseite mit Grand Hotel und Link-Eingabe"></a>
+  <a href="docs/screenshots/store/02_downloads.webp"><img src="docs/screenshots/store/02_downloads.webp" width="300" alt="Mediengalerie mit künstlichen Beispielmedien"></a>
 </p>
 <p align="center">
-  <a href="docs/screenshots/03_player.webp"><img src="docs/screenshots/03_player.webp" width="300" alt="Integrierter Videoplayer mit Pause und Zeitleiste"></a>
-  <a href="docs/screenshots/04_foto.webp"><img src="docs/screenshots/04_foto.webp" width="300" alt="Formatgerechte Fotoansicht mit Teilen und Öffnen"></a>
+  <a href="docs/screenshots/store/03_player.webp"><img src="docs/screenshots/store/03_player.webp" width="300" alt="Integrierter Videoplayer mit Pause und Zeitleiste"></a>
+  <a href="docs/screenshots/store/04_foto.webp"><img src="docs/screenshots/store/04_foto.webp" width="300" alt="Formatgerechte Fotoansicht mit Teilen und Öffnen"></a>
 </p>
 
 Echte App-Aufnahmen aus einem isolierten Android-Emulator; alle dargestellten Medien sind künstlich erzeugt.

@@ -138,7 +138,7 @@ Vor jedem Release am signierten Release-Build abhaken, auf `Galaxy_S25_Ultra` un
 
 ## Vorschau
 
-Die Android- und Web-Vorschauen liegen in `docs/screenshots/` und
+Die Android- und Web-Vorschauen liegen in `docs/screenshots/store/` und
 `docs/screenshots/web/`. Aufnahme und Regeln stehen in [VORSCHAU](VORSCHAU.md).
 
 ## Version und Release

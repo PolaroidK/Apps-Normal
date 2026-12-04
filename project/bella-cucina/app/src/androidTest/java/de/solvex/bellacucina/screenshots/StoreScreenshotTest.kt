@@ -64,7 +64,7 @@ import java.io.File
  * Der Dateiname bestimmt die Reihenfolge im Store. Deshalb die führende Nummer.
  *
  * Aufruf über `gradlew :app:captureStoreScreenshots`; der Task holt die Bilder
- * anschließend vom Gerät nach `docs/screenshots/`.
+ * anschließend vom Gerät nach `docs/screenshots/store/`.
  */
 @RunWith(AndroidJUnit4::class)
 class StoreScreenshotTest {

@@ -136,7 +136,7 @@ Vor jedem Release am signierten Release-Build abhaken, auf `Galaxy_S25_Ultra` un
 
 ## Vorschau
 
-Die Store-Screenshots liegen in `docs/screenshots/`. Aufnahme und Ordnerregeln
+Die Store-Screenshots liegen in `docs/screenshots/store/`. Aufnahme und Ordnerregeln
 stehen in [VORSCHAU](VORSCHAU.md).
 
 ## Version und Release

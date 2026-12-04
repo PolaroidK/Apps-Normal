@@ -76,7 +76,7 @@ Vor jedem Release am signierten Release-Build abhaken, auf `Galaxy_S25_Ultra`. D
 
 ## Vorschau
 
-Die echten, isolierten Emulatoraufnahmen liegen in `docs/screenshots/`, ihr Aufnahmeprotokoll in `contracts/store-screenshots.json`. Aufnahme, künstliche Medien und Paketprüfung stehen in [VORSCHAU](VORSCHAU.md).
+Die echten, isolierten Emulatoraufnahmen liegen in `docs/screenshots/store/`, ihr Aufnahmeprotokoll in `contracts/store-screenshots.json`. Aufnahme, künstliche Medien und Paketprüfung stehen in [VORSCHAU](VORSCHAU.md).
 
 ## Version und Release
 

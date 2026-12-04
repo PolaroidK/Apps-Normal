@@ -22,7 +22,7 @@ class StoreScreenshotsPlugin : Plugin<Project> {
                 applicationId.set("de.solvex.plansync")
                 testClass.set("de.solvex.plansync.screenshots.StoreScreenshotTest")
                 adb.set(components.sdkComponents.adb)
-                screenshotsDirectory.set(project.rootProject.layout.projectDirectory.dir("docs/screenshots"))
+                screenshotsDirectory.set(project.rootProject.layout.projectDirectory.dir("docs/screenshots/store"))
                 outputs.upToDateWhen { false }
             }
         }

@@ -69,7 +69,7 @@ def main():
         candidate = args.accept.resolve()
         if not candidate.is_relative_to(root.parents[1] / "build/instasave"):
             raise ValueError("Kandidatensatz muss im eigenen Build-Verzeichnis liegen.")
-        promote(candidate, root / "docs/screenshots", root / "contracts/store-screenshots.json")
+        promote(candidate, root / "docs/screenshots/store", root / "contracts/store-screenshots.json")
         print("BESTANDEN: Visuell geprüfter Aufnahmesatz übernommen.")
         return
     serial = os.environ.get("ANDROID_SERIAL", "")
@@ -130,7 +130,7 @@ def main():
     if args.review_only or os.environ.get("STORE_SCREENSHOT_REVIEW_ONLY") == "1":
         print("Aufnahmen vor der Übernahme visuell prüfen; danach --accept verwenden.")
     else:
-        promote(candidate, root / "docs/screenshots", root / "contracts/store-screenshots.json")
+        promote(candidate, root / "docs/screenshots/store", root / "contracts/store-screenshots.json")
         print("BESTANDEN: Vier echte Emulator-WEBPs mit Qualität 90 übernommen.")
 
 

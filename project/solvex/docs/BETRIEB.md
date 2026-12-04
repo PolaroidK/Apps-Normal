@@ -132,7 +132,7 @@ Beim Hochladen einer APK liest das Dashboard den Changelog aus der Datei selbst 
 
 2. **Datei in der APK**, falls kein `meta-data` gefunden wurde: `assets/…` oder `res/raw/…` mit dem Namen `changelog`, `changes`, `release_notes` oder `whats_new` und der Endung `.txt`, `.md` oder `.json`. JSON darf `{"changelog": "…"}`, `{"releaseNotes": "…"}` oder `{"changes": ["…"]}` sein. In `res/raw/` sind keine Bindestriche im Dateinamen erlaubt.
 
-**Verbindlicher Weg für alle Solvex-Apps:** Der gemeinsame Baustein [android-store-inhalte](../../docs/ENTWICKLUNG.md#store-inhalte) erzeugt `assets/changelog.txt` beim Build aus dem obersten Abschnitt der `CHANGELOG.md`, nur in der Handy-APK. So wird der Text nur an einer Stelle gepflegt.
+**Verbindlicher Weg für alle Solvex-Apps:** Der gemeinsame Baustein [android-store-inhalte](../../docs/ENTWICKLUNG.md#store-inhalte) erzeugt `assets/changelog.txt` beim Build aus dem obersten Versionsabschnitt der `CHANGELOG.md`, nur in der Handy-APK. So wird der Text nur an einer Stelle gepflegt.
 
 - Der oberste `##`-Abschnitt muss `Version <versionName> – <Datum>` heißen und Aufzählungspunkte enthalten, sonst bricht der Build ab.
 - Umbrochene Punkte werden zu je einer Zeile zusammengezogen, weil der Store jede Zeile als eigenen Punkt anzeigt. `**Fett**`, Links und Backticks werden entfernt.

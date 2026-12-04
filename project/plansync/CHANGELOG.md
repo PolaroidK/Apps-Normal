@@ -1,7 +1,7 @@
 # Änderungen
 
 Alle veröffentlichten Änderungen an PlanSync werden in dieser Datei
-dokumentiert, neueste Version zuoberst. Der oberste Abschnitt wird beim Build
+dokumentiert, neueste Version zuoberst. Der oberste Versionsabschnitt wird beim Build
 als `assets/changelog.txt` in die APK gelegt; der Solvex Store füllt daraus
 den Changelog des Store-Eintrags vor.
 

@@ -12,7 +12,7 @@ Die Badges zeigen die zuletzt veröffentlichte Version je Produkt. Alle Apps sin
 
 ### Bella Cucina
 
-![Bella Cucina: Rezeptauswahl mit Beispieldaten](project/bella-cucina/docs/screenshots/01_rezeptauswahl.webp)
+![Bella Cucina: Rezeptauswahl mit Beispieldaten](project/bella-cucina/docs/screenshots/store/01_rezeptauswahl.webp)
 
 Bella Cucina hilft beim Sammeln, Durchsuchen und Kochen von Rezepten. Die App bietet Suche, Favoriten, Portionsanpassung und einen Küchentimer; Weboberfläche und Android-App nutzen dasselbe Firebase-Projekt. Rezepte können aus Fotos und Webadressen übernommen und vor dem Speichern geprüft werden. Für Synchronisierung und den ersten Abruf wird Internet benötigt.
 
@@ -20,7 +20,7 @@ Bella Cucina hilft beim Sammeln, Durchsuchen und Kochen von Rezepten. Die App bi
 
 ### InstaSave
 
-![InstaSave: Startseite](project/instasave/docs/screenshots/01_start.webp)
+![InstaSave: Startseite](project/instasave/docs/screenshots/store/01_start.webp)
 
 InstaSave speichert öffentliche Instagram-Reels, Videos und Fotos sowie Facebook-Reels auf Android. Links lassen sich einfügen oder teilen; gespeicherte Medien sind in einer Galerie und einem integrierten Player verfügbar. Neue Downloads benötigen Internet und sind von externen Diensten abhängig. Private Inhalte und Inhalte mit Anmeldung werden nicht unterstützt.
 
@@ -28,7 +28,7 @@ InstaSave speichert öffentliche Instagram-Reels, Videos und Fotos sowie Faceboo
 
 ### Solvex
 
-![Solvex: App-Katalog mit Beispieldaten](project/solvex/docs/screenshots/01_uebersicht.webp)
+![Solvex: App-Katalog mit Beispieldaten](project/solvex/docs/screenshots/store/01_uebersicht.webp)
 
 Solvex stellt freigegebene Apps und Updates bereit. Nutzer durchsuchen den Katalog und installieren verfügbare Apps; Publisher und Administratoren verwalten Einträge, Versionen und Freigaben über das Web-Dashboard. Eine Begleitapp unterstützt Wear OS; das Dashboard enthält außerdem einen gesondert freigeschalteten Windows-Katalog.
 
@@ -36,7 +36,7 @@ Solvex stellt freigegebene Apps und Updates bereit. Nutzer durchsuchen den Katal
 
 ### PlanSync
 
-![PlanSync: Dienstplan mit synthetischen Beispieldaten](project/plansync/docs/screenshots/01_dienstplan.webp)
+![PlanSync: Dienstplan mit synthetischen Beispieldaten](project/plansync/docs/screenshots/store/01_dienstplan.webp)
 
 PlanSync synchronisiert Dienstpläne zwischen Android-Smartphone, Wear-OS-Uhr und Browser. Die Anwendung zeigt Tages-, Wochen- und Monatsansichten, Arbeitszeit und Urlaub sowie einen Vergleich mit einer zweiten Person. Die Uhr bietet ein Tile und Komplikationen.
 

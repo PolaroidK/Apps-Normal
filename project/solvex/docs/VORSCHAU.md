@@ -2,7 +2,7 @@
 
 ## Android-Aufnahmen
 
-Die Store-Screenshots der Handy-App liegen in `docs/screenshots/` und entstehen
+Die Store-Screenshots der Handy-App liegen in `docs/screenshots/store/` und entstehen
 nicht von Hand. Vom Repository-Stamm mit angeschlossenem Gerät oder Emulator:
 
 ```powershell
@@ -13,7 +13,7 @@ Der Task startet den instrumentierten Test `StoreScreenshotTest` unter
 `app/src/androidTest/java/de/solvex/store/screenshots/`. Er rendert die
 zustandsfreien Screen-Composables mit erfundenen Daten, braucht weder Anmeldung
 noch Firebase und liefert bei jedem Lauf dasselbe Bild. Die Bilder werden als
-WEBP mit Qualität 90 nach `docs/screenshots/` geholt und ersetzen dort die
+WEBP mit Qualität 90 nach `docs/screenshots/store/` geholt und ersetzen dort die
 vorhandenen Bilder.
 
 `captureStoreScreenshots` und `assembleDebug`/`assembleRelease` laufen in
@@ -37,9 +37,9 @@ Der Task `generateScreenshotAssets` des gemeinsamen Bausteins
 
 ## Wear-OS-App
 
-`wear` übernimmt Bilder aus `docs/screenshots/wear/`, hat aber keinen
+`wear` übernimmt Bilder aus `docs/screenshots/store/wear/`, hat aber keinen
 Aufnahme-Task, und es sind keine Watch-Screenshots hinterlegt. Bilder für die
-Watch-App gehören nach `docs/screenshots/wear/`. Ohne Bilder lässt das
+Watch-App gehören nach `docs/screenshots/store/wear/`. Ohne Bilder lässt das
 Dashboard die Screenshots des Eintrags unverändert.
 
 ## Web-Dashboard

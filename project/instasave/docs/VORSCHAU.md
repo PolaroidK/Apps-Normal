@@ -9,7 +9,7 @@ Die Store-Inhalte erzeugt der gemeinsame Baustein [android-store-inhalte](../../
 | Beschreibung | Abschnitt `## Beschreibung` in `UEBERBLICK.md` | `generateDescriptionAsset` | `assets/store-description.txt` |
 | Aktuelle Änderungen | Oberster Versionsabschnitt in `CHANGELOG.md` | `generateChangelogAsset` | `assets/changelog.txt` |
 | Store-Icon | `project/instasave/app/src/main/res/drawable-nodpi/instasave_icon.png` | `generateStoreIconAsset` | `assets/store-icon.png` |
-| App-Aufnahmen | `project/instasave/docs/screenshots/*.webp` | `generateScreenshotAssets` | `assets/store-screenshots/01-start.webp` … |
+| App-Aufnahmen | `project/instasave/docs/screenshots/store/*.webp` | `generateScreenshotAssets` | `assets/store-screenshots/01-start.webp` … |
 
 Das Marken-PNG `instasave_icon.png` ist die einzige Icon-Quelle: Es dient als Vordergrund des adaptiven Launcher-Icons und als Store-Icon; `app/build.gradle.kts` übergibt es dem Baustein als `storeIcon`. Die breite Kopfgrafik des Überblicks (`assets/branding/readme-header.svg`) liegt außerhalb der APK.
 

@@ -91,10 +91,10 @@ androidComponents {
 
 // Der Build exportiert keine APKs; die geprüfte Auslieferung ist ein eigener Schritt.
 
-val storeScreenshotsDirectory = rootProject.layout.projectDirectory.dir("docs/screenshots")
+val storeScreenshotsDirectory = rootProject.layout.projectDirectory.dir("docs/screenshots/store")
 
 // Nimmt die Store-Screenshots auf einem angeschlossenen Gerät oder Emulator auf
-// und legt sie in `docs/screenshots/` ab, von wo aus `generateScreenshotAssets` sie in
+// und legt sie in `docs/screenshots/store/` ab, von wo aus `generateScreenshotAssets` sie in
 // die APK packt. Damit entstehen die Bilder nicht von Hand.
 //
 // Der Task ruft `am instrument` selbst auf, statt an `connectedDebugAndroidTest`
@@ -175,7 +175,7 @@ abstract class CaptureStoreScreenshots : DefaultTask() {
 
 tasks.register<CaptureStoreScreenshots>("captureStoreScreenshots") {
     group = "build"
-    description = "Nimmt die Store-Screenshots auf dem angeschlossenen Gerät auf und legt sie in docs/screenshots/ ab."
+    description = "Nimmt die Store-Screenshots auf dem angeschlossenen Gerät auf und legt sie in docs/screenshots/store/ ab."
     dependsOn("installDebug", "installDebugAndroidTest")
     applicationId.set("de.solvex.store")
     testClass.set("de.solvex.store.screenshots.StoreScreenshotTest")

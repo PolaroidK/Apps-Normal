@@ -12,8 +12,8 @@ Solvex ist ein Bereich des Monorepos; der gemeinsame Einstieg ist die [README](.
 ## Vorschau
 
 <p align="center">
-  <img src="docs/screenshots/01_uebersicht.webp" width="230" alt="App-Katalog mit Beispieldaten">
-  <img src="docs/screenshots/04_updates.webp" width="230" alt="Updateübersicht mit erfundenen Einträgen">
+  <img src="docs/screenshots/store/01_uebersicht.webp" width="230" alt="App-Katalog mit Beispieldaten">
+  <img src="docs/screenshots/store/04_updates.webp" width="230" alt="Updateübersicht mit erfundenen Einträgen">
 </p>
 
 Der Windows-Katalog im Web-Dashboard mit erfundenen Daten:

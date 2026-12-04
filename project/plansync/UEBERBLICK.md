@@ -12,8 +12,8 @@ PlanSync ist ein Bereich des Monorepos; der gemeinsame Einstieg ist die [README]
 ## Vorschau
 
 <p align="center">
-  <img src="docs/screenshots/01_dienstplan.webp" width="230" alt="Dienstplan mit Beispielschichten">
-  <img src="docs/screenshots/03_arbeitszeit.webp" width="230" alt="Arbeitszeitauswertung mit Beispieldaten">
+  <img src="docs/screenshots/store/01_dienstplan.webp" width="230" alt="Dienstplan mit Beispielschichten">
+  <img src="docs/screenshots/store/03_arbeitszeit.webp" width="230" alt="Arbeitszeitauswertung mit Beispieldaten">
 </p>
 
 Die Web-App mit den erfundenen Beispielpersonen Mara und Leon:

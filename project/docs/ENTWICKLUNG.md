@@ -65,14 +65,18 @@ Solvex-Dashboard übernimmt sie beim Hochladen.
 
 | Asset | Quelle | Handy-App | Uhr-App |
 | --- | --- | --- | --- |
-| `assets/changelog.txt` | Aufzählungspunkte des obersten Abschnitts der `CHANGELOG.md` | ja | nein |
+| `assets/changelog.txt` | Aufzählungspunkte des obersten Versionsabschnitts der `CHANGELOG.md` | ja | nein |
 | `assets/store-description.txt` | Abschnitt `## Beschreibung` der `UEBERBLICK.md` | ja | nein |
 | `assets/store-icon.png` | `store-icon.png` im Modul | ja | wenn vorhanden |
-| `assets/store-screenshots/` | `docs/screenshots/` beziehungsweise `docs/screenshots/wear/` | wenn vorhanden | wenn vorhanden |
+| `assets/store-screenshots/` | `docs/screenshots/store/` beziehungsweise `docs/screenshots/store/wear/` | wenn vorhanden | wenn vorhanden |
 
-Die Überschrift des obersten Changelog-Abschnitts muss
-`## Version <versionName> – <Datum>` lauten, sonst bricht der Build ab; fehlen
-`CHANGELOG.md` oder die Beschreibung, ebenso. Höchstens acht Bilder in
+Ein Abschnitt `## Noch nicht veröffentlicht` zuoberst gehört noch zu keiner
+Version und wird übersprungen. Die Überschrift des darauf folgenden obersten
+Versionsabschnitts muss `## Version <versionName> – <Datum>` lauten, sonst
+bricht der Build ab; fehlen `CHANGELOG.md` oder die Beschreibung, ebenso.
+Store-Bilder liegen nur in `docs/screenshots/store/` (Uhr:
+`docs/screenshots/store/wear/`); andere Bilder unter `docs/screenshots/`
+gelangen nicht in die APK. Höchstens acht Bilder in
 Dateinamenreihenfolge wandern als `01-<name>.<endung>`, `02-…` in die APK;
 Umlaute werden umgeschrieben, eine Nummer im Quellnamen entfällt. Liegt das Icon
 nicht als `store-icon.png` im Modul, setzt das Modul vor der Einbindung

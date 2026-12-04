@@ -2,7 +2,7 @@
 
 ## Android-App
 
-Die Store-Screenshots liegen in `docs/screenshots/` und wandern beim Bauen als
+Die Store-Screenshots liegen in `docs/screenshots/store/` und wandern beim Bauen als
 `assets/store-screenshots/` in die APK. Das Dashboard des Solvex Store übernimmt
 sie beim Hochladen; die Reihenfolge ergibt sich aus der führenden Nummer im
 Dateinamen, höchstens 8 Bilder.

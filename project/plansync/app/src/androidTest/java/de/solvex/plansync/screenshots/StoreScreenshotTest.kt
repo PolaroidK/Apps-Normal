@@ -66,7 +66,7 @@ import java.time.ZoneId
  * Der Dateiname bestimmt die Reihenfolge im Store, daher die führende Nummer.
  *
  * Aufruf über `.\gradlew.bat :app:captureStoreScreenshots`; der Task holt die
- * Bilder anschließend vom Emulator nach `docs/screenshots/`.
+ * Bilder anschließend vom Emulator nach `docs/screenshots/store/`.
  */
 @RunWith(AndroidJUnit4::class)
 class StoreScreenshotTest {
