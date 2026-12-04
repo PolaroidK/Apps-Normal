@@ -2,13 +2,13 @@
   "schema_version": 1,
   "standard_source": {
     "file_name": "Standards für Github.json",
-    "version": 11,
-    "sha256": "196f7f0542d6554b99f0bd76f55e57b70cbd95aa6030e644ae4d18b965610975",
-    "common_standard_sha256": "e23cfbfb77a92b570e623cf683a3c9df620ee8df9fddc4b46784eac7faf88c41"
+    "version": 12,
+    "sha256": "7daecdc083576ec4959b8d5d6bc925480302d0f96775758ef62be3c7521087d6",
+    "common_standard_sha256": "bd461188390fd16be8e6c54644f72c60e45f3ef7c0fad43cfe8f3d24d4ae05e3"
   },
   "common_standard": {
     "name": "Verbindlicher vollständiger Repository-, Projekt-, Qualitäts-, Pflege- und Auslieferungsstandard",
-    "version": 11,
+    "version": 12,
     "binding_framework": "Dieser Standard definiert den verbindlichen vollständigen Grundaufbau und die Arbeitsweise für alle beauftragten Repository-Arten, bestehende wie künftige Technologien und deren Kombinationen. Bei jeder Repository-Neuerstellung wird er einmalig vollständig in die lokale agent-rules.json übernommen; die einzige AGENTS.md im Stamm weist ausdrücklich deren Lesen im festgelegten Umfang und Befolgen an. Danach sind alle Regeln lokal verfügbar und werden bei jeder Planung, Prüfung, Änderung und jedem Abschluss angewandt. Die zentrale Quelldatei wird nicht bei jeder Arbeit erneut benötigt oder automatisch synchronisiert. Spätere Standardübernahmen in bestehende Repositories erfolgen auf entsprechenden Auftrag. Ausdrückliche Nutzerentscheidungen, Auftragsgrenzen, bestätigte Projekt-, Sicherheits-, Versions- und Auslieferungsverträge sowie begründete Abweichungen bleiben maßgeblich. Vereinbare projektspezifische Regeln werden in der lokalen JSON erhalten. Bei einem reinen Prüfauftrag wird die Einhaltung geprüft, ohne Dateien zu ändern. Der Standard allein beauftragt keine Commits, Pushes, Veröffentlichungen oder produktiven Bereitstellungen.",
     "prompt": {
       "task": "Erstelle, prüfe oder pflege das Repository im beauftragten Umfang nach diesem vollständigen Standard. Er dient nicht nur einer README-Überarbeitung, sondern bestimmt Repository-Aufbau, Agentenanweisungen, Dokumentation, Ressourcen, Codequalität, Konfiguration, Abhängigkeiten, Sicherheit, Daten, CI, Auslieferung und lokale sowie versionierte Ordnung. Wende die gemeinsamen Pflichten immer und die Technologie- und Fähigkeitsprofile nach tatsächlicher Relevanz an. Stimme alle Dateien, Verweise, Build-, Start-, Prüf- und Auslieferungswege aufeinander und auf den tatsächlichen Code ab. Bei einem reinen Prüfauftrag liefere Befunde und passende Korrekturen, ohne Dateien zu ändern. Neue Produktfunktionen oder Veröffentlichungen benötigen einen entsprechenden Auftrag.",
@@ -799,7 +799,7 @@
           ],
           "structure": [
             "permissions auf Workflow-Ebene contents: read; nur der Veröffentlichungsjob erhält contents: write.",
-            "concurrency auf Workflow-Ebene: Prüfwege mit group ${{ github.workflow }}-${{ github.ref }} und cancel-in-progress: true; Release-Wege je Tag ohne Abbruch.",
+            "concurrency auf Workflow-Ebene: Prüfwege mit group <Dateiname ohne .yml>-${{ github.workflow }}-${{ github.ref }} und cancel-in-progress: true; der Dateiname hält die Gruppe eindeutig, wenn ein Release-Weg mehrere Prüfwege per workflow_call aufruft und github.workflow dort den Aufrufer nennt. Release-Wege je Tag ohne Abbruch.",
             "Jeder Checkout setzt persist-credentials: false. Externe Actions sind an Commit-SHAs gebunden und in allen Repositories auf demselben Stand. Uploads setzen retention-days: 1.",
             "Gleichartige Prüfjobs mehrerer Bereiche laufen über den wiederverwendbaren Prüfablauf ihrer Technik; der Bereichs-Workflow übergibt nur Parameter. Bereichseigene Zusatzjobs benötigen einen fachlichen Grund."
           ],
@@ -890,7 +890,7 @@
           "Erhalte stabile Produkt-, Paket-, App-, Protokoll- und Ressourcenkennungen, sofern keine Änderung beauftragt ist. Bei Umbenennungen auch Dateizuordnungen, Deep Links, Updatepfade, Signaturidentität und externe Aufrufer berücksichtigen.",
           "Prüfe bei Netzwerkschnittstellen ungültige oder veraltete Antworten, fehlende Felder, Timeouts, Wiederverbindung, doppelte oder verspätete Nachrichten und Versionsunterschiede, soweit relevant. Lege fest, wie Aktualität, Reihenfolge und wiederholte Verarbeitung fachlich behandelt werden.",
           "Verändere externe Referenz- oder Gegenstellen-Repositories nur im ausdrücklich beauftragten Umfang. Halte notwendige Gegenstellenänderungen als konkrete Übergabe mit Vertrag und Abnahmekriterien fest; behaupte keine Ende-zu-Ende-Abnahme einer ungeprüften Gegenseite.",
-          "Eigene Programme und Scripts, die eine Produkt-, Paket- oder Scriptkennung in umgekehrter Domänenform oder als Namensraum benötigen, verwenden einheitlich de.solvex.<name> in Kleinbuchstaben, etwa de.solvex.radiomischwerk. Keine Konto-, Repository- oder fremden Firmennamen als Kennung. Zufallskennungen wie GUIDs und von einer Plattform vergebene Kennungen bleiben unverändert. Beim Wechsel einer bereits ausgelieferten Kennung werden Update-, Deinstallations- und Datenbezug erhalten, etwa durch Festschreiben der bisherigen Installations-GUID, oder der Umstieg wird dokumentiert; ein Wechsel benötigt die Entscheidung des Nutzers."
+          "Eigene Programme und Scripts, die eine Produkt-, Paket- oder Scriptkennung in umgekehrter Domänenform oder als Namensraum benötigen, verwenden einheitlich de.solvex.<name> in Kleinbuchstaben, etwa de.solvex.radiomischwerk. Als Hersteller (Company, Manufacturer, Publisher, Copyright-Inhaber) tragen eigene Programme einheitlich Solvex; Windows-Programme installieren nach C:\\Program Files\\Solvex\\<Produkt>. Keine Konto-, Repository- oder fremden Firmennamen als Kennung. Zufallskennungen wie GUIDs und von einer Plattform vergebene Kennungen bleiben unverändert. Beim Wechsel einer bereits ausgelieferten Kennung werden Update-, Deinstallations- und Datenbezug erhalten, etwa durch Festschreiben der bisherigen Installations-GUID, oder der Umstieg wird dokumentiert; ein Wechsel benötigt die Entscheidung des Nutzers."
         ]
       },
       "data_and_state": {
@@ -1353,6 +1353,14 @@
           "Versionsstellen: <Product> und <ReleaseAsset> für .NET, config/app.config für UserApps, innere project/-Ebene.",
           "Stammprüfung: Abweichungen nehmen Befunde über Schlüsselpfad und Pfad aus; repositoryeigene Zusatzprüfung check_repository_local.py.",
           "Gerätetests: feste Emulatoren aus repository_rules, Installation mit -g, Testdaten über test:device:prepare."
+        ]
+      },
+      {
+        "version": 12,
+        "date": "2026-12-04",
+        "changes": [
+          "Prüfwege-concurrency mit Dateinamen in der Gruppe: per workflow_call aufgerufene Prüfwege eines Release-Wegs brechen sich nicht mehr gegenseitig ab und können parallel laufen.",
+          "Einheitlicher Hersteller Solvex für eigene Programme, Windows-Installationsordner C:\\Program Files\\Solvex\\<Produkt>."
         ]
       }
     ],

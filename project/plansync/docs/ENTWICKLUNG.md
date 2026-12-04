@@ -171,7 +171,7 @@ Die Web-App wird unabhängig davon nur auf ausdrücklichen Auftrag mit
   `repository-web-check.yml`.
 - `plansync-check-firebase.yml`: Functions-Syntaxprüfung und -Tests sowie
   Regeltests gegen die Emulatoren.
-- `plansync-release.yml`: ruft die drei Prüfwege nacheinander auf, danach Stufe 4:
+- `plansync-release.yml`: ruft die drei Prüfwege parallel auf, dazu Stufe 4:
   die Browser-Abnahme (`test:acceptance`) gegen die Emulatoren und die
   Gerätetests über `repository-device-check.yml`; anschließend baut,
   signiert und veröffentlicht nur bei manuellem Start auf dem Bereichstag

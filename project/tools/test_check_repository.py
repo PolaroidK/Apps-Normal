@@ -28,7 +28,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{{{ github.workflow }}}}-${{{{ github.ref }}}}
+  group: probe-check-${{{{ github.workflow }}}}-${{{{ github.ref }}}}
   cancel-in-progress: true
 jobs:
   test:
@@ -46,7 +46,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: repository-check-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   stamm:
@@ -126,7 +126,7 @@ class StammpruefungTest(unittest.TestCase):
         else:
             content |= {
                 'README.md': f'# Probe\n\n![CI](https://github.com/x/y/actions/workflows/check.yml/badge.svg) [Release 1.0]({release_link})\n',
-                '.github/workflows/check.yml': CHECK.replace('probe-check.yml', 'check.yml').replace('project/probe/**', 'project/**'),
+                '.github/workflows/check.yml': CHECK.replace('probe-check', 'check').replace('project/probe/**', 'project/**'),
                 '.github/workflows/release.yml': RELEASE,
             }
         content |= files or {}
@@ -184,6 +184,12 @@ class StammpruefungTest(unittest.TestCase):
         deviation = ('project_directory_standard.file_catalog.base_contents (.gitattributes): Roh.md ist mit -text ausgenommen. '
                      'Grund: Test. Dauerhaft.')
         self.assertEqual(self.messages(self.repository(files=extra, deviations=[deviation])), [])
+
+    def test_pruefweg_ohne_dateinamen_in_der_gruppe_wird_gemeldet(self):
+        """Per workflow_call nennt github.workflow den Aufrufer; nur der Dateiname hält die Gruppe eindeutig."""
+        ambiguous = CHECK.replace('group: probe-check-', 'group: ')
+        found = '\n'.join(self.messages(self.repository(files={'.github/workflows/probe-check.yml': ambiguous})))
+        self.assertIn('probe-check.yml: Prüfweg löst überholte Läufe nicht eindeutig ab', found)
 
     def test_code_pakete_mit_sammelordnernamen_sind_erlaubt(self):
         root = self.repository(files={'project/probe/src/data/backup/Sicherung.kt': 'package data.backup\n',

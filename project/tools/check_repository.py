@@ -586,8 +586,11 @@ def workflow_findings(repo):
             out.append(Finding(structure, path, f'{path}: wiederverwendbarer Prüfablauf ohne eigene concurrency'))
         if kind != 'reusable' and not has_concurrency:
             out.append(Finding(structure, path, f'{path}: concurrency fehlt'))
-        if kind in ('check', 'stem') and not re.search(r'group: \$\{\{ github\.workflow \}\}-\$\{\{ github\.ref \}\}\s*\n\s*cancel-in-progress: true', text):
-            out.append(Finding(structure, path, f'{path}: Prüfweg löst überholte Läufe nicht ab'))
+        # Der Dateiname hält die Gruppe eindeutig, auch wenn ein Release-Weg mehrere Prüfwege per workflow_call aufruft.
+        group = re.escape(name[:-4]) + r'-\$\{\{ github\.workflow \}\}-\$\{\{ github\.ref \}\}'
+        if kind in ('check', 'stem') and not re.search(r'group: ' + group + r'\s*\n\s*cancel-in-progress: true', text):
+            out.append(Finding(structure, path, f'{path}: Prüfweg löst überholte Läufe nicht eindeutig ab '
+                                                f'(group {name[:-4]}-${{{{ github.workflow }}}}-${{{{ github.ref }}}})'))
         checkouts = len(re.findall(r'uses:\s*actions/checkout@', text))
         if checkouts > len(re.findall(r'persist-credentials:\s*false', text)):
             out.append(Finding(structure, path, f'{path}: Checkout ohne persist-credentials: false'))
