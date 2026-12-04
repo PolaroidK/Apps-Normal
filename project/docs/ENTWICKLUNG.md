@@ -8,7 +8,7 @@ Prüfen der einzelnen Produkte stehen in `project/<bereich>/docs/ENTWICKLUNG.md`
 
 - Python 3.11 oder neuer für Stammprüfung und Release-Werkzeuge
 - JDK 21 und Android SDK für die Android-Bereiche
-- PowerShell 7 für `Get-SignedRelease.ps1`
+- PowerShell 7 für die Windows-Werkzeuge (`windows-release`, `dotnet-tests`)
 - GnuPG für die verschlüsselte Signiersicherung
 
 Weitere Werkzeuge wie Node.js nennt die Anleitung des jeweiligen Bereichs.
@@ -142,8 +142,8 @@ Gemeinsame Bausteine:
   liefert nur seine Kernaktion als Umsetzung von
   `de.solvex.androidtest.Kernaktion`.
 - `project/tools/android-release/` mit `project/gradle/android-release.gradle`:
-  Versionsschema, Signierung, Sicherungsprüfung und Abruf veröffentlichter
-  Releases; jeder Bereich liefert nur `project/<bereich>/signing/release.json`. Details in der
+  Versionsschema, Signierung, Sicherungsprüfung und Paketprüfung der
+  Release-APKs; jeder Bereich liefert nur `project/<bereich>/signing/release.json`. Details in der
   [Signieranleitung](SIGNIERUNG.md).
 - `project/gradle/android-store-inhalte.gradle`: Store-Inhalte im Paket, siehe
   [Store-Inhalte](#store-inhalte).
@@ -153,15 +153,6 @@ Gemeinsame Bausteine:
   Testhelfer der npm-Pakete (Stufen als Ordner unter `tests/`, Auswahl der
   Funktionstests über `testplan.json` und `select_tests.py`). Ein Bereich darf
   mehrere npm-Pakete haben; das Paket ist das Arbeitsverzeichnis von `npm run`.
-- `project/tools/release-ablage/ReleaseAblage.psm1`: gemeinsame Release-Ablage
-  für jede Auslieferungsart mit Datei-Assets (sauberer Stand gleich GitHub,
-  Bereichstag über `release_state.py`, Release-Assets gegen ihren GitHub-Digest,
-  bytegleiche Ablage unter `<Dokumente>/Releases/<Art>/<Produkt>` ohne
-  Überschreiben). Genutzt von `android-release/Get-SignedRelease.ps1` und
-  `windows-release/Get-WindowsRelease.ps1`; dessen Produktdaten stehen in
-  `Directory.Build.props` (`<Version>`, `<Product>`, `<ReleaseAsset>`).
-  `windows-release/Test-WindowsRelease.ps1` prüft beide an einem synthetischen
-  Repository (Job `windows_werkzeuge` in `repository-check.yml`).
 - `project/tools/dotnet-tests/Test-Stufen.ps1`: Teststufen der .NET-Produkte
   (`-Bereich <bereich> -Stufe <1-4>`). Testprojekte sind `tests/*/*.csproj`,
   Tests tragen das xUnit-Trait `Category` mit `Grundlagen`, `Grundtest`,
@@ -208,8 +199,7 @@ pruef-workflows).
 Für das ganze Repository:
 
 - `repository-check.yml`: Stammprüfung und Tests der gemeinsamen Werkzeuge
-  einschließlich der Release-Werkzeuge und der sicheren Releaseablage, bei
-  jedem Push und Pull Request.
+  einschließlich der Release-Werkzeuge, bei jedem Push und Pull Request.
 - `repository-artifact-cleanup.yml`: räumt nach jedem Release-Lauf dessen
   Artefakte auf.
 
@@ -250,11 +240,6 @@ erstellt ein eigener Job mit `contents: write` den GitHub-Release mit dem Titel
 „<Produktname> <Version>“, `docs/RELEASE_NOTES.md` als unverändertem Text und
 den abgelegten APKs; vorhandene Releases werden nicht überschrieben.
 
-Nach einer Veröffentlichung legt das Abrufwerkzeug die geprüften APKs in der
-persönlichen Releaseablage ab; normale Builds verändern sie nicht:
-
-```powershell
-pwsh -NoProfile -File project/tools/android-release/Get-SignedRelease.ps1 -Area <bereich>
-```
-
-Voraussetzungen und Ablageorte stehen in der [Signieranleitung](SIGNIERUNG.md).
+Die Releases-Ablage füllt Brieftaube aus den veröffentlichten GitHub-Releases;
+Werkzeuge und Workflows dieses Repositorys legen dort nichts ab. Voraussetzungen
+des signierten Builds stehen in der [Signieranleitung](SIGNIERUNG.md).

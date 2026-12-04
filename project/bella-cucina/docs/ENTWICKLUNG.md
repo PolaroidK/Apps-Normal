@@ -99,8 +99,8 @@ Das Werkzeug fragt das Passwort der verschlüsselten Signiersicherung verdeckt a
 prüft die Signieridentität und baut die Release-APK nach
 `build/bella-cucina/app/outputs/apk/release/`. Schlüssel und
 `.local/bella-cucina/keystore.properties` entstehen nur vorübergehend und werden auch nach Fehlern
-entfernt. Voraussetzungen und die Ablage veröffentlichter Releases stehen in der
-[Signieranleitung](../../docs/SIGNIERUNG.md).
+entfernt. Voraussetzungen stehen in der [Signieranleitung](../../docs/SIGNIERUNG.md); die
+Releases-Ablage füllt Brieftaube aus den veröffentlichten GitHub-Releases.
 
 ## CI
 

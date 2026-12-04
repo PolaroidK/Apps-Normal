@@ -5,7 +5,7 @@
 PlanSync besteht aus einer Smartphone-App, einer Wear-OS-App, einer Web-App und
 Firebase-Backendfunktionen. Quellcode und Build-Eingaben liegen unter
 `project/plansync/`; alle Gradle- und Web-Ausgaben liegen im Repository-Stamm unter
-`build/plansync/`. Ein Export signierter APKs erfolgt nur ausdrücklich.
+`build/plansync/`. Die Releases-Ablage füllt Brieftaube aus den veröffentlichten GitHub-Releases.
 Android-spezifische gemeinsame Typen liegen in einem fachlich benannten Modul;
 Web- und Functions-Code bleiben eigenständige Produktoberflächen außerhalb des
 Gradle-Modulgraphen.

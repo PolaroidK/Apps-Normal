@@ -47,9 +47,6 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           dotnet-version: '10.0.x'
-      - name: Ablage im Releases-Ordner prüfen
-        shell: pwsh
-        run: ./project/tools/windows-release/Test-WindowsRelease.ps1
       - name: Installer-Abnahme prüfen
         shell: pwsh
         run: ./project/tools/windows-release/Test-WindowsInstallerProbe.ps1

@@ -118,7 +118,7 @@ def verify_apks(area, project, config, certificate):
     return apks
 
 
-def build(area, password, *, verify_only=False, export_dir=None, tasks=None):
+def build(area, password, *, verify_only=False, tasks=None):
     project, config = area_config(area)
     backup = Path(os.environ.get('ANDROID_SIGNING_BACKUP_FILE') or BACKUP)
     gpg = os.environ.get('SIGNING_GPG') or shutil.which('gpg')
@@ -184,12 +184,6 @@ def build(area, password, *, verify_only=False, export_dir=None, tasks=None):
         if written:
             # Selbst angelegte kurzlebige Klartextgeheimnisse niemals in den Papierkorb.
             keystore_config.unlink(missing_ok=True)
-    if export_dir and not verify_only:
-        powershell = shutil.which('pwsh')
-        verification.require(bool(powershell), 'Für den ausdrücklich gewählten GitHub-Export wird PowerShell 7 benötigt.')
-        result = subprocess.run([powershell, '-NoProfile', '-File', str(HERE / 'Get-SignedRelease.ps1'), '-Area', area,
-                                 '-DestinationRoot', str(Path(export_dir).expanduser().resolve())], cwd=REPOSITORY)
-        verification.require(result.returncode == 0, 'Der lokale Build war erfolgreich; der GitHub-Export wurde nicht abgeschlossen.')
 
 
 if __name__ == '__main__':
@@ -198,11 +192,10 @@ if __name__ == '__main__':
         parser.add_argument('--area', required=True, choices=areas(), help='Android-Bereich unter project/.')
         parser.add_argument('--password-env', help='Name einer geschützten Passwort-Umgebungsvariablen; niemals das Passwort als Argument angeben.')
         parser.add_argument('--verify-only', action='store_true', help='Entschlüsselung, Zertifikat und echte Signierprobe ohne App-Build prüfen.')
-        parser.add_argument('--export-dir', help='Optionale persönliche Release-Wurzel; legt den geprüften GitHub-Release dort ab.')
         parser.add_argument('--tasks', nargs='+', help='Gradle-Tasks; Standard aus release.json des Bereichs.')
         args = parser.parse_args()
         password = os.environ.get(args.password_env) if args.password_env else getpass.getpass('Passwort der verschlüsselten Signiersicherung: ')
-        build(args.area, password, verify_only=args.verify_only, export_dir=args.export_dir, tasks=args.tasks)
+        build(args.area, password, verify_only=args.verify_only, tasks=args.tasks)
         print('BESTANDEN: Signiersicherung genutzt; kurzlebige Schlüssel- und Konfigurationsdateien entfernt.')
     except Exception as error:
         print('Signierter Release fehlgeschlagen: ' + (str(error) if isinstance(error, RuntimeError) else type(error).__name__), file=sys.stderr)

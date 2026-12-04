@@ -1,4 +1,4 @@
-# Signierung und Release-Ablage der Android-Apps
+# Signierung der Android-Apps
 
 Alle Android-Apps des Repositorys (Bella Cucina, InstaSave, PlanSync, Solvex) verwenden dieselbe
 Solvex-Signieridentität. Erwarteter Zertifikat-Fingerabdruck (SHA-256), versioniert in
@@ -11,7 +11,7 @@ Angaben in `project/<bereich>/signing/release.json`:
 
 | Feld | Bedeutung |
 | --- | --- |
-| `produkt` | Produktname, zugleich Ordner unter `<Dokumente>/Releases/Android/` |
+| `produkt` | Produktname, zugleich Ordner der Releases-Ablage unter `<Dokumente>/Releases/Android/` |
 | `paket` | erwartete Paketkennung aller APKs des Bereichs |
 | `gradleTasks` | Standard-Tasks des lokalen signierten Builds |
 | `apks` | je APK `art` (Ablageordner `App` oder `Watch`), Gradle-`modul`, Release-Dateiname `datei` und optional Pflicht-`assets` |
@@ -50,7 +50,6 @@ Archivpasswort.
 | `--verify-only` | nur Sicherung, Zertifikat und Signierprobe prüfen, ohne App-Build |
 | `--password-env NAME` | Passwort aus einer geschützten Umgebungsvariablen lesen; nie das Passwort selbst als Argument |
 | `--tasks …` | andere Gradle-Tasks statt der Standardauswahl |
-| `--export-dir <wurzel>` | nach dem Build den veröffentlichten GitHub-Release mit `Get-SignedRelease.ps1` ablegen |
 
 Mit `r8Diagnosen` sichert das Skript zu jeder APK das R8-Mapping unter
 `~/.android/release-diagnostics/<paket>/<APK-SHA-256>/`. Unter Windows erhält dieser Ordner eine private
@@ -74,25 +73,11 @@ Die Datei legen nur `build_signed_release.py` und die Release-Workflows an und e
 Ohne sie entsteht eine unsignierte Release-APK, etwa für eine R8-Prüfung; Debug-Builds verwenden den
 lokalen Debug-Schlüssel. Ersatzschlüssel gibt es nicht.
 
-## Veröffentlichten Release ablegen
+## Releases-Ablage
 
-```powershell
-pwsh -NoProfile -File project/tools/android-release/Get-SignedRelease.ps1 -Area <bereich>
-```
-
-Die Hilfe startet keinen Workflow und veröffentlicht nichts. Sie lädt die APKs des Releases
-`<bereich>/v<Version>`, prüft GitHub-Prüfsumme, Signatur, Paketkennung und Version und legt sie erst
-danach unter `<Dokumente>/Releases/Android/<produkt>/App/` beziehungsweise `Watch/` ab. Abweichende
-vorhandene Zieldateien werden nicht überschrieben. `-DestinationRoot` wählt ein anderes eigenes Ziel,
-`-WhatIf` zeigt nur das Vorhaben. Liegen alle APKs schon in der Ablage, endet die Hilfe ohne Download.
-Das Android-SDK wird über `ANDROID_HOME`, `ANDROID_SDK_ROOT` oder den Standardort von Android Studio
-gefunden.
-
-Voraussetzungen sind Windows, GitHub CLI mit Zugriff, Android Build Tools und ein sauberer lokaler
-Stand, der dem GitHub-Standardbranch entspricht. Der Bereichstag muss lokal und auf GitHub auf
-denselben Commit zeigen, und der Bereich darf sich seitdem nicht geändert haben. Ausgenommen sind
-`UEBERBLICK.md` und `docs/`; die in die APK eingebettete Produktbeschreibung (`## Beschreibung` in
-`UEBERBLICK.md`) muss aber unverändert sein.
+Die Releases-Ablage füllt Brieftaube aus den veröffentlichten GitHub-Releases: die APKs liegen unter
+`<Dokumente>/Releases/Android/<produkt>/App/` beziehungsweise `Watch/`. Brieftaube liest dafür
+`signing/release.json` des Bereichs. Werkzeuge und Workflows dieses Repositorys legen dort nichts ab.
 
 ## GitHub
 
@@ -110,4 +95,4 @@ benötigen eigene Secrets und Veröffentlichungsrechte.
 - Der Abnahmelauf eines Release-Wegs (`publish=false`) ist zugleich die Prüfung der Sicherung in der CI:
   Er entschlüsselt sie, signiert und gleicht das Zertifikat ab, ohne Werte auszugeben.
 - `repository-check.yml` prüft die gemeinsamen Werkzeuge bei jedem Push mit synthetischen Daten:
-  Passwort- und Secretweg sowie die sichere Ablage.
+  Passwort- und Secretweg.

@@ -45,16 +45,12 @@
           "sha256": "d583afc2935c3a85280d7a4a902d6d042a67d37a95a35bb6a6269c84c8c4da41"
         },
         {
-          "path": "project/tools/android-release/Get-SignedRelease.ps1",
-          "sha256": "3f4a2a2cdce8fba839f25349b771ee1e5a110bcd3f753bfd7e62730233889710"
-        },
-        {
           "path": "project/tools/android-release/archive_diagnostics.py",
           "sha256": "a5dc214ef1d3851b8c77f7d88cac10b87650af0e72ecdc271f165f2d8c640969"
         },
         {
           "path": "project/tools/android-release/build_signed_release.py",
-          "sha256": "44feaa069ceba5574d2a0b950388e011388e4e2a5f9c313cf9bf6ba545b88f5b"
+          "sha256": "8630529295c07447c721ec1712f0b68f880a042b7ce2de2e220489ccce2d5939"
         },
         {
           "path": "project/tools/android-release/certificate.sha256",
@@ -175,16 +171,6 @@
       ]
     },
     {
-      "name": "release-ablage",
-      "leading": "Apps-Normal",
-      "files": [
-        {
-          "path": "project/tools/release-ablage/ReleaseAblage.psm1",
-          "sha256": "a875071287ca94fe4a9730d10034d9b6fd4db4da68ceccafef7ec877b2bfdab4"
-        }
-      ]
-    },
-    {
       "name": "release-stand",
       "leading": "Apps-Normal",
       "files": [
@@ -231,20 +217,12 @@
       "leading": "Apps-Normal",
       "files": [
         {
-          "path": "project/tools/windows-release/Get-WindowsRelease.ps1",
-          "sha256": "46f02afbd11630e12f341a783a9fdbc436ac64c841d35513c69e70008be0829f"
-        },
-        {
           "path": "project/tools/windows-release/Test-WindowsInstaller.ps1",
           "sha256": "b8045baaea4f795858b5232172d7ba794393f73bd872c7d3ad0dba526759df16"
         },
         {
           "path": "project/tools/windows-release/Test-WindowsInstallerProbe.ps1",
           "sha256": "89b664ab902655d23d768930fee42c9143d5bc1fa70cd63ea0b405e71816c3f7"
-        },
-        {
-          "path": "project/tools/windows-release/Test-WindowsRelease.ps1",
-          "sha256": "cf826ba433b0251ed08f3bb8b361302cbc84fc7791614497e9a7dd8ec8009aa9"
         }
       ]
     }

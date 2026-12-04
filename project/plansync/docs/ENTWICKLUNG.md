@@ -154,8 +154,8 @@ python project/tools/android-release/build_signed_release.py --area plansync
 
 Der Build signiert App und Uhr mit der gemeinsamen Solvex-Signiersicherung,
 prüft beide APKs einschließlich Store-Inhalten und legt
-`PlanSync_<Version>_APP.apk` und `PlanSync_<Version>_WATCH.apk` ab. Normale
-Builds exportieren nichts. Voraussetzungen stehen in der
+`PlanSync_<Version>_APP.apk` und `PlanSync_<Version>_WATCH.apk` unter
+`build/plansync/delivery/` ab. Voraussetzungen stehen in der
 [Signieranleitung](../../docs/SIGNIERUNG.md).
 
 Die Web-App wird unabhängig davon nur auf ausdrücklichen Auftrag mit

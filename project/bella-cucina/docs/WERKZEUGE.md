@@ -4,8 +4,8 @@
 Gradle-Modul: die Android-App baut und läuft ohne dieses Verzeichnis, und
 `settings.gradle.kts` verweist nicht darauf. Die Begründung, warum das Werkzeug
 im Repository liegt, steht in
-[ARCHITEKTUR](ARCHITEKTUR.md#entscheidungen). Signierung und
-Release-Ablage übernehmen die gemeinsamen Werkzeuge in
+[ARCHITEKTUR](ARCHITEKTUR.md#entscheidungen). Die Signierung
+übernimmt der gemeinsame Baustein in
 `project/tools/android-release/` ([Signieranleitung](../../docs/SIGNIERUNG.md)).
 
 ## rezept-import
