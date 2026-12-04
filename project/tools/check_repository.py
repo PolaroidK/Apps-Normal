@@ -122,8 +122,10 @@ def words(text):
 def path_patterns(text):
     """Pfadangaben einer Abweichung als reguläre Ausdrücke; <platzhalter> und * stehen für einen Pfadteil."""
     patterns = []
-    for token in re.findall(r'[A-Za-z0-9_.<>*\-]+(?:/[A-Za-z0-9_.<>*\-]*)+|[A-Za-z0-9_<>*\-]*[A-Za-z0-9_>*]\.[A-Za-z0-9]+', text):
-        token = token.strip('.').strip()
+    for token in re.findall(r'[A-Za-z0-9_.<>*\-]+(?:/[A-Za-z0-9_.<>*\-]*)+|[A-Za-z0-9_<>*\-]*[A-Za-z0-9_>*]\.[A-Za-z0-9]+'
+                            r'|(?<![A-Za-z0-9_.])\.[A-Za-z][A-Za-z0-9_\-]*', text):
+        # Punktdateien wie .gitattributes behalten ihren führenden Punkt.
+        token = token.rstrip('.').strip() if re.match(r'\.[A-Za-z]', token) else token.strip('.').strip()
         if not token or token.startswith('..'):
             continue
         body = re.escape(token.rstrip('/'))

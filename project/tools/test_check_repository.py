@@ -178,6 +178,13 @@ class StammpruefungTest(unittest.TestCase):
         root = self.repository(deviations=['Freitext ohne Schlüsselpfad: Stand.'])
         self.assertIn('nicht im Format', '\n'.join(self.messages(root)))
 
+    def test_abweichung_fuer_eine_punktdatei_nimmt_ihren_befund_aus(self):
+        extra = {'.gitattributes': '\n'.join(BASE['.gitattributes']) + '\n"Roh.md" -text\n'}
+        self.assertIn('.gitattributes: Grundinhalt aus base_contents weicht ab', '\n'.join(self.messages(self.repository(files=extra))))
+        deviation = ('project_directory_standard.file_catalog.base_contents (.gitattributes): Roh.md ist mit -text ausgenommen. '
+                     'Grund: Test. Dauerhaft.')
+        self.assertEqual(self.messages(self.repository(files=extra, deviations=[deviation])), [])
+
     def test_code_pakete_mit_sammelordnernamen_sind_erlaubt(self):
         root = self.repository(files={'project/probe/src/data/backup/Sicherung.kt': 'package data.backup\n',
                                       'project/probe/src/ui/archive/Woche.kt': 'package ui.archive\n'})
