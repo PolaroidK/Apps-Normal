@@ -175,8 +175,8 @@ Gemeinsame Bausteine:
   Windows-Repositories MSI). Der Test läuft ohne Netz gegen eine nachgebildete API.
 - `release_state.py` (Release-Stand, Versionsstelle je Technik), `run_device_tests.py` mit
   `repository-device-check.yml` (Gerätetests), `select_tests.py` (Testauswahl)
-  und `render-header.mjs` (Kopfbild aus `project/assets/header.svg`:
-  `node project/tools/render-header.mjs`).
+  und `kopfbild/` (Kopfbild aus `project/assets/header.svg`:
+  `npm ci --prefix project/tools/kopfbild`, dann `node project/tools/kopfbild/render-header.mjs`).
 
 Apps-Normal ist das führende Repository aller gemeinsamen Bausteine. Es enthält
 alles, was die anderen Repositories (Apps-DB, Knuddels mit seinen UserApps,
