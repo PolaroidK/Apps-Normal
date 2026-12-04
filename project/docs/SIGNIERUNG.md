@@ -88,13 +88,6 @@ vorhandene Zieldateien werden nicht überschrieben. `-DestinationRoot` wählt ei
 Das Android-SDK wird über `ANDROID_HOME`, `ANDROID_SDK_ROOT` oder den Standardort von Android Studio
 gefunden.
 
-Alle Bereiche auf einmal, unabhängig vom eigenen Arbeitsstand, und auf Wunsch bei jeder Anmeldung:
-
-```powershell
-pwsh -NoProfile -File project/tools/release-ablage/Sync-ReleaseAblage.ps1            # sofort
-pwsh -NoProfile -File project/tools/release-ablage/Sync-ReleaseAblage.ps1 -Register  # Windows-Aufgabe
-```
-
 Voraussetzungen sind Windows, GitHub CLI mit Zugriff, Android Build Tools und ein sauberer lokaler
 Stand, der dem GitHub-Standardbranch entspricht. Der Bereichstag muss lokal und auf GitHub auf
 denselben Commit zeigen, und der Bereich darf sich seitdem nicht geändert haben. Ausgenommen sind

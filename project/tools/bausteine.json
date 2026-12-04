@@ -181,10 +181,6 @@
         {
           "path": "project/tools/release-ablage/ReleaseAblage.psm1",
           "sha256": "a875071287ca94fe4a9730d10034d9b6fd4db4da68ceccafef7ec877b2bfdab4"
-        },
-        {
-          "path": "project/tools/release-ablage/Sync-ReleaseAblage.ps1",
-          "sha256": "011c882b6dac6d3fc7e95aa9ceae4f568eaa9df40796f301668187c8b23c0352"
         }
       ]
     },
