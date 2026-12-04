@@ -2,6 +2,7 @@ name: Bella Cucina Release
 # Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag bella-cucina/v<Version>).
 # Prüft den Tag, führt den Prüfweg des Bereichs vollständig per workflow_call aus,
 # baut und signiert über project/tools/android-release/ und veröffentlicht nur mit publish=true.
+# Nach der Tag-Prüfung laufen alle Jobs parallel; publish wartet auf alle und veröffentlicht nur, wenn alle grün sind.
 on:
   workflow_dispatch:
     inputs:
@@ -44,7 +45,7 @@ jobs:
 
   build:
     name: Signiert bauen und prüfen
-    needs: [check]
+    needs: tag
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -83,7 +84,7 @@ jobs:
   publish:
     name: GitHub-Release anlegen
     if: inputs.publish
-    needs: build
+    needs: [check, build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

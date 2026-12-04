@@ -2,6 +2,7 @@ name: Solvex Release
 # Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag solvex/v<Version>).
 # Prüft den Tag, führt den Prüfweg des Bereichs vollständig per workflow_call aus,
 # baut und signiert über project/tools/android-release/ und veröffentlicht nur mit publish=true.
+# Nach der Tag-Prüfung laufen alle Jobs parallel; publish wartet auf alle und veröffentlicht nur, wenn alle grün sind.
 on:
   workflow_dispatch:
     inputs:
@@ -44,7 +45,7 @@ jobs:
 
   acceptance:
     name: Browser und Functions gegen Firebase-Emulatoren (Stufe 4)
-    needs: check
+    needs: tag
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -88,7 +89,7 @@ jobs:
 
   build:
     name: Signiert bauen und prüfen
-    needs: [acceptance]
+    needs: tag
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -127,7 +128,7 @@ jobs:
   publish:
     name: GitHub-Release anlegen
     if: inputs.publish
-    needs: build
+    needs: [check, acceptance, build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

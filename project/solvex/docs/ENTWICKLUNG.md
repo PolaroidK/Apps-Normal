@@ -102,8 +102,8 @@ npm run test:ratings --prefix project/solvex/web
 - **Abnahme (Stufe 4):** `test:acceptance` in `firebase/rules-tests` führt gegen die
   lokalen Emulatoren die Abnahme aus `tests/abnahme/` aus: die Admin-SDK- und
   Windows-Katalog-Läufe der Functions (`firebase/functions/tests/abnahme/`), das
-  Dashboard und den Windows-Katalog im Browser. Der Release-Weg führt sie vor dem
-  signierten Build aus. Lokal braucht der Browserlauf Parser-Fixtures; der
+  Dashboard und den Windows-Katalog im Browser. Der Release-Weg führt sie parallel zum
+  signierten Build aus und veröffentlicht nur, wenn sie grün ist. Lokal braucht der Browserlauf Parser-Fixtures; der
   Fixture-Ordner darf noch nicht existieren:
 
   ```powershell

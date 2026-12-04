@@ -231,17 +231,19 @@ Ein Tag-Push veröffentlicht nichts. Der Release-Weg `<bereich>-release.yml`
 wird manuell auf dem bestehenden Bereichstag gestartet („Use workflow from“:
 Tag `<bereich>/v<Version>`, Eingabe `tag` mit demselben Wert). Er
 
-1. prüft mit `release_state.py --release` (Baustein release-stand), dass Tag, Versionsstelle
+1. prüft zuerst mit `release_state.py --release` (Baustein release-stand), dass Tag, Versionsstelle
    und die erste Zeile von `docs/RELEASE_NOTES.md` („<Produktname> <Version>“)
    zusammenpassen,
-2. führt den Prüfweg des Bereichs per `workflow_call` vollständig aus, bei
+2. führt danach parallel den Prüfweg des Bereichs per `workflow_call` vollständig aus, bei
    PlanSync zusätzlich die Gerätetests der Stufe 4 über
    `repository-device-check.yml`,
-3. baut und signiert mit `build_signed_release.py` aus der Signiersicherung,
+3. baut und signiert, ebenfalls parallel, mit `build_signed_release.py` aus der Signiersicherung,
    prüft Zertifikat, Paketdaten und Store-Inhalte und legt die APKs unter
    `build/<bereich>/delivery/` ab.
 
-Ohne `publish=true` endet er dort als Abnahmelauf. Nur mit `publish=true`
+Die Jobs warten nicht aufeinander; die Dauer entspricht dem längsten Job. Ohne
+`publish=true` endet er dort als Abnahmelauf. Nur mit `publish=true` und erst,
+wenn alle Jobs grün sind,
 erstellt ein eigener Job mit `contents: write` den GitHub-Release mit dem Titel
 „<Produktname> <Version>“, `docs/RELEASE_NOTES.md` als unverändertem Text und
 den abgelegten APKs; vorhandene Releases werden nicht überschrieben.

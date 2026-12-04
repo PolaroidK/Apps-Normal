@@ -92,7 +92,9 @@ function Save-ReleaseAsset {
         throw "Ein vollständiger veröffentlichter Release mit genau $($Names.Count) Datei(en) ist erforderlich."
     }
     New-Item -ItemType Directory -Path $Directory -Force | Out-Null
-    foreach ($name in $Names) {
+    foreach ($configured in $Names) {
+        # GitHub speichert Leerzeichen in Asset-Namen als Punkt; abgelegt wird unter dem Namen des Releases.
+        $name = $configured.Replace(' ', '.')
         $assets = @($release.assets | Where-Object { $_.name -ceq $name })
         if ($assets.Count -ne 1) { throw "Das Asset $name fehlt oder ist mehrdeutig." }
         $digest = [regex]::Match([string]$assets[0].digest, '^sha256:([a-fA-F0-9]{64})$')

@@ -2,6 +2,7 @@ name: PlanSync Release
 # Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag plansync/v<Version>).
 # Prüft den Tag, führt den Prüfweg des Bereichs vollständig per workflow_call aus und die Gerätetests der Stufe 4,
 # baut und signiert über project/tools/android-release/ und veröffentlicht nur mit publish=true.
+# Nach der Tag-Prüfung laufen alle Jobs parallel; publish wartet auf alle und veröffentlicht nur, wenn alle grün sind.
 on:
   workflow_dispatch:
     inputs:
@@ -43,16 +44,16 @@ jobs:
     uses: ./.github/workflows/plansync-check.yml
 
   check_web:
-    needs: check
+    needs: tag
     uses: ./.github/workflows/plansync-check-web.yml
 
   check_firebase:
-    needs: check_web
+    needs: tag
     uses: ./.github/workflows/plansync-check-firebase.yml
 
   acceptance:
     name: Browser gegen Firebase-Emulatoren (Stufe 4)
-    needs: check_firebase
+    needs: tag
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -80,7 +81,7 @@ jobs:
 
   device:
     name: Gerätetests (Stufe 4)
-    needs: check_firebase
+    needs: tag
     uses: ./.github/workflows/repository-device-check.yml
     with:
       area: plansync
@@ -89,7 +90,7 @@ jobs:
 
   build:
     name: Signiert bauen und prüfen
-    needs: [acceptance, device]
+    needs: tag
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -128,7 +129,7 @@ jobs:
   publish:
     name: GitHub-Release anlegen
     if: inputs.publish
-    needs: build
+    needs: [check, check_web, check_firebase, acceptance, device, build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
