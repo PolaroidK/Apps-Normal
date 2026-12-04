@@ -83,15 +83,13 @@ function Get-ReleaseTagCommit {
     return [pscustomobject]@{ Remote = $remote; Commit = $commit }
 }
 
-function Save-ReleaseAsset {
-    <# Lädt genau die erwarteten Assets eines veröffentlichten Releases und prüft sie gegen ihren GitHub-Digest. #>
-    param([Parameter(Mandatory)][string]$Remote, [Parameter(Mandatory)][string]$Tag,
-          [Parameter(Mandatory)][string[]]$Names, [Parameter(Mandatory)][string]$Directory)
+function Get-ReleaseAssetHash {
+    <# Erwartete Assets eines vollständigen veröffentlichten Releases mit ihrem GitHub-Digest, ohne Download. #>
+    param([Parameter(Mandatory)][string]$Remote, [Parameter(Mandatory)][string]$Tag, [Parameter(Mandatory)][string[]]$Names)
     $release = Invoke-GhText @('api', "repos/$Remote/releases/tags/$([uri]::EscapeDataString($Tag))") | ConvertFrom-Json
     if ($release.draft -or $release.prerelease -or $release.tag_name -cne $Tag -or @($release.assets).Count -ne $Names.Count) {
         throw "Ein vollständiger veröffentlichter Release mit genau $($Names.Count) Datei(en) ist erforderlich."
     }
-    New-Item -ItemType Directory -Path $Directory -Force | Out-Null
     foreach ($configured in $Names) {
         # GitHub speichert Leerzeichen in Asset-Namen als Punkt; abgelegt wird unter dem Namen des Releases.
         $name = $configured.Replace(' ', '.')
@@ -99,7 +97,32 @@ function Save-ReleaseAsset {
         if ($assets.Count -ne 1) { throw "Das Asset $name fehlt oder ist mehrdeutig." }
         $digest = [regex]::Match([string]$assets[0].digest, '^sha256:([a-fA-F0-9]{64})$')
         if (-not $digest.Success) { throw "Die GitHub-Prüfsumme für $name fehlt." }
-        $hash = $digest.Groups[1].Value.ToUpperInvariant()
+        [pscustomobject]@{ Name = $name; Hash = $digest.Groups[1].Value.ToUpperInvariant() }
+    }
+}
+
+function Test-ReleaseStored {
+    <# Wahr, wenn alle Ziele schon bytegleich zum GitHub-Digest abgelegt sind; eine abweichende Zieldatei bricht ab. #>
+    param([Parameter(Mandatory)][string]$Remote, [Parameter(Mandatory)][string]$Tag,
+          [Parameter(Mandatory)][string[]]$Names, [Parameter(Mandatory)][string[]]$Destinations)
+    $expected = @(Get-ReleaseAssetHash -Remote $Remote -Tag $Tag -Names $Names)
+    $stored = $true
+    for ($i = 0; $i -lt $expected.Count; $i++) {
+        if (-not (Test-Path -LiteralPath $Destinations[$i])) { $stored = $false; continue }
+        if ((Get-FileHash -LiteralPath $Destinations[$i] -Algorithm SHA256).Hash -ne $expected[$i].Hash) { throw 'Eine abweichende Zieldatei wird nicht überschrieben.' }
+    }
+    return $stored
+}
+
+function Save-ReleaseAsset {
+    <# Lädt genau die erwarteten Assets eines veröffentlichten Releases und prüft sie gegen ihren GitHub-Digest. #>
+    param([Parameter(Mandatory)][string]$Remote, [Parameter(Mandatory)][string]$Tag,
+          [Parameter(Mandatory)][string[]]$Names, [Parameter(Mandatory)][string]$Directory)
+    $expected = @(Get-ReleaseAssetHash -Remote $Remote -Tag $Tag -Names $Names)
+    New-Item -ItemType Directory -Path $Directory -Force | Out-Null
+    foreach ($asset in $expected) {
+        $name = $asset.Name
+        $hash = $asset.Hash
         Invoke-GhText @('release', 'download', $Tag, '--repo', $Remote, '--pattern', $name, '--dir', $Directory) | Write-Verbose
         $path = Join-Path $Directory $name
         if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $hash) { throw "Downloadprüfung für $name fehlgeschlagen." }
@@ -145,4 +168,4 @@ function Copy-VerifiedRelease {
     foreach ($file in $Files) { Copy-VerifiedFile $file.Path $file.Destination $file.Hash }
 }
 
-Export-ModuleMember -Function Move-WorkingItemToRecycleBin, Get-ReleaseDestination, Get-ReleaseTagCommit, Save-ReleaseAsset, Copy-VerifiedFile, Copy-VerifiedRelease
+Export-ModuleMember -Function Move-WorkingItemToRecycleBin, Get-ReleaseDestination, Get-ReleaseTagCommit, Get-ReleaseAssetHash, Test-ReleaseStored, Save-ReleaseAsset, Copy-VerifiedFile, Copy-VerifiedRelease

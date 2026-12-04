@@ -46,7 +46,7 @@
         },
         {
           "path": "project/tools/android-release/Get-SignedRelease.ps1",
-          "sha256": "6dc3b41da6bc02994e3ae3116c753d17d0dd1d0030e892ed0a845053449eacee"
+          "sha256": "3f4a2a2cdce8fba839f25349b771ee1e5a110bcd3f753bfd7e62730233889710"
         },
         {
           "path": "project/tools/android-release/archive_diagnostics.py",
@@ -180,7 +180,11 @@
       "files": [
         {
           "path": "project/tools/release-ablage/ReleaseAblage.psm1",
-          "sha256": "bc8c8883560c740c48c43acbf0792edce403fc86ade354be6055cc0e218b94f3"
+          "sha256": "a875071287ca94fe4a9730d10034d9b6fd4db4da68ceccafef7ec877b2bfdab4"
+        },
+        {
+          "path": "project/tools/release-ablage/Sync-ReleaseAblage.ps1",
+          "sha256": "011c882b6dac6d3fc7e95aa9ceae4f568eaa9df40796f301668187c8b23c0352"
         }
       ]
     },
@@ -232,7 +236,7 @@
       "files": [
         {
           "path": "project/tools/windows-release/Get-WindowsRelease.ps1",
-          "sha256": "44439102a9dc87b58ed105455fa090870c74b50eb77c0eba2ac761bdc3744b7b"
+          "sha256": "1e6df2e3547a0cd733121f17f28377d09e8f97d20d2a164b2295f1fbe800c600"
         },
         {
           "path": "project/tools/windows-release/Test-WindowsInstaller.ps1",
@@ -244,7 +248,7 @@
         },
         {
           "path": "project/tools/windows-release/Test-WindowsRelease.ps1",
-          "sha256": "2bfaccc5d04955c5b6d69d5a6671504ee29c47763a00c851f115f1c0529a9ab4"
+          "sha256": "d4f40ff1648b4711663f2c30e7902447a09e59be59101c05d886afdf49cada08"
         }
       ]
     }

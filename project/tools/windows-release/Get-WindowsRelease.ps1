@@ -34,6 +34,7 @@ $tag = "$Area/v$version"
 $DestinationRoot = Get-ReleaseDestination -Kind 'Windows' -Product $product -Override $DestinationRoot
 if (-not $PSCmdlet.ShouldProcess("$tag → $DestinationRoot", 'Geprüfte GitHub-Auslieferung ablegen')) { return }
 $state = Get-ReleaseTagCommit -Root $repository -Area $Area -Tag $tag
+if (Test-ReleaseStored -Remote $state.Remote -Tag $tag -Names @($name) -Destinations @(Join-Path $DestinationRoot $name)) { Write-Host "$tag liegt bereits geprüft in der Ablage."; return }
 $stagingRoot = Join-Path $repository "build/$Area/release-download"
 $staging = Join-Path $stagingRoot ([guid]::NewGuid().ToString('N'))
 try {

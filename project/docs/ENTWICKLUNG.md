@@ -162,6 +162,11 @@ Gemeinsame Bausteine:
   `Directory.Build.props` (`<Version>`, `<Product>`, `<ReleaseAsset>`).
   `windows-release/Test-WindowsRelease.ps1` prüft beide an einem synthetischen
   Repository (Job `windows_werkzeuge` in `repository-check.yml`).
+  `release-ablage/Sync-ReleaseAblage.ps1` ruft beide für alle Bereiche auf,
+  und zwar in einem frischen Arbeitsbaum vom GitHub-Stand unter
+  `build/release-ablage/`; der eigene Arbeitsstand darf dabei unsauber sein.
+  Bereits abgelegte Releases überspringt es. Mit `-Register` läuft es als
+  Windows-Aufgabe bei jeder Anmeldung.
 - `project/tools/dotnet-tests/Test-Stufen.ps1`: Teststufen der .NET-Produkte
   (`-Bereich <bereich> -Stufe <1-4>`). Testprojekte sind `tests/*/*.csproj`,
   Tests tragen das xUnit-Trait `Category` mit `Grundlagen`, `Grundtest`,
@@ -249,10 +254,14 @@ erstellt ein eigener Job mit `contents: write` den GitHub-Release mit dem Titel
 den abgelegten APKs; vorhandene Releases werden nicht überschrieben.
 
 Nach einer Veröffentlichung legt das Abrufwerkzeug die geprüften APKs in der
-persönlichen Releaseablage ab; normale Builds verändern sie nicht:
+persönlichen Releaseablage ab; normale Builds verändern sie nicht. Einmal
+eingerichtet, geschieht das bei jeder Anmeldung für alle Bereiche von selbst:
 
 ```powershell
-pwsh -NoProfile -File project/tools/android-release/Get-SignedRelease.ps1 -Area <bereich>
+pwsh -NoProfile -File project/tools/release-ablage/Sync-ReleaseAblage.ps1 -Register
 ```
+
+Ohne Schalter läuft der Abgleich sofort; einen einzelnen Bereich holt
+`project/tools/android-release/Get-SignedRelease.ps1 -Area <bereich>`.
 
 Voraussetzungen und Ablageorte stehen in der [Signieranleitung](SIGNIERUNG.md).

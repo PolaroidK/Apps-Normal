@@ -17,6 +17,7 @@ $global:ReleaseBytes = 'synthetisches Setup'
 $global:ReleaseDigest = $null
 $global:ReleaseCommit = $null
 $global:ReleaseHead = $null
+$global:ReleaseDownloads = 0
 function global:gh {
     $global:LASTEXITCODE = 0
     $a = $args
@@ -26,7 +27,7 @@ function global:gh {
     if ($a[0] -eq 'api' -and $a[1] -eq 'repos/example/test/releases/tags/probe%2Fv1.2') {
         return (@{ tag_name = 'probe/v1.2'; draft = $false; prerelease = $false; assets = @(@{ name = 'Probe-1.2-x64.msi'; digest = $global:ReleaseDigest }) } | ConvertTo-Json -Depth 4)
     }
-    if ($a[0] -eq 'release' -and $a[1] -eq 'download') { [IO.File]::WriteAllText((Join-Path $a[[Array]::IndexOf($a, '--dir') + 1] 'Probe-1.2-x64.msi'), $global:ReleaseBytes); return }
+    if ($a[0] -eq 'release' -and $a[1] -eq 'download') { $global:ReleaseDownloads++; [IO.File]::WriteAllText((Join-Path $a[[Array]::IndexOf($a, '--dir') + 1] 'Probe-1.2-x64.msi'), $global:ReleaseBytes); return }
     $global:LASTEXITCODE = 1
     "Unerwarteter Aufruf: $a"
 }
@@ -58,7 +59,9 @@ try {
     Set-Digest $global:ReleaseBytes
     & $tool -Area probe -DestinationRoot $target
     if ([IO.File]::ReadAllText($file) -cne $global:ReleaseBytes) { throw 'Ablage ist nicht bytegleich.' }
+    $downloads = $global:ReleaseDownloads
     & $tool -Area probe -DestinationRoot $target
+    if ($global:ReleaseDownloads -ne $downloads) { throw 'Ein bereits abgelegter Release wurde erneut geladen.' }
 
     [IO.File]::WriteAllText($file, 'vorhandene abweichende Datei')
     Assert-Refused { & $tool -Area probe -DestinationRoot $target } 'nicht überschrieben'
@@ -73,7 +76,7 @@ try {
     Invoke-Git @('commit', '-qm', 'Produkt ändern') | Out-Null
     $global:ReleaseHead = (Invoke-Git @('rev-parse', 'HEAD')).Trim()
     Assert-Refused { & $tool -Area probe -DestinationRoot (Join-Path $run 'andere') } 'seit dem Release geändert'
-    Write-Host 'BESTANDEN: Prüfsumme, bytegleiche Ablage, Wiederholung, Überschreibschutz, GitHub-Tag und Release-Stand.'
+    Write-Host 'BESTANDEN: Prüfsumme, bytegleiche Ablage, Wiederholung ohne Download, Überschreibschutz, GitHub-Tag und Release-Stand.'
     # Negativfälle hinterlassen einen Exit-Code ungleich 0; GitHub beendet pwsh-Schritte mit $LASTEXITCODE.
     $global:LASTEXITCODE = 0
 } finally {

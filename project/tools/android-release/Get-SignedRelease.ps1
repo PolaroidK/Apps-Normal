@@ -28,16 +28,21 @@ $tag = "$Area/v$version"
 if (-not $PSCmdlet.ShouldProcess("$tag → $DestinationRoot", 'Geprüfte GitHub-APKs ablegen')) { return }
 if (-not $IsWindows) { throw 'Der lokale Export benötigt Windows und den Papierkorb.' }
 $state = Get-ReleaseTagCommit -Root $repository -Area $Area -Tag $tag
-$sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } elseif ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { $null }
-if (-not $sdk) { throw 'ANDROID_HOME oder ANDROID_SDK_ROOT fehlt.' }
+$apks = @($config.apks)
+$names = @($apks | ForEach-Object { $_.datei.Replace('{version}', $version) })
+# GitHub speichert Leerzeichen in Asset-Namen als Punkt; so heißen die Dateien auch in der Ablage.
+$targets = @(for ($i = 0; $i -lt $apks.Count; $i++) { Join-Path (Join-Path $DestinationRoot $apks[$i].art) $names[$i].Replace(' ', '.') })
+if (Test-ReleaseStored -Remote $state.Remote -Tag $tag -Names $names -Destinations $targets) { Write-Host "$tag liegt bereits geprüft in der Ablage."; return }
+# Ohne Umgebungsvariable gilt der Standardort von Android Studio.
+$sdk = @($env:ANDROID_HOME, $env:ANDROID_SDK_ROOT, (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Android/Sdk')) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+if (-not $sdk) { throw 'Android-SDK fehlt: ANDROID_HOME setzen oder am Standardort installieren.' }
 $tools = Get-ChildItem -LiteralPath (Join-Path $sdk 'build-tools') -Directory | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'apksigner.bat') } | Sort-Object { [version]($_.Name -replace '-.*$','') } -Descending | Select-Object -First 1
 if (-not $tools) { throw 'Android Build Tools fehlen.' }
 $fingerprint = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'certificate.sha256') -Raw).Trim()
-$apks = @($config.apks)
 $stagingRoot = Join-Path $repository "build/$Area/release-download"
 $staging = Join-Path $stagingRoot ([guid]::NewGuid().ToString('N'))
 try {
-    $assets = @(Save-ReleaseAsset -Remote $state.Remote -Tag $tag -Names @($apks | ForEach-Object { $_.datei.Replace('{version}', $version) }) -Directory $staging)
+    $assets = @(Save-ReleaseAsset -Remote $state.Remote -Tag $tag -Names $names -Directory $staging)
     $files = for ($i = 0; $i -lt $apks.Count; $i++) {
         $asset = $assets[$i]
         $cert = & (Join-Path $tools.FullName 'apksigner.bat') verify --print-certs $asset.Path
@@ -46,7 +51,7 @@ try {
         if (-not $certificates.Count -or @($certificates | Where-Object { $_ -ine $fingerprint }).Count) { throw "Unerwartete Signieridentität in $($asset.Name)." }
         $badging = & (Join-Path $tools.FullName 'aapt2.exe') dump badging $asset.Path
         if ($LASTEXITCODE -ne 0 -or ($badging -join "`n") -notmatch ("package: name='" + [regex]::Escape($config.paket) + "'.*versionCode='" + [regex]::Escape($code) + "'.*versionName='" + [regex]::Escape($version) + "'") -or ($badging -join "`n") -match 'application-debuggable') { throw "Paketdaten in $($asset.Name) weichen ab." }
-        [pscustomobject]@{ Path = $asset.Path; Hash = $asset.Hash; Destination = (Join-Path (Join-Path $DestinationRoot $apks[$i].art) $asset.Name) }
+        [pscustomobject]@{ Path = $asset.Path; Hash = $asset.Hash; Destination = $targets[$i] }
     }
     Copy-VerifiedRelease -Files @($files)
     Write-Host 'Die APKs wurden anhand von GitHub-Prüfsumme, Solvex-Signatur und Paketdaten geprüft und abgelegt.'

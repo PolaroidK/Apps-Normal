@@ -84,7 +84,16 @@ Die Hilfe startet keinen Workflow und veröffentlicht nichts. Sie lädt die APKs
 `<bereich>/v<Version>`, prüft GitHub-Prüfsumme, Signatur, Paketkennung und Version und legt sie erst
 danach unter `<Dokumente>/Releases/Android/<produkt>/App/` beziehungsweise `Watch/` ab. Abweichende
 vorhandene Zieldateien werden nicht überschrieben. `-DestinationRoot` wählt ein anderes eigenes Ziel,
-`-WhatIf` zeigt nur das Vorhaben.
+`-WhatIf` zeigt nur das Vorhaben. Liegen alle APKs schon in der Ablage, endet die Hilfe ohne Download.
+Das Android-SDK wird über `ANDROID_HOME`, `ANDROID_SDK_ROOT` oder den Standardort von Android Studio
+gefunden.
+
+Alle Bereiche auf einmal, unabhängig vom eigenen Arbeitsstand, und auf Wunsch bei jeder Anmeldung:
+
+```powershell
+pwsh -NoProfile -File project/tools/release-ablage/Sync-ReleaseAblage.ps1            # sofort
+pwsh -NoProfile -File project/tools/release-ablage/Sync-ReleaseAblage.ps1 -Register  # Windows-Aufgabe
+```
 
 Voraussetzungen sind Windows, GitHub CLI mit Zugriff, Android Build Tools und ein sauberer lokaler
 Stand, der dem GitHub-Standardbranch entspricht. Der Bereichstag muss lokal und auf GitHub auf
