@@ -2,7 +2,9 @@ name: PlanSync Release
 # Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag plansync/v<Version>).
 # Prüft den Tag, führt den Prüfweg des Bereichs vollständig per workflow_call aus und die Gerätetests der Stufe 4,
 # baut und signiert über project/tools/android-release/ und veröffentlicht nur mit publish=true.
-# Nach der Tag-Prüfung laufen alle Jobs parallel; publish wartet auf alle und veröffentlicht nur, wenn alle grün sind.
+# Nach der Tag-Prüfung laufen die Jobs parallel; publish wartet auf alle und veröffentlicht nur, wenn alle grün sind.
+# Die drei Prüfwege laufen nacheinander: Aufgerufen teilen sie die concurrency-Gruppe des Aufrufers
+# (github.workflow ist dann der Release-Weg) und würden sich sonst gegenseitig abbrechen.
 on:
   workflow_dispatch:
     inputs:
@@ -44,11 +46,11 @@ jobs:
     uses: ./.github/workflows/plansync-check.yml
 
   check_web:
-    needs: tag
+    needs: [tag, check]
     uses: ./.github/workflows/plansync-check-web.yml
 
   check_firebase:
-    needs: tag
+    needs: [tag, check_web]
     uses: ./.github/workflows/plansync-check-firebase.yml
 
   acceptance:

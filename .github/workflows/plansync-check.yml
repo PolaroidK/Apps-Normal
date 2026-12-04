@@ -2,9 +2,9 @@ name: PlanSync prüfen
 on:
   push:
     branches: ['**']
-    paths: ['project/plansync/**', 'project/gradle/**', 'project/tools/android-grundtest/**', '.github/workflows/plansync-check.yml', '.github/workflows/repository-android-check.yml']
+    paths: ['project/plansync/**', 'project/gradle/**', 'project/tools/android-grundtest/**', 'project/tools/select_tests.py', '.github/workflows/plansync-check.yml', '.github/workflows/repository-android-check.yml']
   pull_request:
-    paths: ['project/plansync/**', 'project/gradle/**', 'project/tools/android-grundtest/**', '.github/workflows/plansync-check.yml', '.github/workflows/repository-android-check.yml']
+    paths: ['project/plansync/**', 'project/gradle/**', 'project/tools/android-grundtest/**', 'project/tools/select_tests.py', '.github/workflows/plansync-check.yml', '.github/workflows/repository-android-check.yml']
   workflow_call:
   workflow_dispatch:
 permissions:

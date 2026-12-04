@@ -2,9 +2,9 @@ name: InstaSave prüfen
 on:
   push:
     branches: ['**']
-    paths: ['project/instasave/**', 'project/gradle/**', 'project/tools/android-grundtest/**', '.github/workflows/instasave-check.yml', '.github/workflows/repository-android-check.yml', '.github/workflows/repository-web-check.yml']
+    paths: ['project/instasave/**', 'project/gradle/**', 'project/tools/android-grundtest/**', 'project/tools/select_tests.py', '.github/workflows/instasave-check.yml', '.github/workflows/repository-android-check.yml', '.github/workflows/repository-web-check.yml']
   pull_request:
-    paths: ['project/instasave/**', 'project/gradle/**', 'project/tools/android-grundtest/**', '.github/workflows/instasave-check.yml', '.github/workflows/repository-android-check.yml', '.github/workflows/repository-web-check.yml']
+    paths: ['project/instasave/**', 'project/gradle/**', 'project/tools/android-grundtest/**', 'project/tools/select_tests.py', '.github/workflows/instasave-check.yml', '.github/workflows/repository-android-check.yml', '.github/workflows/repository-web-check.yml']
   workflow_call:
   workflow_dispatch:
 permissions:

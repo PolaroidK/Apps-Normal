@@ -236,12 +236,14 @@ Tag `<bereich>/v<Version>`, Eingabe `tag` mit demselben Wert). Er
    zusammenpassen,
 2. führt danach parallel den Prüfweg des Bereichs per `workflow_call` vollständig aus, bei
    PlanSync zusätzlich die Gerätetests der Stufe 4 über
-   `repository-device-check.yml`,
+   `repository-device-check.yml`. Hat ein Bereich mehrere Prüfwege (PlanSync: Android, Web,
+   Firebase), laufen diese nacheinander: Per `workflow_call` aufgerufen, gilt für sie die
+   concurrency-Gruppe des Release-Wegs, und gleichzeitige Aufrufe würden sich abbrechen,
 3. baut und signiert, ebenfalls parallel, mit `build_signed_release.py` aus der Signiersicherung,
    prüft Zertifikat, Paketdaten und Store-Inhalte und legt die APKs unter
    `build/<bereich>/delivery/` ab.
 
-Die Jobs warten nicht aufeinander; die Dauer entspricht dem längsten Job. Ohne
+Sonst warten die Jobs nicht aufeinander; die Dauer entspricht der längsten Kette. Ohne
 `publish=true` endet er dort als Abnahmelauf. Nur mit `publish=true` und erst,
 wenn alle Jobs grün sind,
 erstellt ein eigener Job mit `contents: write` den GitHub-Release mit dem Titel
