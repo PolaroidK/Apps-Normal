@@ -9,6 +9,17 @@ android {
     testOptions.unitTests.includeAndroidResources = true
 }
 
+// Fehlschläge zeigen in der Konsole Ursache und Stacktrace; der CI-Lauf hat sonst
+// nur die Kurzform und keinen Testbericht.
+tasks.withType(Test).configureEach {
+    testLogging {
+        events 'failed'
+        exceptionFormat 'full'
+        showCauses true
+        showStackTraces true
+    }
+}
+
 dependencies {
     testImplementation katalog.findBundle('grundtest').get()
 }

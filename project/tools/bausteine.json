@@ -20,7 +20,7 @@
       "files": [
         {
           "path": "project/gradle/android-grundtest.gradle",
-          "sha256": "824c37b57d9cc2f1c48585426071e4ceacbf56a304b40923000afb961eef07de"
+          "sha256": "96ea1fc8082fb91e74b06e4755c0847a185b6a5f5d3770cbb457d8e99000784e"
         },
         {
           "path": "project/gradle/funktionstests.gradle",
