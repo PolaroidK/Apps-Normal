@@ -39,6 +39,8 @@ def description(content):
     # Überschrift auf derselben Ebene. Bytes unverändert vergleichen.
     lines = content.splitlines(keepends=True)
     matches = [i for i, line in enumerate(lines) if line.strip().lower() == b'## beschreibung']
+    if not matches:
+        return b''  # Produkte ohne Store-Text (etwa Windows-Programme) haben keinen Abschnitt.
     if len(matches) != 1 or lines[matches[0]].strip() != b'## Beschreibung':
         raise RuntimeError('Der Store-Beschreibungsabschnitt ist nicht eindeutig.')
     start = matches[0]

@@ -48,7 +48,7 @@ ROOT_FILES = {'README.md', 'AGENTS.md', RULES_FILE, 'SECURITY.md', '.gitignore',
 PRODUCT_DOCS = {'UEBERBLICK.md', 'CHANGELOG.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md'}
 PRODUCT_DIRS = {'docs', 'licenses', 'assets', 'contracts', 'signing', 'tools', 'dist', 'gradle'}
 TECHNIQUE_FILES = re.compile(
-    r'^(?:settings\.gradle\.kts|build\.gradle\.kts|gradle\.properties|gradlew|gradlew\.bat|[A-Za-z0-9.]+\.slnx|Directory\.Build\.props'
+    r'^(?:settings\.gradle\.kts|build\.gradle\.kts|gradle\.properties|gradlew|gradlew\.bat|[A-Za-z0-9.\-]+\.slnx|Directory\.Build\.props'
     r'|Directory\.Packages\.props|global\.json|NuGet\.Config|package\.json|package-lock\.json|firebase\.json|\.firebaserc'
     r'|pyproject\.toml|testplan\.json|\.gitignore|tsconfig(?:\.[a-z]+)?\.json|[a-z]+\.config\.(?:js|mjs|cjs|ts|mts|json)'
     r'|\.npmrc|\.nvmrc|[^/]+\.example)$')

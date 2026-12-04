@@ -25,9 +25,9 @@ function global:gh {
     if ($a[0] -eq 'api' -and $a[1] -eq 'repos/example/test/commits/main') { return $global:ReleaseHead }
     if ($a[0] -eq 'api' -and $a[1] -like 'repos/example/test/git/ref/tags/*') { return (@{ object = @{ type = 'commit'; sha = $global:ReleaseCommit } } | ConvertTo-Json) }
     if ($a[0] -eq 'api' -and $a[1] -eq 'repos/example/test/releases/tags/probe%2Fv1.2') {
-        return (@{ tag_name = 'probe/v1.2'; draft = $false; prerelease = $false; assets = @(@{ name = 'Probe-1.2-x64.msi'; digest = $global:ReleaseDigest }) } | ConvertTo-Json -Depth 4)
+        return (@{ tag_name = 'probe/v1.2'; draft = $false; prerelease = $false; assets = @(@{ name = 'Probe-1.2-x64.msi'; digest = $global:ReleaseDigest }, @{ name = 'SHA256SUMS-1.2.txt'; digest = $global:ReleaseDigest }) } | ConvertTo-Json -Depth 4)
     }
-    if ($a[0] -eq 'release' -and $a[1] -eq 'download') { $global:ReleaseDownloads++; [IO.File]::WriteAllText((Join-Path $a[[Array]::IndexOf($a, '--dir') + 1] 'Probe-1.2-x64.msi'), $global:ReleaseBytes); return }
+    if ($a[0] -eq 'release' -and $a[1] -eq 'download') { $global:ReleaseDownloads++; [IO.File]::WriteAllText((Join-Path $a[[Array]::IndexOf($a, '--dir') + 1] $a[[Array]::IndexOf($a, '--pattern') + 1]), $global:ReleaseBytes); return }
     $global:LASTEXITCODE = 1
     "Unerwarteter Aufruf: $a"
 }
@@ -37,7 +37,7 @@ try {
     Copy-Item (Join-Path $PSScriptRoot 'Get-WindowsRelease.ps1') (Join-Path $repo 'project/tools/windows-release')
     Copy-Item (Join-Path $PSScriptRoot '../release-ablage/ReleaseAblage.psm1') (Join-Path $repo 'project/tools/release-ablage')
     Copy-Item (Join-Path $PSScriptRoot '../release_state.py') (Join-Path $repo 'project/tools')
-    Set-Content (Join-Path $repo 'project/probe/Directory.Build.props') '<Project><PropertyGroup><Version>1.2</Version><Product>Probe</Product><ReleaseAsset>Probe-$(Version)-x64.msi</ReleaseAsset></PropertyGroup></Project>'
+    Set-Content (Join-Path $repo 'project/probe/Directory.Build.props') '<Project><PropertyGroup><Version>1.2</Version><Product>Probe</Product><ReleaseAsset>Probe-$(Version)-x64.msi;SHA256SUMS-$(Version).txt</ReleaseAsset></PropertyGroup></Project>'
     Set-Content (Join-Path $repo 'project/probe/UEBERBLICK.md') "# Probe`n`n## Beschreibung`n`nText"
     Set-Content (Join-Path $repo 'project/probe/docs/RELEASE_NOTES.md') 'Probe 1.2'
     Set-Content (Join-Path $repo '.gitignore') '__pycache__/'
@@ -59,6 +59,7 @@ try {
     Set-Digest $global:ReleaseBytes
     & $tool -Area probe -DestinationRoot $target
     if ([IO.File]::ReadAllText($file) -cne $global:ReleaseBytes) { throw 'Ablage ist nicht bytegleich.' }
+    if (-not (Test-Path -LiteralPath (Join-Path $target 'SHA256SUMS-1.2.txt'))) { throw 'Zweite Auslieferungsdatei fehlt.' }
     $downloads = $global:ReleaseDownloads
     & $tool -Area probe -DestinationRoot $target
     if ($global:ReleaseDownloads -ne $downloads) { throw 'Ein bereits abgelegter Release wurde erneut geladen.' }
@@ -76,7 +77,7 @@ try {
     Invoke-Git @('commit', '-qm', 'Produkt ändern') | Out-Null
     $global:ReleaseHead = (Invoke-Git @('rev-parse', 'HEAD')).Trim()
     Assert-Refused { & $tool -Area probe -DestinationRoot (Join-Path $run 'andere') } 'seit dem Release geändert'
-    Write-Host 'BESTANDEN: Prüfsumme, bytegleiche Ablage, Wiederholung ohne Download, Überschreibschutz, GitHub-Tag und Release-Stand.'
+    Write-Host 'BESTANDEN: Prüfsumme, bytegleiche Ablage mehrerer Dateien, Wiederholung ohne Download, Überschreibschutz, GitHub-Tag und Release-Stand.'
     # Negativfälle hinterlassen einen Exit-Code ungleich 0; GitHub beendet pwsh-Schritte mit $LASTEXITCODE.
     $global:LASTEXITCODE = 0
 } finally {

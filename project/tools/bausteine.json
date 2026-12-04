@@ -190,11 +190,11 @@
       "files": [
         {
           "path": "project/tools/release_state.py",
-          "sha256": "d202874ab2da65cb57422d11b4af6096d3f05b3b8aaa48e30f43d5f45390639e"
+          "sha256": "217c4a01fb7398f18cad52e9d000952bd039350b04278ef31922123f6d4ea1d6"
         },
         {
           "path": "project/tools/test_release_state.py",
-          "sha256": "4f5a697c45164b8f8d603ade4dccb3fa91e953e2662a17b82bbb94bff886e43c"
+          "sha256": "f82f28ae73f3c0eadd6990694e0b8d76b2a8516a3796e6dae3872eaa68682618"
         }
       ]
     },
@@ -204,7 +204,7 @@
       "files": [
         {
           "path": "project/tools/check_repository.py",
-          "sha256": "2dd6b7ac102d4eec37edb0159dd3ba2e2562d15047709e50fd3857a16aa25fd6"
+          "sha256": "16b003546979a6db552dff96ab04e2d47823eb6126b6afb74162e8b69b1429d0"
         },
         {
           "path": "project/tools/test_check_repository.py",
@@ -232,7 +232,7 @@
       "files": [
         {
           "path": "project/tools/windows-release/Get-WindowsRelease.ps1",
-          "sha256": "1e6df2e3547a0cd733121f17f28377d09e8f97d20d2a164b2295f1fbe800c600"
+          "sha256": "937966726b0e3bff0634cf3b68f681a30d5dd762d83cd40f98156afa072bb290"
         },
         {
           "path": "project/tools/windows-release/Test-WindowsInstaller.ps1",
@@ -244,7 +244,7 @@
         },
         {
           "path": "project/tools/windows-release/Test-WindowsRelease.ps1",
-          "sha256": "d4f40ff1648b4711663f2c30e7902447a09e59be59101c05d886afdf49cada08"
+          "sha256": "8f6d1b7f169d9524b759eb477dc0bfd78f643c69a161a7c8b3189c3b35533ad3"
         }
       ]
     }

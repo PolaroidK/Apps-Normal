@@ -113,6 +113,10 @@ class AreaStateTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'Store-Beschreibung'):
             self.area_commit('storetext')
 
+    def test_overview_without_store_description_counts_as_empty(self):
+        """Produkte ohne Store-Text (etwa Windows-Programme) dürfen ihren Überblick ändern."""
+        self.assertEqual(state.description(b'# Programm\n\n## Funktionen\nNeu\n'), b'')
+
     def test_description_heading_change_is_rejected(self):
         """Eine veränderte Beschreibungsüberschrift macht den Abschnitt uneindeutig."""
         with self.assertRaises(RuntimeError):
