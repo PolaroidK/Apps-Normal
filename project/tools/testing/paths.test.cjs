@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { REPOSITORY_ROOT, areaPaths, removeBuildPath, tempDir } = require('./paths.cjs');
+const { REPOSITORY_ROOT, areaPaths, repositoryPaths, removeBuildPath, tempDir } = require('./paths.cjs');
 
 // Werkzeugtests schreiben nur unter build/tools/test-temp/.
 function fakeRepository(t) {
@@ -35,6 +35,20 @@ test('areaPaths nimmt zuerst die Bereichswurzel, sonst ein eindeutiges Paket ein
   assert.throws(() => areaPaths('flach', { root, projectRoot: path.join(root, 'project', 'tief', 'userapp') }), /Kein npm-Paket des Bereichs/);
   assert.throws(() => areaPaths('fehlt', { root }), /Bereich fehlt/);
   assert.throws(() => areaPaths('../flach', { root }), /Ungültiger Bereichsname/);
+});
+
+test('repositoryPaths liefert Emulator-Laufzeit und Knuddels-Referenzen am abgeflachten Ort, auch über areaPaths', t => {
+  const root = fakeRepository(t);
+  const erwartet = {
+    emulatorRoot: path.join(root, 'project', 'emulator', 'Emulator'),
+    externRoot: path.join(root, 'project', 'extern'),
+    apiReferenceRoot: path.join(root, 'project', 'extern', 'referenz'),
+  };
+  assert.deepEqual(repositoryPaths({ root }), erwartet);
+  const bereich = areaPaths('flach', { root });
+  for (const [name, ort] of Object.entries(erwartet)) assert.equal(bereich[name], ort);
+  assert.equal('apiRoot' in bereich, false);
+  assert.equal(repositoryPaths().emulatorRoot, path.join(REPOSITORY_ROOT, 'project', 'emulator', 'Emulator'));
 });
 
 test('tempDir legt einen eigenen Ordner unter build/<bereich>/test-temp an und räumt ihn nach dem Test auf', async t => {
