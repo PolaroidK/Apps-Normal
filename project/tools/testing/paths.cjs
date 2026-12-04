@@ -13,16 +13,13 @@ function checkAreaName(area) {
   return area;
 }
 
-// Arbeitsverzeichnis eines Bereichs ist der Ort seiner package.json: project/<bereich>/project oder,
-// bei dokumentierter tieferer Ebene (etwa mischwerk/project/userapp), der einzige direkte Unterordner damit.
+// Arbeitsverzeichnis eines Bereichs ist der Ort seiner package.json: die Bereichswurzel project/<bereich>/ selbst
+// oder, bei dokumentierter tieferer Ebene (etwa mischwerk/userapp), der einzige direkte Unterordner damit.
 function findProjectRoot(areaRoot) {
-  const inner = path.join(areaRoot, 'project');
-  if (fs.existsSync(path.join(inner, 'package.json'))) return inner;
-  const candidates = fs.existsSync(inner)
-    ? fs.readdirSync(inner, { withFileTypes: true })
-      .filter(entry => entry.isDirectory() && fs.existsSync(path.join(inner, entry.name, 'package.json')))
-      .map(entry => path.join(inner, entry.name))
-    : [];
+  if (fs.existsSync(path.join(areaRoot, 'package.json'))) return areaRoot;
+  const candidates = fs.readdirSync(areaRoot, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && fs.existsSync(path.join(areaRoot, entry.name, 'package.json')))
+    .map(entry => path.join(areaRoot, entry.name));
   return candidates.length === 1 ? candidates[0] : null;
 }
 

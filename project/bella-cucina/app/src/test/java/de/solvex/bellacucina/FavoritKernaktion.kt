@@ -1,10 +1,12 @@
 package de.solvex.bellacucina
 
 import android.app.Activity
+import com.google.firebase.firestore.FirebaseFirestore
 import de.solvex.androidtest.Kernaktion
 import de.solvex.bellacucina.data.Datenzugang
 import de.solvex.bellacucina.data.Rezept
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.tasks.await
 import org.junit.Assert.assertEquals
 
 /**
@@ -12,6 +14,13 @@ import org.junit.Assert.assertEquals
  * Favorit gemerkt. Ohne Anmeldung bleibt alles lokal, die Cloud wird nicht berührt.
  */
 class FavoritKernaktion : Kernaktion {
+    init {
+        // Der Grundtest lädt die Kernaktion vor dem App-Start. Ohne Netz liefert der
+        // Rezept-Listener nur Cache-Stände, die keine lokalen Löschungen auslösen; mit Netz
+        // würde ein echter Serverstand das Testrezept samt Favorit je nach Ankunftszeit löschen.
+        runBlocking { FirebaseFirestore.getInstance().disableNetwork().await() }
+    }
+
     private val rezept = Rezept(
         id = 4711,
         name = "Grundtest-Risotto",

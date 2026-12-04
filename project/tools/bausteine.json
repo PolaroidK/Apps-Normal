@@ -136,11 +136,11 @@
         },
         {
           "path": "project/tools/testing/paths.cjs",
-          "sha256": "12fad79c2ce42942e5d735e3c86d1da1ced9881189acd2e19a339ad95093cef1"
+          "sha256": "f98803f9efdd3bd42db0ec5fff9fbc6c1a4e0ab966e71ccbb82fb795114cd288"
         },
         {
           "path": "project/tools/testing/paths.test.cjs",
-          "sha256": "ef77354d39972fb570aa7c71535da77e127ebd0eff04b9b7c09831bcdaff81f3"
+          "sha256": "870c12dd9a4c91bb60ca2725faaebcffd4c3b1843ffda9966f8fb76bf6373c26"
         },
         {
           "path": "project/tools/testing/test-plan.cjs",
