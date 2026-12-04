@@ -158,3 +158,10 @@ jobs:
           mapfile -d '' files < <(find build/plansync/delivery -type f -name '*.apk' -print0 | sort -z)
           test "${#files[@]}" -gt 0
           gh release create "$RELEASE_TAG" "${files[@]}" --verify-tag --title "$product $version" --notes-file project/plansync/docs/RELEASE_NOTES.md --repo "$GITHUB_REPOSITORY"
+      - name: Veröffentlichte Assets mit den gebauten APKs abgleichen (Baustein release-abgleich)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find build/plansync/delivery -type f -name '*.apk' -print0 | sort -z)
+          python3 -B project/tools/release_assets.py --repo "$GITHUB_REPOSITORY" --tag "$RELEASE_TAG" "${files[@]}"

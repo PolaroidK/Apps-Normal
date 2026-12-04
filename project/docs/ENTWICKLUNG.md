@@ -165,6 +165,14 @@ Gemeinsame Bausteine:
   Installation einer älteren Version, Update, Deinstallation. Installiert wird
   nur auf einem isolierten GitHub-Runner; `Test-WindowsInstallerProbe.ps1`
   prüft sie an einem synthetischen MSI-Produkt.
+- `release_assets.py` (Baustein release-abgleich): gleicht nach dem Veröffentlichen die Assets
+  des GitHub-Release mit der gebauten Auslieferung ab. Es lädt jedes Asset über die GitHub-API
+  (Token aus `GITHUB_TOKEN`) erneut herunter und vergleicht Größe, SHA-256 und den von GitHub
+  gemeldeten Digest mit der lokalen Datei; fehlende, zusätzliche oder abweichende Assets lassen
+  den Lauf fehlschlagen. Aufruf
+  `python -B project/tools/release_assets.py --repo <besitzer/name> --tag <tag> <dateien…>`;
+  er ist für alle Auslieferungsarten mit Datei-Assets gedacht (hier APKs, in den
+  Windows-Repositories MSI). Der Test läuft ohne Netz gegen eine nachgebildete API.
 - `release_state.py` (Release-Stand, Versionsstelle je Technik), `run_device_tests.py` mit
   `repository-device-check.yml` (Gerätetests), `select_tests.py` (Testauswahl)
   und `render-header.mjs` (Kopfbild aus `project/assets/header.svg`:
@@ -238,7 +246,11 @@ Die Jobs warten nicht aufeinander; die Dauer entspricht dem längsten Job. Ohne
 wenn alle Jobs grün sind,
 erstellt ein eigener Job mit `contents: write` den GitHub-Release mit dem Titel
 „<Produktname> <Version>“, `docs/RELEASE_NOTES.md` als unverändertem Text und
-den abgelegten APKs; vorhandene Releases werden nicht überschrieben.
+den abgelegten APKs; vorhandene Releases werden nicht überschrieben. Danach lädt
+derselbe Job die Assets mit `release_assets.py` (Baustein release-abgleich) erneut
+von GitHub und vergleicht sie per SHA-256 und GitHub-Digest mit den gebauten APKs;
+bei Abweichung, fehlenden oder zusätzlichen Assets schlägt der Lauf fehl. Ein
+erfolgreicher Abgleich ist der Asset-Nachweis des Release.
 
 Die Releases-Ablage füllt Brieftaube aus den veröffentlichten GitHub-Releases;
 Werkzeuge und Workflows dieses Repositorys legen dort nichts ab. Voraussetzungen
