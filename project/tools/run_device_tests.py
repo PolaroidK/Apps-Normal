@@ -171,12 +171,14 @@ def instrument(sdk, area, serial, apks, logs, firebase, test_cases=None):
     if test_cases:
         command += ['-e', 'class', test_cases]
     result = run([*command, runners[0]],
-                 capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1800)
+                 capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1800, check=False)
     (logs / 'instrumentation.log').write_text(result.stdout + result.stderr, encoding='utf-8')
     logcat = run([adb, '-s', serial, 'logcat', '-d'], capture_output=True, text=True, encoding='utf-8',
                  errors='replace', check=False)
     (logs / 'logcat.log').write_text(logcat.stdout, encoding='utf-8')
     print(result.stdout[-4000:])
+    if result.returncode:
+        raise RuntimeError(f'Gerätetestprozess endete mit Code {result.returncode}: {result.stderr[-2000:]}\nGeräteausgabe: {result.stdout[-4000:]}\nLogcat-Ende: {logcat.stdout[-4000:]}')
     # am instrument endet auch bei fehlgeschlagenen Tests mit 0; maßgeblich ist der Bericht.
     result_count = re.search(r'OK \(([1-9][0-9]*) tests?\)', result.stdout)
     expected = len(test_cases.split(',')) if test_cases and all('#' in case for case in test_cases.split(',')) else None
