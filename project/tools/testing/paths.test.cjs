@@ -40,7 +40,7 @@ test('areaPaths nimmt zuerst die Bereichswurzel, sonst ein eindeutiges Paket ein
 test('repositoryPaths liefert Emulator-Laufzeit und Knuddels-Referenzen am abgeflachten Ort, auch über areaPaths', t => {
   const root = fakeRepository(t);
   const erwartet = {
-    emulatorRoot: path.join(root, 'project', 'emulator', 'Emulator'),
+    emulatorRoot: path.join(root, 'project', 'emulator', 'src'),
     externRoot: path.join(root, 'project', 'extern'),
     apiReferenceRoot: path.join(root, 'project', 'extern', 'referenz'),
   };
@@ -48,7 +48,7 @@ test('repositoryPaths liefert Emulator-Laufzeit und Knuddels-Referenzen am abgef
   const bereich = areaPaths('flach', { root });
   for (const [name, ort] of Object.entries(erwartet)) assert.equal(bereich[name], ort);
   assert.equal('apiRoot' in bereich, false);
-  assert.equal(repositoryPaths().emulatorRoot, path.join(REPOSITORY_ROOT, 'project', 'emulator', 'Emulator'));
+  assert.equal(repositoryPaths().emulatorRoot, path.join(REPOSITORY_ROOT, 'project', 'emulator', 'src'));
 });
 
 test('tempDir legt einen eigenen Ordner unter build/<bereich>/test-temp an und räumt ihn nach dem Test auf', async t => {

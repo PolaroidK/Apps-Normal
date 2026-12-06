@@ -1,10 +1,11 @@
 name: Gemeinsame Geräteprüfung
-# Wiederverwendbarer Baustein (Prüfstufe 3): Gerätetests eines Bereichs auf einem
+# Wiederverwendbarer Baustein (Prüfstufe 4): Gerätetests eines Bereichs auf einem
 # isolierten Emulator über project/tools/run_device_tests.py. Läuft nur vor Releases.
 on:
   workflow_call:
     inputs:
       area: {type: string, required: true}
+      test-cases: {type: string, default: ''}
       android-platform: {type: string, required: true}
       build-tools: {type: string, required: true}
       system-image: {type: string, default: 'system-images;android-35;google_apis;x86_64'}
@@ -35,7 +36,10 @@ jobs:
           PLATFORM: ${{ inputs.android-platform }}
           BUILD_TOOLS: ${{ inputs.build-tools }}
           IMAGE: ${{ inputs.system-image }}
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;$PLATFORM" "build-tools;$BUILD_TOOLS" emulator platform-tools "$IMAGE" > /dev/null
+        run: |
+          # „yes“ endet nach erfolgreicher Installation mit SIGPIPE; maßgeblich ist sdkmanager.
+          set +o pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;$PLATFORM" "build-tools;$BUILD_TOOLS" emulator platform-tools "$IMAGE" > /dev/null
       - name: Firebase-Emulatoren bereitstellen, falls der Bereich sie nutzt
         env:
           AREA: ${{ inputs.area }}
@@ -51,4 +55,8 @@ jobs:
         env:
           AREA: ${{ inputs.area }}
           IMAGE: ${{ inputs.system-image }}
-        run: python3 -B project/tools/run_device_tests.py --area "$AREA" --system-image "$IMAGE"
+          TEST_CASES: ${{ inputs.test-cases }}
+        run: |
+          args=(--area "$AREA" --system-image "$IMAGE")
+          if [ -n "$TEST_CASES" ]; then args+=(--test-cases "$TEST_CASES"); fi
+          python3 -B project/tools/run_device_tests.py "${args[@]}"

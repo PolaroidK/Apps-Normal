@@ -1,4 +1,4 @@
-"""Gemeinsamer Baustein für Gerätetests (Prüfstufe 3) aller Bereiche.
+"""Gemeinsamer Baustein für Gerätetests (Prüfstufe 4) aller Bereiche.
 
 Baut App und Test-APK eines Bereichs, startet einen isolierten Emulator ohne
 Fenster, installiert beide APKs und führt alle Gerätetests aus
@@ -147,7 +147,7 @@ def instrumentations(adb, serial, package):
     return re.findall(r'^instrumentation:(\S+/\S+) \(target=' + re.escape(package) + r'\)\s*$', listing, re.M)
 
 
-def instrument(sdk, area, serial, apks, logs, firebase):
+def instrument(sdk, area, serial, apks, logs, firebase, test_cases=None):
     adb = sdk / 'platform-tools' / ('adb' + SUFFIX)
     package = package_name(sdk, apks[0])
     # Der Emulator läuft mit -read-only; vorhandene Stände (etwa ein älterer Build mit
@@ -168,6 +168,8 @@ def instrument(sdk, area, serial, apks, logs, firebase):
                '-e', 'notPackage', f'{package}.screenshots']
     if firebase:
         command += ['-e', 'firebaseEmulators', 'true']
+    if test_cases:
+        command += ['-e', 'class', test_cases]
     result = run([*command, runners[0]],
                  capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1800)
     (logs / 'instrumentation.log').write_text(result.stdout + result.stderr, encoding='utf-8')
@@ -176,7 +178,9 @@ def instrument(sdk, area, serial, apks, logs, firebase):
     (logs / 'logcat.log').write_text(logcat.stdout, encoding='utf-8')
     print(result.stdout[-4000:])
     # am instrument endet auch bei fehlgeschlagenen Tests mit 0; maßgeblich ist der Bericht.
-    if 'INSTRUMENTATION_CODE: -1' not in result.stdout or re.search(
+    result_count = re.search(r'OK \(([1-9][0-9]*) tests?\)', result.stdout)
+    expected = len(test_cases.split(',')) if test_cases and all('#' in case for case in test_cases.split(',')) else None
+    if not result_count or (expected is not None and int(result_count.group(1)) != expected) or 'INSTRUMENTATION_CODE: -1' not in result.stdout or re.search(
             r'FAILURES!!!|INSTRUMENTATION_FAILED|INSTRUMENTATION_STATUS_CODE: -2|Process crashed', result.stdout):
         raise RuntimeError('Gerätetests fehlgeschlagen; siehe instrumentation.log und logcat.log.')
 
@@ -184,6 +188,7 @@ def instrument(sdk, area, serial, apks, logs, firebase):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--area', required=True)
+    parser.add_argument('--test-cases', help='kurze Abnahmefälle als kommagetrennte Klassen oder Klassenmethoden')
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--avd', help='vorhandenes AVD (lokal)')
     source.add_argument('--system-image', help='Systemabbild, aus dem ein AVD angelegt wird (CI)')
@@ -191,10 +196,14 @@ def main():
     parser.add_argument('--port', type=int, default=5582)
     parser.add_argument('--inside-firebase', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.test_cases and not all(re.fullmatch(r'[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+(?:#[A-Za-z_$][\w$]*)?', case) for case in args.test_cases.split(',')):
+        raise RuntimeError('Ungültiger Name eines Geräteabnahmefalls.')
     if args.port % 2 or not 5554 <= args.port <= 5682:
         raise RuntimeError('Der Emulator-Port muss gerade sein und zwischen 5554 und 5682 liegen.')
 
     services, binary = firebase_services(args.area), firebase_binary(args.area)
+    if args.test_cases and not services and (area_root(args.area) / 'app/google-services.json').exists():
+        raise RuntimeError('Für die Geräteabnahme ohne Firebase-Emulatoren muss ein Checkout ohne persönliche Firebase-Konfiguration verwendet werden.')
     if services and not args.inside_firebase:
         if binary is None:
             raise RuntimeError(f'Firebase-Emulatoren benötigt: zuerst npm ci --engine-strict in project/{args.area}/firebase/tests.')
@@ -220,7 +229,7 @@ def main():
     avd = args.avd or create_avd(sdk, args.area, args.system_image)
     process, serial = start_emulator(sdk, avd, args.port, logs)
     try:
-        instrument(sdk, args.area, serial, apks, logs, bool(services))
+        instrument(sdk, args.area, serial, apks, logs, bool(services), args.test_cases)
     finally:
         run([sdk / 'platform-tools' / ('adb' + SUFFIX), '-s', serial, 'emu', 'kill'], check=False,
             capture_output=True)

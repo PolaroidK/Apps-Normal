@@ -1,21 +1,27 @@
 name: Gemeinsame Firebase-Regelprüfung
-# Wiederverwendbarer Baustein: Regeltests eines Bereichs im lokalen Emulator. directory ist das npm-Paket
-# der Regeltests relativ zur Bereichswurzel; test:changed (Baustein npm-tests) wählt die Funktionstests bei
-# Push und Pull Request nach Änderung, sonst alle.
+# Ein Bereich kann mehrere npm-Pakete enthalten; directories nennt sie zeilenweise.
+# Bei einem Paket bleibt der bisherige Parameter directory gültig.
 on:
   workflow_call:
     inputs:
       area: {type: string, required: true}
       directory: {type: string, default: 'firebase/tests'}
+      directories: {type: string, default: ''}
+      node-version: {type: string, default: '24'}
+      ignore-scripts: {type: boolean, default: false}
+      prepare: {type: string, default: ''}
+      audit-level: {type: string, default: ''}
 permissions:
   contents: read
 jobs:
   rules:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     defaults:
       run:
-        working-directory: project/${{ inputs.area }}/${{ inputs.directory }}
+        working-directory: project/${{ inputs.area }}
+    env:
+      DIRECTORIES: ${{ inputs.directories != '' && inputs.directories || inputs.directory }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,17 +29,43 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '24'
+          node-version: ${{ inputs.node-version }}
           cache: npm
-          cache-dependency-path: project/${{ inputs.area }}/${{ inputs.directory }}/package-lock.json
+          cache-dependency-path: project/${{ inputs.area }}/**/package-lock.json
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '21'
       - name: Testabhängigkeiten installieren
-        run: npm ci --engine-strict
+        env:
+          IGNORE_SCRIPTS: ${{ inputs.ignore-scripts }}
+          AUDIT_LEVEL: ${{ inputs.audit-level }}
+        run: |
+          set -euo pipefail
+          flags=(--engine-strict)
+          if [ "$IGNORE_SCRIPTS" = true ]; then flags+=(--ignore-scripts); fi
+          if [ -n "$AUDIT_LEVEL" ]; then flags+=(--no-audit); fi
+          while IFS= read -r directory; do
+            [ -z "$directory" ] && continue
+            [[ "$directory" =~ ^[A-Za-z0-9_./-]+$ && "$directory" != /* && "/$directory/" != *'/../'* ]] || { echo 'Ungültiger Paketpfad.' >&2; exit 1; }
+            npm ci "${flags[@]}" --prefix "$directory"
+          done <<< "$DIRECTORIES"
+      - name: Bereich vorbereiten
+        if: inputs.prepare != ''
+        env:
+          PREPARE: ${{ inputs.prepare }}
+        run: |
+          set -euo pipefail
+          [[ "$PREPARE" =~ ^[a-zA-Z0-9:_-]+$ ]] || { echo 'Ungültiges npm-Skript.' >&2; exit 1; }
+          first="${DIRECTORIES%%$'\n'*}"
+          npm run "$PREPARE" --prefix "$first"
       - name: Tests (Stufe 1 und 2)
-        run: npm test
+        run: |
+          set -euo pipefail
+          while IFS= read -r directory; do
+            [ -z "$directory" ] && continue
+            npm test --prefix "$directory"
+          done <<< "$DIRECTORIES"
       - name: Funktionstests (Stufe 3)
         env:
           EVENT: ${{ github.event_name }}
@@ -46,4 +78,19 @@ jobs:
             push) base="$PUSH_BASE" ;;
             *) base='' ;;
           esac
-          TEST_BASIS="${base:-0000000000000000000000000000000000000000}" npm run test:changed
+          export TEST_BASIS="${base:-0000000000000000000000000000000000000000}"
+          while IFS= read -r directory; do
+            [ -z "$directory" ] && continue
+            npm run test:changed --prefix "$directory"
+          done <<< "$DIRECTORIES"
+      - name: Abhängigkeiten prüfen
+        if: inputs.audit-level != ''
+        env:
+          AUDIT_LEVEL: ${{ inputs.audit-level }}
+        run: |
+          set -euo pipefail
+          case "$AUDIT_LEVEL" in low|moderate|high|critical) ;; *) echo 'Ungültige Auditstufe.' >&2; exit 1 ;; esac
+          while IFS= read -r directory; do
+            [ -z "$directory" ] && continue
+            npm audit --prefix "$directory" --audit-level="$AUDIT_LEVEL"
+          done <<< "$DIRECTORIES"

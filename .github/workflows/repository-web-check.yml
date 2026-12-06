@@ -11,16 +11,29 @@ on:
       directory: {type: string, default: 'web'}
       prepare: {type: string, default: ''}
       audit: {type: boolean, default: false}
+      audit-level: {type: string, default: 'low'}
+      runner: {type: string, default: 'ubuntu-latest'}
+      ignore-scripts: {type: boolean, default: false}
+      additional-packages: {type: string, default: ''}
+      environment: {type: string, default: '{}'}
+      dotnet: {type: boolean, default: false}
+      java-version: {type: string, default: ''}
+      audit-packages: {type: string, default: ''}
+      timeout-minutes: {type: number, default: 15}
 permissions:
   contents: read
 jobs:
   web:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: ${{ inputs.timeout-minutes }}
     defaults:
       run:
+        shell: bash
         working-directory: project/${{ inputs.area }}/${{ inputs.directory }}
     steps:
+      - name: Reproduzierbare Zeilenenden verwenden
+        working-directory: .
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -31,16 +44,78 @@ jobs:
           cache: npm
           # GitHub lehnt „./“ in Cache-Pfaden ab; directory „.“ meint die Bereichswurzel.
           cache-dependency-path: project/${{ inputs.area }}/${{ inputs.directory != '.' && format('{0}/', inputs.directory) || '' }}package-lock.json
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        if: inputs.dotnet
+        with:
+          global-json-file: project/${{ inputs.area }}/global.json
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: inputs.java-version != ''
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+      - name: Öffentliche Prüfkonfiguration setzen
+        env:
+          ENVIRONMENT_JSON: ${{ inputs.environment }}
+        run: |
+          node -e 'const fs=require("node:fs"), v=JSON.parse(process.env.ENVIRONMENT_JSON); if(!v || Array.isArray(v) || typeof v!=="object") throw Error("Ungültige Prüfkonfiguration"); for(const [k,x] of Object.entries(v)) { if(!/^[A-Z][A-Z0-9_]*$/.test(k) || /^(GITHUB_|RUNNER_|NODE_OPTIONS$|PATH$|CI$)/.test(k) || typeof x!=="string" || /[\r\n]/.test(x)) throw Error("Ungültiger Konfigurationswert"); fs.appendFileSync(process.env.GITHUB_ENV,k+"="+x+"\n"); }'
       - name: Abhängigkeiten installieren
-        run: npm ci --engine-strict
+        env:
+          IGNORE_SCRIPTS: ${{ inputs.ignore-scripts }}
+          ADDITIONAL_PACKAGES: ${{ inputs.additional-packages }}
+        run: |
+          set -euo pipefail
+          flags=(--engine-strict)
+          if [ "$IGNORE_SCRIPTS" = true ]; then flags+=(--ignore-scripts); fi
+          npm ci "${flags[@]}"
+          while IFS= read -r directory; do
+            [ -z "$directory" ] && continue
+            [[ "$directory" =~ ^project/[A-Za-z0-9_./-]+$ && "/$directory/" != *'/../'* ]] || { echo 'Ungültiger Paketpfad.' >&2; exit 1; }
+            npm ci "${flags[@]}" --prefix "$GITHUB_WORKSPACE/$directory"
+          done <<< "$ADDITIONAL_PACKAGES"
       - name: Abhängigkeiten prüfen
         if: inputs.audit
-        run: npm audit --audit-level=low
+        env:
+          AUDIT_LEVEL: ${{ inputs.audit-level }}
+          AUDIT_PACKAGES: ${{ inputs.audit-packages }}
+        run: |
+          set -euo pipefail
+          case "$AUDIT_LEVEL" in all|low|moderate|high|critical) ;; *) echo 'Ungültige Auditstufe.' >&2; exit 1 ;; esac
+          audit_package() {
+            local directory="$1" report status npm_status
+            if [ "$AUDIT_LEVEL" != all ]; then
+              npm audit --prefix "$directory" --audit-level="$AUDIT_LEVEL"
+              return
+            fi
+            report="$(mktemp)"
+            status=0
+            npm audit --prefix "$directory" --json > "$report" || status=$?
+            if [ "$status" -gt 1 ]; then rm -f "$report"; echo 'npm audit konnte nicht ausgeführt werden.' >&2; return "$status"; fi
+            npm_status="$status"
+            status=0
+            node -e 'const fs=require("node:fs"),r=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); if(r.error || typeof r.metadata?.vulnerabilities?.total!=="number" || r.metadata.vulnerabilities.total!==0) { console.error("npm audit meldet Befunde oder ein unvollständiges Ergebnis."); process.exit(1); }' "$report" || status=$?
+            rm -f "$report"
+            if [ "$status" -ne 0 ]; then return "$status"; fi
+            if [ "$npm_status" -ne 0 ]; then echo 'npm audit meldet einen Fehler.' >&2; return "$npm_status"; fi
+            echo "npm audit ohne Befund: $directory"
+          }
+          audit_package .
+          while IFS= read -r directory; do
+            [ -z "$directory" ] && continue
+            [[ "$directory" =~ ^project/[A-Za-z0-9_./-]+$ && "/$directory/" != *'/../'* ]] || { echo 'Ungültiger Paketpfad.' >&2; exit 1; }
+            audit_package "$GITHUB_WORKSPACE/$directory"
+          done <<< "$AUDIT_PACKAGES"
       - name: Vorbereiten
         if: inputs.prepare != ''
         env:
           PREPARE: ${{ inputs.prepare }}
         run: npm run "$PREPARE"
+      - name: Struktur und erzeugte Dateien prüfen
+        run: |
+          npm run check:structure --if-present
+          npm run check:dist --if-present
       - name: Tests
         run: npm run test --if-present
       - name: Build-Vertrag
@@ -58,3 +133,8 @@ jobs:
             *) base='' ;;
           esac
           TEST_BASIS="${base:-0000000000000000000000000000000000000000}" npm run test:changed --if-present
+      - name: Unveränderten Quellstand bestätigen
+        working-directory: .
+        env:
+          AREA: ${{ inputs.area }}
+        run: git diff --exit-code -- "project/$AREA"

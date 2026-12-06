@@ -12,6 +12,7 @@ on:
       android-platform: {type: string, required: true}
       build-tools: {type: string, required: true}
       tasks: {type: string, default: ':app:testDebugUnitTest :app:lintDebug :app:assembleDebug'}
+      function-tasks: {type: string, default: 'testDebugUnitTest'}
 permissions:
   contents: read
 jobs:
@@ -69,6 +70,7 @@ jobs:
         if: steps.auswahl.outputs.einheiten != ''
         env:
           EINHEITEN: ${{ steps.auswahl.outputs.einheiten }}
+          FUNCTION_TASKS: ${{ inputs.function-tasks }}
         run: |
           set -euo pipefail
           filter=()
@@ -77,4 +79,4 @@ jobs:
           else
             for einheit in $EINHEITEN; do filter+=(--tests "*.funktionen.$einheit.*"); done
           fi
-          bash gradlew --no-daemon -Pfunktionen testDebugUnitTest "${filter[@]}"
+          bash gradlew --no-daemon -Pfunktionen $FUNCTION_TASKS "${filter[@]}"

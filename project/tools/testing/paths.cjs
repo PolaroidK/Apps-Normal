@@ -38,7 +38,7 @@ function repositoryPaths({ root = REPOSITORY_ROOT } = {}) {
   const repositoryRoot = path.resolve(root);
   const externRoot = path.join(repositoryRoot, 'project', 'extern');
   return {
-    emulatorRoot: path.join(repositoryRoot, 'project', 'emulator', 'Emulator'),
+    emulatorRoot: path.join(repositoryRoot, 'project', 'emulator', 'src'),
     externRoot,
     apiReferenceRoot: path.join(externRoot, 'referenz'),
   };
