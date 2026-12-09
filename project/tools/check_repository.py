@@ -635,10 +635,10 @@ def root_readme_findings(repo):
     headings = parts[1::2]
     if headings != names:
         add(f'Unterabschnitte {headings} müssen der Produkttabelle {names} entsprechen')
-    for heading, section in zip(headings, parts[2::2]):
+    for heading, section, unit_root in zip(headings, parts[2::2], units):
         images = [s for s in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', section) if local_target('README.md', s)]
-        if len(images) != 1:
-            add(f'Unterabschnitt „{heading}“ braucht genau ein Vorschaubild')
+        if len(images) != 1 or not images[0].startswith(unit_root + '/docs/screenshots/'):
+            add(f'Unterabschnitt „{heading}“ braucht genau ein Vorschaubild aus {unit_root}/docs/screenshots/')
     return out
 
 

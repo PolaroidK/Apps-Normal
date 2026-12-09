@@ -3,8 +3,8 @@
   "standard_source": {
     "file_name": "Standards für Github.json",
     "version": 18,
-    "sha256": "89dd7c537816503c9967344cc529718e3953dd12984779bfc5ed29689b30df6a",
-    "common_standard_sha256": "202900e2114ac0e2ad63a3a306c4c29a288691c1466b97c27a14a9c7b234e0b8"
+    "sha256": "cd448971056c195852d6a588f6ac124258264a7cbbb06d8904074066adc4b748",
+    "common_standard_sha256": "fbad476871165aae0e61a40083103b0443e412e8ddd4a81e2fecee899c69b311"
   },
   "common_standard": {
     "name": "Verbindlicher vollständiger Repository-, Projekt-, Qualitäts-, Pflege- und Auslieferungsstandard",
@@ -180,7 +180,7 @@
               "Die Badges im Stamm nennen nur Plattformen und Techniken der Bereiche als shields.io-Badges. Produktversionen stehen in der Produkttabelle, CI-Statusbadges im Bereichsüberblick; Anzahlen, Sichtbarkeit und dekorative Angaben entfallen.",
               "Danach folgen genau diese Hauptabschnitte in dieser Reihenfolge: Produkte; Zusammenspiel (nur bei Kopplungen zwischen Bereichen oder gemeinsamen Daten); Entwickeln und prüfen; Hilfe, Mitwirken und Lizenz. Weitere Hauptabschnitte gibt es nicht; besondere Inhalte stehen als Absatz im passenden Abschnitt.",
               "„Produkte“ beginnt mit einer Tabelle mit genau den Spalten „Produkt | Zweck | Version und Download“ und einer Zeile je Bereich: Produktname als Verweis auf den Bereichsüberblick, Zweck und Zielgruppe in einem Satz, aktuelle Version als Verweis auf ihren Release beziehungsweise der Zugang oder „noch nicht veröffentlicht“. Gemeinsame Hinweise zu Zugang, Signatur oder Installation stehen in höchstens einem Absatz unter der Tabelle.",
-              "Danach folgt je Bereich in der Reihenfolge der Tabelle ein Unterabschnitt ### <Produktname> mit genau einem aktuellen Vorschaubild nach readme.preview_images in einem zentrierten Absatz, darunter ein bis drei Sätze zu Nutzen und Bedienung und ein Verweis auf den Bereichsüberblick. Installation, Funktionslisten und Entwicklerbefehle einzelner Bereiche stehen im Bereichsüberblick, nicht in der README.",
+              "Danach folgt je Bereich in der Reihenfolge der Tabelle ein Unterabschnitt ### <Produktname> mit genau einem aktuellen Vorschaubild aus project/<bereich>/docs/screenshots/ nach readme.preview_images in einem zentrierten Absatz; ein Logo ersetzt die Vorschau nicht, darunter ein bis drei Sätze zu Nutzen und Bedienung und ein Verweis auf den Bereichsüberblick. Installation, Funktionslisten und Entwicklerbefehle einzelner Bereiche stehen im Bereichsüberblick, nicht in der README.",
               "„Entwickeln und prüfen“ nennt die gemeinsamen Voraussetzungen und den Aufruf der Stammprüfung und verweist auf die Entwicklungsanleitungen. „Hilfe, Mitwirken und Lizenz“ nennt den Meldeweg für Fehler, SECURITY.md, sofern vorhanden, die Regel für Beiträge sowie Lizenz und Verantwortliche.",
               "Die Stammprüfung prüft Kopf, Hauptabschnitte, Produkttabelle, Unterabschnitte und Bildgrößen; Codeblöcke zählen dabei nicht als Überschriften."
             ]

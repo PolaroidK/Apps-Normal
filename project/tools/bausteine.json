@@ -216,7 +216,7 @@
       "files": [
         {
           "path": "project/tools/check_repository.py",
-          "sha256": "e522343ae77478c2036a9f22a05c270fc4cd22c3838970e24225793b9492a370"
+          "sha256": "cbd4018ebf3c13ba7c2e359b9afde439326ff7de8a1e373c6a3c2292881c2017"
         },
         {
           "path": "project/tools/test_check_repository.py",
