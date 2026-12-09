@@ -19,7 +19,7 @@ Solvex ist ein Bereich des Monorepos; der gemeinsame Einstieg ist die [README](.
 Der Windows-Katalog im Web-Dashboard mit erfundenen Daten:
 
 <p align="center">
-  <img src="docs/screenshots/web/windows-katalog.webp" width="760" alt="Windows-Katalog mit erfundenem Programm, Kategorie, Version und Bereich Werkstatt">
+  <img src="docs/screenshots/web/windows-katalog.webp" width="640" alt="Windows-Katalog mit erfundenem Programm, Kategorie, Version und Bereich Werkstatt">
 </p>
 
 ## Beschreibung

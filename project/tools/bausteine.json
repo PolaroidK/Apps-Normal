@@ -216,11 +216,11 @@
       "files": [
         {
           "path": "project/tools/check_repository.py",
-          "sha256": "4c493e5535306dcd9121de645ffc1ca3977a7ed62ce7dedf3487b63aaf34ee30"
+          "sha256": "e522343ae77478c2036a9f22a05c270fc4cd22c3838970e24225793b9492a370"
         },
         {
           "path": "project/tools/test_check_repository.py",
-          "sha256": "651ba828c7b224253e4cccd33002055cfd444f64a918ab07804f17ad1b5cd2ec"
+          "sha256": "010b84d094247e57e3e0d18a5b6bd207cc7d5bef6e92ef8034cf16f902981624"
         }
       ]
     },

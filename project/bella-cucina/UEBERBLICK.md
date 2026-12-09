@@ -19,7 +19,7 @@ Bella Cucina ist ein Bereich des Monorepos; der gemeinsame Einstieg ist die [REA
 
 Die WebApp mit synthetischen Beispielrezepten, auch offline:
 
-![WebApp mit lokaler Rezeptsammlung](docs/screenshots/web/web-preview.png)
+<p align="center"><img src="docs/screenshots/web/web-preview.png" alt="WebApp mit lokaler Rezeptsammlung" width="640"></p>
 
 ## Beschreibung
 

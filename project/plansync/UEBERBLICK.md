@@ -19,7 +19,7 @@ PlanSync ist ein Bereich des Monorepos; der gemeinsame Einstieg ist die [README]
 Die Web-App mit den erfundenen Beispielpersonen Mara und Leon:
 
 <p align="center">
-  <img src="docs/screenshots/web/01-dienstplan-desktop.jpg" width="900" alt="PlanSync Web in heller Desktopansicht: Monat mit sechs Wochen und den Beispielpersonen Mara und Leon">
+  <img src="docs/screenshots/web/01-dienstplan-desktop.jpg" width="640" alt="PlanSync Web in heller Desktopansicht: Monat mit sechs Wochen und den Beispielpersonen Mara und Leon">
 </p>
 <p align="center">
   <img src="docs/screenshots/web/02-dienstplan-dunkel.jpg" width="600" alt="PlanSync Web im Dunkelmodus mit getrennten Personenzeilen und farbigen Schichtarten">
