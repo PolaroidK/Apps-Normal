@@ -15,7 +15,7 @@ Vier Anwendungen für Menschen, die Rezepte verwalten, öffentliche Medien speic
 | [Solvex](project/solvex/UEBERBLICK.md) | Eigener App-Store für Android und Wear OS mit Verwaltung im Browser | [2.7](https://github.com/PolaroidK/Apps-Normal/releases/tag/solvex/v2.7) |
 | [PlanSync](project/plansync/UEBERBLICK.md) | Dienstpläne zwischen Smartphone, Uhr und Browser synchron halten | [5.0](https://github.com/PolaroidK/Apps-Normal/releases/tag/plansync/v5.0) |
 
-Alle Apps sind mit derselben Solvex-Identität signiert und benötigen Android 15 (API 35) oder neuer, Uhr-Apps Wear OS ab API 35. Die Releases liegen im privaten GitHub-Repository und sind nur mit Zugriff darauf erreichbar. Die APK auf dem Gerät öffnen und bei Bedarf die Installation aus dieser Quelle erlauben. Alle Bilder zeigen echte Oberflächen mit Beispieldaten.
+Alle Apps sind mit derselben Solvex-Identität signiert und benötigen Android 15 (API 35) oder neuer, Uhr-Apps Wear OS ab API 35. Die Releases liegen im privaten Repository und sind nur mit berechtigter GitHub-Anmeldung erreichbar; Brieftaube holt sie automatisch in die Releases-Ablage. Die APK auf dem Gerät öffnen und bei Bedarf die Installation aus dieser Quelle erlauben. Alle Bilder zeigen echte Oberflächen mit synthetischen Beispieldaten.
 
 ### Bella Cucina
 
@@ -47,22 +47,17 @@ Solvex dient als Katalog und Verteilplattform für freigegebene Apps. Bella Cuci
 
 ## Entwickeln und prüfen
 
-Jeder Android-Bereich hat einen eigenen Gradle Wrapper und benötigt JDK 21 und das Android SDK. Aus dem Repository-Stamm beispielsweise:
-
-```powershell
-.\project\bella-cucina\gradlew.bat -p project\bella-cucina lint testDebugUnitTest assembleDebug
-```
-
-Die npm-Pakete für Web und Firebase prüfen sich mit `npm test` (Stufen 1 und 2) und `npm run test:changed` (Funktionstests nach Änderung); die Stammprüfung des ganzen Repositorys läuft mit:
+Jeder Bereich liegt unter `project/<bereich>/` mit eigener Version, eigenem Gradle Wrapper und eigenen Prüf- und Release-Wegen. Benötigt werden JDK 21 und das Android SDK, für Web und Firebase Node.js 24. Aus dem Repository-Stamm:
 
 ```powershell
 python -B project/tools/check_repository.py
+.\project\bella-cucina\gradlew.bat -p project\bella-cucina lintDebug testDebugUnitTest assembleDebug
 ```
 
-Lokale Ausgaben liegen unter `build/<bereich>/`. Teststufen, gemeinsame Werkzeuge, Workflows, Secrets und der Release-Ablauf stehen in der [gemeinsamen Entwicklungsanleitung](project/docs/ENTWICKLUNG.md), das Signieren in der [Signieranleitung](project/docs/SIGNIERUNG.md), die Voraussetzungen je Produkt in dessen Überblick. Die [Regeldatei](agent-rules.json) gilt für alle Bereiche.
+Releases baut und veröffentlicht ausschließlich GitHub: Der Release-Weg `<bereich>-release.yml` wird manuell auf dem Bereichstag `<bereich>/v<Version>` gestartet; ein Tag-Push allein veröffentlicht nichts. Veröffentlichte Releases legt Brieftaube unter `<Dokumente>\Releases` ab, lokale Builds bleiben unter `build/<bereich>/`. Teststufen, gemeinsame Werkzeuge, Workflows und Secrets beschreibt die [gemeinsame Entwicklungsanleitung](project/docs/ENTWICKLUNG.md), Voraussetzungen und Prüfungen je Produkt dessen Entwicklungsanleitung; die Projektregeln stehen in [agent-rules.json](agent-rules.json). Das Signieren beschreibt die [Signieranleitung](project/docs/SIGNIERUNG.md). Das Kopfbild entsteht mit `npm ci --prefix project/tools/kopfbild` und `node project/tools/kopfbild/render-header.mjs`.
 
 ## Hilfe, Mitwirken und Lizenz
 
-Fehler bitte als [Issue](https://github.com/PolaroidK/Apps-Normal/issues) mit Produktversion und reproduzierbaren Schritten beschreiben, ohne Zugangsdaten oder persönliche Inhalte. Sicherheitslücken nach [SECURITY](SECURITY.md) privat melden. Änderungen und Beiträge mit dem Projektverantwortlichen abstimmen.
+Bedienung und Fehlerhilfe stehen im Überblick des jeweiligen Produkts. Fehler bitte als [Issue](https://github.com/PolaroidK/Apps-Normal/issues) mit Produkt, Version und nachvollziehbaren Schritten melden, ohne Zugangsdaten oder persönliche Inhalte. Sicherheitslücken nach [SECURITY.md](SECURITY.md) privat melden. Änderungen und Beiträge mit [PolaroidK](https://github.com/PolaroidK) abstimmen.
 
-Für den eigenen Code ist keine öffentliche Lizenz hinterlegt. Fremdbestandteile behalten ihre jeweiligen Lizenzen; die Bereiche nennen sie in ihrer THIRD_PARTY_NOTICES.md. Verantwortlich ist [PolaroidK](https://github.com/PolaroidK).
+Für den eigenen Code ist keine öffentliche Lizenz festgelegt. Fremdbestandteile behalten ihre Lizenzen; die Bereiche nennen sie in ihrer THIRD_PARTY_NOTICES.md. Verantwortlich ist Solvex ([PolaroidK](https://github.com/PolaroidK)).
