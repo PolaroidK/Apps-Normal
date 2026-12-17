@@ -199,6 +199,7 @@ nutzenden Repositories.
 | InstaSave | `instasave-check.yml` | `instasave-release.yml` | `instasave/v<Version>` |
 | Solvex | `solvex-check.yml` | `solvex-release.yml` | `solvex/v<Version>` |
 | PlanSync | `plansync-check.yml`, `plansync-check-web.yml`, `plansync-check-firebase.yml` | `plansync-release.yml` | `plansync/v<Version>` |
+| Kontaktkur | `kontaktkur-check.yml` | `kontaktkur-release.yml` | `kontaktkur/v<Version>` |
 
 Die Prüfwege laufen bei jedem Push auf einen Branch und bei Pull Requests mit
 den Pfaden ihres Bereichs, außerdem manuell und per `workflow_call`. Gleichartige

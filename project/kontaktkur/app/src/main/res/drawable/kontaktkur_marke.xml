@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo von Kontaktkur in der App: gleiche Formen wie kontaktkur.svg im Windows-Programm. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp" android:height="56dp" android:viewportWidth="1024" android:viewportHeight="1024">
+    <path android:fillColor="#20234A" android:pathData="M224,0h576a224,224 0 0 1 224,224v576a224,224 0 0 1 -224,224h-576a224,224 0 0 1 -224,-224v-576a224,224 0 0 1 224,-224z"/>
+    <group>
+        <path android:fillColor="#8E88FF" android:pathData="M333,400h445a74,74 0 0 1 74,74v282a74,74 0 0 1 -74,74h-445a74,74 0 0 1 -74,-74v-282a74,74 0 0 1 74,-74z"/>
+        <path android:fillColor="#FFFFFF" android:pathData="M233,316h448a74,74 0 0 1 74,74v282a74,74 0 0 1 -74,74h-448a74,74 0 0 1 -74,-74v-282a74,74 0 0 1 74,-74z"/>
+        <path android:fillColor="#20234A" android:pathData="M263,471a68,68 0 1 0 136,0a68,68 0 1 0 -136,0z"/>
+        <path android:fillColor="#20234A" android:pathData="M219,636C219,584 268,547 329,547C390,547 439,584 439,636L439,640C439,648 433,654 425,654L233,654C225,654 219,648 219,640Z"/>
+        <path android:fillColor="#20234A" android:pathData="M485.5,456h205.0a20.5,20.5 0 0 1 20.5,20.5v0.0a20.5,20.5 0 0 1 -20.5,20.5h-205.0a20.5,20.5 0 0 1 -20.5,-20.5v-0.0a20.5,20.5 0 0 1 20.5,-20.5z"/>
+        <path android:fillColor="#20234A" android:pathData="M485.5,550h153.0a20.5,20.5 0 0 1 20.5,20.5v0.0a20.5,20.5 0 0 1 -20.5,20.5h-153.0a20.5,20.5 0 0 1 -20.5,-20.5v-0.0a20.5,20.5 0 0 1 20.5,-20.5z"/>
+        <path android:fillColor="#8E88FF" android:pathData="M780,150Q790,227 868,237Q790,247 780,324Q770,247 692,237Q770,227 780,150Z"/>
+    </group>
+</vector>

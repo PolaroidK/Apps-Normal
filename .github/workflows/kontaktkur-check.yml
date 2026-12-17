@@ -1,0 +1,22 @@
+name: Kontaktkur prüfen
+on:
+  push:
+    branches: ['**']
+    paths: ['project/kontaktkur/**', 'project/gradle/**', 'project/tools/android-grundtest/**', 'project/tools/select_tests.py', '.github/workflows/kontaktkur-check.yml', '.github/workflows/repository-android-check.yml']
+  pull_request:
+    paths: ['project/kontaktkur/**', 'project/gradle/**', 'project/tools/android-grundtest/**', 'project/tools/select_tests.py', '.github/workflows/kontaktkur-check.yml', '.github/workflows/repository-android-check.yml']
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kontaktkur-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    uses: ./.github/workflows/repository-android-check.yml
+    with:
+      area: kontaktkur
+      android-platform: android-37.0
+      build-tools: 37.0.0
+      tasks: :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease

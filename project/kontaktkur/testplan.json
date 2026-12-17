@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "einheiten": {
+    "kopplung": [
+      "app/src/main/java/de/solvex/kontaktkur/verbindung/Kopplung.kt",
+      "app/src/test/java/de/solvex/kontaktkur/funktionen/kopplung/**"
+    ],
+    "verbindung": [
+      "app/src/main/java/de/solvex/kontaktkur/verbindung/**",
+      "app/src/main/java/de/solvex/kontaktkur/protokoll/**",
+      "app/src/test/java/de/solvex/kontaktkur/funktionen/verbindung/**"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md"
+  ]
+}

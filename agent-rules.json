@@ -1472,11 +1472,12 @@
       {
         "title": "Produkte und Bereiche",
         "content": [
-          "Dieses Monorepo enthält vier eigenständig versionierte Android-Produkte; alle werden mit derselben Solvex-Identität signiert.",
+          "Dieses Monorepo enthält fünf eigenständig versionierte Android-Produkte; alle werden mit derselben Solvex-Identität signiert.",
           "project/bella-cucina: Bella Cucina – Rezeptsammlung mit Import aus Foto, Webadresse oder Text, Kochmodus und Übergabe an Korbi (Android-App, Web-App, Cloudflare-Worker, Firebase).",
           "project/instasave: InstaSave – speichert öffentliche Instagram-Reels, Videos und Fotos sowie Facebook-Reels auf dem Android-Gerät (Android-App).",
           "project/solvex: Solvex – eigener App-Store für Android und Wear OS mit Windows-Katalog und Publisher-Verwaltung im Browser (Android-App, Wear-OS-App, React-Web-Dashboard, Firebase).",
-          "project/plansync: PlanSync – hält einen Dienstplan zwischen Smartphone, Wear-OS-Uhr und Browser synchron (Android-App, Wear-OS-App, React-Web, Firebase)."
+          "project/plansync: PlanSync – hält einen Dienstplan zwischen Smartphone, Wear-OS-Uhr und Browser synchron (Android-App, Wear-OS-App, React-Web, Firebase).",
+          "project/kontaktkur: Kontaktkur – Begleit-App zum Windows-Programm Kontaktkur: liefert die Kontakte des Handys im WLAN an den gekoppelten PC und speichert geprüfte Änderungen zurück (Android-App)."
         ],
         "sections": []
       },
@@ -2079,6 +2080,51 @@
           "title": "Prüfen",
           "content": [
             "Wie in plansync-check-web.yml: npm ci --engine-strict, npm audit --audit-level=low, npm run setup:firebase, npm test und npm run test:changed (Funktionstests in tests/funktionen/), npm run test:build (Lint und Produktions-Build). Sichtbare Änderungen zusätzlich in Hell- und Dunkeldarstellung und in schmaler Breite prüfen."
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "scope": "project/kontaktkur",
+      "includes_descendants": true,
+      "sections": [
+        {
+          "title": "Bereich und Auslieferung",
+          "content": [
+            "Produkt: Kontaktkur (Android-App, Begleit-App zum Windows-Programm Kontaktkur in Windows-Programme/project/kontaktkur). Komponenten: app/ (Android-App), contracts/ (Protokollvertrag). Keine Watch-App.",
+            "Versionsstelle: release.versionName und release.versionCode in project/kontaktkur/gradle.properties; app.packageName dort legt Application-ID und Namespace de.solvex.kontaktkur fest.",
+            "Release-Titel: Kontaktkur <Version>. Auslieferung: signierte APK Kontaktkur-<Version>.apk als GitHub-Release über .github/workflows/kontaktkur-release.yml.",
+            "Releases-Ablage: <Dokumente>\\Releases\\Android\\Kontaktkur\\App\\, befüllt von Brieftaube aus dem veröffentlichten GitHub-Release.",
+            "Kopplungen: Protokollvertrag contracts/protokoll.json, bytegleich mit der führenden Fassung in Windows-Programme (Baustein vertrag-kontaktkur); Store-Inhalte der APK für Solvex; gemeinsame Signieridentität."
+          ],
+          "sections": []
+        },
+        {
+          "title": "Produkt und Umfang",
+          "content": [
+            "Die App ist die Verbindung zum PC: koppeln per QR-Code oder Deep Link, Verbindung halten, Kontakte, Konten und Gruppen liefern und Änderungspakete atomar anwenden. Bearbeitet wird ausschließlich in Kontaktkur auf dem PC; keine Kontaktverwaltung, Werbung, Cloud oder Firebase in der App.",
+            "Die Verbindung läuft nur im lokalen Netz über TLS 1.3 mit angeheftetem Zertifikatsfingerabdruck. Der Vordergrunddienst vom Typ connectedDevice hält sie dauerhaft und verbindet nach Abbrüchen und Neustarts von selbst neu; nur „Trennen“ oder eine ungültige Kopplung beendet sie.",
+            "Einträge schreibgeschützter Konten wie WhatsApp werden nie geändert. Konflikte mit inzwischen auf dem Handy geänderten Kontakten werden gemeldet statt überschrieben.",
+            "Gestaltung: dieselben Farbwerte, Abstände und Rundungen wie das Windows-Programm (Indigo-Navy, Violett, Lavendel), hell und dunkel nach Systemeinstellung.",
+            "Entwicklungstests laufen auf dem Emulator Galaxy_S25_Ultra mit erfundenen Kontakten. Für die Abnahme von Kontaktkur dürfen App und Windows-Programm auf dem Galaxy S25 Ultra des Nutzers installiert und getestet werden; Änderungen an seinen Kontakten nur nach angezeigter Vorschau, vorheriger Sicherung und Bestätigung durch den Nutzer.",
+            "Store-Bilder sind echte Emulatoraufnahmen mit erfundenem PC-Namen; echte Kontakte, Rechnernamen und Adressen gehören nie in Bilder, Tests oder das Repository. Ein Store-Upload ist nicht beauftragt."
+          ],
+          "sections": []
+        },
+        {
+          "title": "Quellen, Architektur und Prüfungen",
+          "content": [
+            "Pakete unter de.solvex.kontaktkur: MainActivity koordiniert; dienst hält die Verbindung; verbindung kapselt Kopplung, TLS und Sitzung; protokoll setzt den Vertrag um; kontakte liest und schreibt ContactsContract; ui und ui/design enthalten Seite und Designsystem.",
+            "Der Vertrag wird nur in Windows-Programme geändert und dann bytegleich übernommen; Grundlagentests prüfen JSON und Vertragsversion gegen contracts/protokoll.json.",
+            "JVM-Tests, Android-Lint, Debug- und Release-Build laufen ohne private Schlüssel. Bei Auslieferungen zusätzlich die Abnahmeliste in docs/ENTWICKLUNG.md am signierten Release-Build abarbeiten."
+          ],
+          "sections": []
+        },
+        {
+          "title": "Signierung und Auslieferung",
+          "content": [
+            "Kein privates Signiermaterial in normalen Prüfungen. Release verwendet optimization.enable=true mit den Android-Standardregeln; der gemeinsame Signierhelfer prüft die Store-Assets nach signing/release.json und sichert R8-Diagnosen nur im privaten Benutzerprofil."
           ],
           "sections": []
         }

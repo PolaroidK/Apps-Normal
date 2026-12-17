@@ -4,6 +4,7 @@ on:
     workflows:
       - Bella Cucina Release
       - InstaSave Release
+      - Kontaktkur Release
       - PlanSync Release
       - Solvex Release
     types: [completed]

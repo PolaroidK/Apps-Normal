@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kontaktkur</string>
+    <string name="untertitel">Die Wäsche für dein Adressbuch</string>
+
+    <string name="zugriff_titel">Zugriff erlauben</string>
+    <string name="zugriff_text">Für Kontakte und WLAN. Die Kontakte gehen nur an deinen PC.</string>
+    <string name="zugriff_erlauben">Zugriff erlauben</string>
+
+    <string name="pc_titel">Dein PC</string>
+    <string name="kein_pc">QR-Code in Kontaktkur auf dem PC scannen.</string>
+    <string name="koppeln">Mit PC koppeln</string>
+    <string name="neu_koppeln">Neu koppeln</string>
+    <string name="verbinden">Verbinden</string>
+    <string name="verbinde">Verbinde …</string>
+    <string name="verbunden">Verbunden</string>
+    <string name="wartet">Wartet auf den PC …</string>
+    <string name="jetzt_verbinden">Jetzt verbinden</string>
+    <string name="nicht_verbunden">Nicht verbunden.</string>
+    <string name="trennen">Trennen</string>
+    <string name="abbrechen">Abbrechen</string>
+    <string name="entkoppeln">Kopplung entfernen</string>
+
+    <string name="hinweis_zugriff">Bitte zuerst den Zugriff erlauben.</string>
+    <string name="hinweis_scanner">QR-Scanner nicht verfügbar.</string>
+
+    <string name="kanal_verbindung">Verbindung zum PC</string>
+    <string name="benachrichtigung_verbinde">Verbinde mit dem PC …</string>
+    <string name="benachrichtigung_verbunden">Verbunden mit %1$s</string>
+    <string name="benachrichtigung_wartet">Wartet auf den PC. Verbindet sich von selbst.</string>
+</resources>

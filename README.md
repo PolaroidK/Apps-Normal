@@ -1,8 +1,8 @@
-<p align="center"><img src="project/assets/header.png" alt="Apps-Normal – Bella Cucina, InstaSave, Solvex und PlanSync" width="100%"></p>
+<p align="center"><img src="project/assets/header.png" alt="Apps-Normal – Bella Cucina, InstaSave, Solvex, PlanSync und Kontaktkur" width="100%"></p>
 
 # Apps-Normal
 
-Vier Anwendungen für Menschen, die Rezepte verwalten, öffentliche Medien speichern, freigegebene Apps installieren oder Dienstpläne synchronisieren möchten. Die Produkte werden unabhängig voneinander versioniert und veröffentlicht.
+Fünf Anwendungen für Menschen, die Rezepte verwalten, öffentliche Medien speichern, freigegebene Apps installieren, Dienstpläne synchronisieren oder ihr Adressbuch aufräumen möchten. Die Produkte werden unabhängig voneinander versioniert und veröffentlicht.
 
 ![Android 15+](https://img.shields.io/badge/Android-15%2B-3DDC84?logo=android&logoColor=white) ![Wear OS](https://img.shields.io/badge/Wear_OS-API_35%2B-4285F4?logo=wearos&logoColor=white) ![Kotlin](https://img.shields.io/badge/Sprache-Kotlin-7F52FF?logo=kotlin&logoColor=white) ![Web](https://img.shields.io/badge/Web-React-61DAFB?logo=react&logoColor=black) ![Firebase](https://img.shields.io/badge/Firebase-Backend-FFCA28?logo=firebase&logoColor=black)
 
@@ -14,6 +14,7 @@ Vier Anwendungen für Menschen, die Rezepte verwalten, öffentliche Medien speic
 | [InstaSave](project/instasave/UEBERBLICK.md) | Öffentliche Instagram- und Facebook-Medien auf dem Android-Gerät speichern | [1.1](https://github.com/PolaroidK/Apps-Normal/releases/tag/instasave/v1.1) |
 | [Solvex](project/solvex/UEBERBLICK.md) | Eigener App-Store für Android und Wear OS mit Verwaltung im Browser | [2.7](https://github.com/PolaroidK/Apps-Normal/releases/tag/solvex/v2.7) |
 | [PlanSync](project/plansync/UEBERBLICK.md) | Dienstpläne zwischen Smartphone, Uhr und Browser synchron halten | [5.0](https://github.com/PolaroidK/Apps-Normal/releases/tag/plansync/v5.0) |
+| [Kontaktkur](project/kontaktkur/UEBERBLICK.md) | Die Wäsche für dein Adressbuch: Handykontakte mit Kontaktkur auf dem PC aufräumen | [1.0](https://github.com/PolaroidK/Apps-Normal/releases/tag/kontaktkur/v1.0) |
 
 Alle Apps sind mit derselben Solvex-Identität signiert und benötigen Android 15 (API 35) oder neuer, Uhr-Apps Wear OS ab API 35. Die Releases liegen im privaten Repository und sind nur mit berechtigter GitHub-Anmeldung erreichbar; Brieftaube holt sie automatisch in die Releases-Ablage. Die APK auf dem Gerät öffnen und bei Bedarf die Installation aus dieser Quelle erlauben. Alle Bilder zeigen echte Oberflächen mit synthetischen Beispieldaten.
 
@@ -41,9 +42,15 @@ Solvex stellt freigegebene Apps und Updates bereit; Publisher und Administratore
 
 PlanSync zeigt Dienstpläne als Tages-, Wochen- und Monatsansicht mit Arbeitszeit, Urlaub und dem Vergleich mit einer zweiten Person; die Uhr bietet ein Tile und Komplikationen. App und Uhr werden getrennt installiert. Einrichtung und Funktionen stehen im [Überblick](project/plansync/UEBERBLICK.md).
 
+### Kontaktkur
+
+<p align="center"><img src="project/kontaktkur/docs/screenshots/store/02_verbunden.webp" alt="Kontaktkur: mit einem PC verbunden" width="240"></p>
+
+Die Kontaktkur-App verbindet das Handy im WLAN mit Kontaktkur auf dem PC und hält die Verbindung, bis du trennst. Am PC werden Kontakte bearbeitet, Dubletten zusammengeführt und in ein Konto wie Google umgezogen; die App speichert die Änderungen sicher zurück. Koppeln und Daten beschreibt der [Überblick](project/kontaktkur/UEBERBLICK.md).
+
 ## Zusammenspiel
 
-Solvex dient als Katalog und Verteilplattform für freigegebene Apps. Bella Cucina nutzt Firebase für Rezeptdaten und kann Zutaten an die separat betriebene Korbi-App übergeben; InstaSave speichert Downloads im öffentlichen Geräteordner. Konten, Freigaben und Zugangsdaten werden nicht durch das Zusammenführen der Quellen vereinheitlicht.
+Solvex dient als Katalog und Verteilplattform für freigegebene Apps. Bella Cucina nutzt Firebase für Rezeptdaten und kann Zutaten an die separat betriebene Korbi-App übergeben; InstaSave speichert Downloads im öffentlichen Geräteordner. Kontaktkur arbeitet mit dem Windows-Programm Kontaktkur aus dem Repository Windows-Programme zusammen; beide sprechen den Protokollvertrag `project/kontaktkur/contracts/protokoll.json`, den Windows-Programme führt. Konten, Freigaben und Zugangsdaten werden nicht durch das Zusammenführen der Quellen vereinheitlicht.
 
 ## Entwickeln und prüfen
 

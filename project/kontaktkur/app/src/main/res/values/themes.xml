@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fenster bis zum ersten Bild von Compose; Farben wie KontaktkurTheme (Hintergrund). -->
+    <style name="Theme.Kontaktkur" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/flaeche</item>
+    </style>
+    <color name="flaeche">#F5F5FB</color>
+</resources>
