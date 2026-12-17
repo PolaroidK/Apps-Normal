@@ -23,6 +23,9 @@ import de.solvex.kontaktkur.protokoll.ErgebnisStatus
 import de.solvex.kontaktkur.protokoll.Fehler
 import de.solvex.kontaktkur.protokoll.FehlerCode
 import de.solvex.kontaktkur.protokoll.Gruppe
+import de.solvex.kontaktkur.protokoll.GruppeAnlegen
+import de.solvex.kontaktkur.protokoll.GruppeLoeschen
+import de.solvex.kontaktkur.protokoll.GruppeUmbenennen
 import de.solvex.kontaktkur.protokoll.KontakteAntwort
 import de.solvex.kontaktkur.protokoll.KontakteLesen
 import de.solvex.kontaktkur.protokoll.Konto
@@ -102,14 +105,28 @@ class AndroidKontakte(private val context: Context) : Kontaktbestand {
             when (it) {
                 is RohkontaktAendern -> it.rohkontaktId to it.erwarteteVersion
                 is RohkontaktLoeschen -> it.rohkontaktId to it.erwarteteVersion
-                is RohkontaktAnlegen -> null
+                is RohkontaktAnlegen, is GruppeAnlegen, is GruppeUmbenennen, is GruppeLoeschen -> null
             }
         }
         val stand = rohStand(betroffen.map { it.first }.toSet())
+        val gruppenIds = anfrage.aenderungen.mapNotNull {
+            when (it) {
+                is GruppeUmbenennen -> it.gruppeId
+                is GruppeLoeschen -> it.gruppeId
+                else -> null
+            }
+        }.distinct()
+        val vorhandeneGruppen = if (gruppenIds.isEmpty()) emptyMap() else gruppen()
 
         // Vorab: Konflikte und Schreibschutz. Erst danach entsteht der Batch.
         val konflikte = betroffen.filter { (id, version) -> stand[id]?.version != version }.map { it.first }.distinct()
-        if (konflikte.isNotEmpty()) return Ergebnis(anfrage.id, ErgebnisStatus.KONFLIKT, konflikte = konflikte)
+        val gruppenKonflikte = gruppenIds.filter { it !in vorhandeneGruppen }
+        if (konflikte.isNotEmpty() || gruppenKonflikte.isNotEmpty()) {
+            return Ergebnis(anfrage.id, ErgebnisStatus.KONFLIKT, konflikte = konflikte, gruppenKonflikte = gruppenKonflikte.ifEmpty { null })
+        }
+        if (gruppenIds.any { vorhandeneGruppen.getValue(it).systemId != null }) {
+            return Fehler(FehlerCode.UNGUELTIGE_NACHRICHT, "Diese Gruppe gibt das Konto vor; nichts wurde gespeichert.", anfrage.id)
+        }
         if (!mitgliedschaftenPassen(anfrage, stand)) {
             return Fehler(FehlerCode.UNGUELTIGE_NACHRICHT, "Eine Gruppe gibt es in diesem Konto nicht; nichts wurde gespeichert.", anfrage.id)
         }
@@ -118,6 +135,9 @@ class AndroidKontakte(private val context: Context) : Kontaktbestand {
                 is RohkontaktAnlegen -> aenderung.kontoTyp
                 is RohkontaktAendern -> stand.getValue(aenderung.rohkontaktId).kontoTyp
                 is RohkontaktLoeschen -> stand.getValue(aenderung.rohkontaktId).kontoTyp
+                is GruppeAnlegen -> aenderung.kontoTyp
+                is GruppeUmbenennen -> vorhandeneGruppen.getValue(aenderung.gruppeId).kontoTyp
+                is GruppeLoeschen -> vorhandeneGruppen.getValue(aenderung.gruppeId).kontoTyp
             }
             if (!konten.beschreibbar(typ)) {
                 return Fehler(FehlerCode.KONTO_NICHT_BESCHREIBBAR, "Das Konto ${konten.anzeigename(typ)} nimmt keine Änderungen an.", anfrage.id)
@@ -134,8 +154,25 @@ class AndroidKontakte(private val context: Context) : Kontaktbestand {
                 .withExpectedCount(1)
                 .build()
         }
-        // 2. Anlegen vor Ändern vor Löschen, damit Fotos gelöschter Kopien noch lesbar sind.
+        // 2. Gruppen anlegen und umbenennen; Mitglieder neuer Gruppen kommen erst im nächsten Paket.
         val refs = linkedMapOf<String, Int>()
+        for (anlegen in anfrage.aenderungen.filterIsInstance<GruppeAnlegen>()) {
+            refs[anlegen.ref] = ops.size
+            ops += ContentProviderOperation.newInsert(Groups.CONTENT_URI)
+                .withValue(Groups.ACCOUNT_TYPE, anlegen.kontoTyp.ifEmpty { null })
+                .withValue(Groups.ACCOUNT_NAME, anlegen.kontoName.ifEmpty { null })
+                .withValue(Groups.TITLE, anlegen.titel)
+                .withValue(Groups.GROUP_VISIBLE, 1)
+                .build()
+        }
+        for (umbenennen in anfrage.aenderungen.filterIsInstance<GruppeUmbenennen>()) {
+            ops += ContentProviderOperation.newUpdate(ContentUris.withAppendedId(Groups.CONTENT_URI, umbenennen.gruppeId))
+                .withSelection("${Groups.DELETED}=0 AND ${Groups.SYSTEM_ID} IS NULL", null)
+                .withValue(Groups.TITLE, umbenennen.titel)
+                .withExpectedCount(1)
+                .build()
+        }
+        // 3. Kontakte: Anlegen vor Ändern vor Löschen, damit Fotos gelöschter Kopien noch lesbar sind.
         for (anlegen in anfrage.aenderungen.filterIsInstance<RohkontaktAnlegen>()) {
             val index = ops.size
             refs[anlegen.ref] = index
@@ -184,6 +221,13 @@ class AndroidKontakte(private val context: Context) : Kontaktbestand {
             // Normales Löschen: Synchronisierte Konten entfernen den Kontakt beim nächsten Abgleich auch online.
             ops += ContentProviderOperation.newDelete(ContentUris.withAppendedId(RawContacts.CONTENT_URI, loeschen.rohkontaktId)).build()
         }
+        // 4. Gruppen zuletzt löschen; der Kontaktspeicher entfernt dabei auch die Mitgliedschaften.
+        for (loeschen in anfrage.aenderungen.filterIsInstance<GruppeLoeschen>()) {
+            ops += ContentProviderOperation.newDelete(ContentUris.withAppendedId(Groups.CONTENT_URI, loeschen.gruppeId))
+                .withSelection("${Groups.DELETED}=0 AND ${Groups.SYSTEM_ID} IS NULL", null)
+                .withExpectedCount(1)
+                .build()
+        }
 
         return try {
             val ergebnisse = resolver.applyBatch(ContactsContract.AUTHORITY, ops)
@@ -196,7 +240,11 @@ class AndroidKontakte(private val context: Context) : Kontaktbestand {
             // Zwischen Prüfung und Batch geändert, oder eine Datenzeile gehört nicht zum Rohkontakt.
             val jetzt = rohStand(betroffen.map { it.first }.toSet())
             val spaet = betroffen.filter { (id, version) -> jetzt[id]?.version != version }.map { it.first }.distinct()
-            if (spaet.isNotEmpty()) Ergebnis(anfrage.id, ErgebnisStatus.KONFLIKT, konflikte = spaet)
+            val gruppenJetzt = if (gruppenIds.isEmpty()) emptyMap() else gruppen()
+            val gruppenSpaet = gruppenIds.filter { it !in gruppenJetzt }
+            if (spaet.isNotEmpty() || gruppenSpaet.isNotEmpty()) {
+                Ergebnis(anfrage.id, ErgebnisStatus.KONFLIKT, konflikte = spaet, gruppenKonflikte = gruppenSpaet.ifEmpty { null })
+            }
             else Fehler(FehlerCode.UNGUELTIGE_NACHRICHT, "Eine Änderung passt nicht zu den Kontakten auf dem Handy; nichts wurde gespeichert.", anfrage.id)
         } catch (fehler: RemoteException) {
             Fehler(FehlerCode.INTERN, "Der Kontaktspeicher des Handys ist nicht erreichbar; nichts wurde gespeichert.", anfrage.id)
@@ -227,7 +275,7 @@ class AndroidKontakte(private val context: Context) : Kontaktbestand {
                     .map { Triple(aenderung.kontoTyp, aenderung.kontoName, it.werte[GroupMembership.GROUP_ROW_ID]) }
                 is RohkontaktAendern -> aenderung.hinzufuegen.orEmpty().filter { it.mimetyp == GroupMembership.CONTENT_ITEM_TYPE }
                     .map { stand.getValue(aenderung.rohkontaktId).let { roh -> Triple(roh.kontoTyp, roh.kontoName, it.werte[GroupMembership.GROUP_ROW_ID]) } }
-                is RohkontaktLoeschen -> emptyList()
+                is RohkontaktLoeschen, is GruppeAnlegen, is GruppeUmbenennen, is GruppeLoeschen -> emptyList()
             }
         }
         if (ziele.isEmpty()) return true

@@ -10,10 +10,10 @@ class UngueltigeNachrichtException(meldung: String) : Exception(meldung)
 /** Abbildung der Nachrichten auf JSON nach contracts/protokoll.json. */
 object ProtokollJson {
     /** Protokollversion dieser App (x-protokollversion des Vertrags). */
-    const val VERSION = 1
+    const val VERSION = 2
 
     /** Älteste Protokollversion des Windows-Programms, die diese App versteht (x-aelteste-unterstuetzte-version). */
-    const val AELTESTE_GEGENVERSION = 1
+    const val AELTESTE_GEGENVERSION = 2
 
     const val HOECHSTE_PAKETGROESSE = 100
     const val HOECHSTES_PAKETGEWICHT = 250
@@ -40,6 +40,7 @@ object ProtokollJson {
         is Ergebnis -> obj("ergebnis").put("id", nachricht.id).put("status", nachricht.status.text).also { o ->
             nachricht.neueIds?.let { ids -> o.put("neueIds", JSONObject().also { n -> ids.forEach { (k, v) -> n.put(k, v) } }) }
             nachricht.konflikte?.let { o.put("konflikte", JSONArray(it)) }
+            nachricht.gruppenKonflikte?.let { o.put("gruppenKonflikte", JSONArray(it)) }
         }
         is Ping -> obj("ping").put("id", nachricht.id)
         is Pong -> obj("pong").put("id", nachricht.id)
@@ -75,6 +76,7 @@ object ProtokollJson {
                         ?: throw UngueltigeNachrichtException("Unbekannter Status."),
                     o.optJSONObject("neueIds")?.let { n -> n.keys().asSequence().associateWith { n.zahl(it) } },
                     o.optJSONArray("konflikte")?.let { a -> (0 until a.length()).map { a.zahlAn(it) } },
+                    o.optJSONArray("gruppenKonflikte")?.let { a -> (0 until a.length()).map { a.zahlAn(it) } },
                 )
                 "ping" -> Ping(o.anfrageId())
                 "pong" -> Pong(o.anfrageId())
@@ -163,11 +165,15 @@ object ProtokollJson {
             }
         is RohkontaktLoeschen -> JSONObject().put("art", "rohkontaktLoeschen").put("rohkontaktId", a.rohkontaktId)
             .put("erwarteteVersion", a.erwarteteVersion)
+        is GruppeAnlegen -> JSONObject().put("art", "gruppeAnlegen").put("ref", a.ref).put("kontoTyp", a.kontoTyp)
+            .put("kontoName", a.kontoName).put("titel", a.titel)
+        is GruppeUmbenennen -> JSONObject().put("art", "gruppeUmbenennen").put("gruppeId", a.gruppeId).put("titel", a.titel)
+        is GruppeLoeschen -> JSONObject().put("art", "gruppeLoeschen").put("gruppeId", a.gruppeId)
     }
 
     private fun aenderungLesen(o: JSONObject): Aenderung = when (val art = o.text("art")) {
         "rohkontaktAnlegen" -> RohkontaktAnlegen(
-            o.text("ref"), o.text("kontoTyp"), o.text("kontoName"),
+            o.text("ref").also(::refPruefen), o.text("kontoTyp"), o.text("kontoName"),
             o.liste("daten").objekte().map(::neueZeileLesen).also {
                 if (it.isEmpty()) throw UngueltigeNachrichtException("Ein neuer Kontakt braucht mindestens eine Angabe.")
             },
@@ -184,7 +190,20 @@ object ProtokollJson {
             o.optZahl("fotoVon"),
         )
         "rohkontaktLoeschen" -> RohkontaktLoeschen(o.zahl("rohkontaktId"), o.zahl("erwarteteVersion"))
+        "gruppeAnlegen" -> GruppeAnlegen(
+            o.text("ref").also(::refPruefen), o.text("kontoTyp"), o.text("kontoName"), o.text("titel").also(::gruppentitelPruefen),
+        )
+        "gruppeUmbenennen" -> GruppeUmbenennen(o.zahl("gruppeId"), o.text("titel").also(::gruppentitelPruefen))
+        "gruppeLoeschen" -> GruppeLoeschen(o.zahl("gruppeId"))
         else -> throw UngueltigeNachrichtException("Unbekannte Änderungsart „$art“.")
+    }
+
+    private fun refPruefen(ref: String) {
+        if (ref.isEmpty() || ref.length > 64) throw UngueltigeNachrichtException("Ungültiger Verweis.")
+    }
+
+    private fun gruppentitelPruefen(titel: String) {
+        if (titel.isBlank() || titel.length > 1024) throw UngueltigeNachrichtException("Ungültiger Gruppenname.")
     }
 
     private fun mimetypPruefen(mimetyp: String) {

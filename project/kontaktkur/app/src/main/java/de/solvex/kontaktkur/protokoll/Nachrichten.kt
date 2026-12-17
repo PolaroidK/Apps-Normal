@@ -31,6 +31,7 @@ data class Ergebnis(
     val status: ErgebnisStatus,
     val neueIds: Map<String, Long>? = null,
     val konflikte: List<Long>? = null,
+    val gruppenKonflikte: List<Long>? = null,
 ) : Nachricht
 
 data class Ping(val id: String) : Nachricht
@@ -101,5 +102,20 @@ data class RohkontaktAendern(
 }
 
 data class RohkontaktLoeschen(val rohkontaktId: Long, val erwarteteVersion: Long) : Aenderung {
+    override val gewicht get() = 1
+}
+
+/** Legt eine Gruppe an; das Ergebnis nennt unter [ref] ihre neue Kennung. */
+data class GruppeAnlegen(val ref: String, val kontoTyp: String, val kontoName: String, val titel: String) : Aenderung {
+    override val gewicht get() = 1
+}
+
+/** Benennt eine selbst angelegte Gruppe um. */
+data class GruppeUmbenennen(val gruppeId: Long, val titel: String) : Aenderung {
+    override val gewicht get() = 1
+}
+
+/** Löscht eine selbst angelegte Gruppe; die Kontakte bleiben, ihre Mitgliedschaft entfällt. */
+data class GruppeLoeschen(val gruppeId: Long) : Aenderung {
     override val gewicht get() = 1
 }

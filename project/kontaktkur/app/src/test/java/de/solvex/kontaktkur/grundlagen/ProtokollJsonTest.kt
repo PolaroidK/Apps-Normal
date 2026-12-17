@@ -12,6 +12,9 @@ import de.solvex.kontaktkur.protokoll.GesetzteDatenzeile
 import de.solvex.kontaktkur.protokoll.Gekoppelt
 import de.solvex.kontaktkur.protokoll.Geraet
 import de.solvex.kontaktkur.protokoll.Gruppe
+import de.solvex.kontaktkur.protokoll.GruppeAnlegen
+import de.solvex.kontaktkur.protokoll.GruppeLoeschen
+import de.solvex.kontaktkur.protokoll.GruppeUmbenennen
 import de.solvex.kontaktkur.protokoll.Hallo
 import de.solvex.kontaktkur.protokoll.KontakteAntwort
 import de.solvex.kontaktkur.protokoll.KontakteLesen
@@ -44,7 +47,7 @@ class ProtokollJsonTest {
     private val geraet = Geraet("Testgerät", "1.0", "17")
 
     private val alle: List<Nachricht> = listOf(
-        Hallo(1, 1, "Kontaktkur 1.0"),
+        Hallo(2, 2, "Kontaktkur 1.1"),
         Koppeln("BBBBBBBBBBBBBBBBBBBBBB", geraet),
         Gekoppelt("AAAAAAAAAAAAAAAAAAAAAA", "T".repeat(43), "Test-PC"),
         Anmelden("AAAAAAAAAAAAAAAAAAAAAA", "T".repeat(43), geraet),
@@ -64,8 +67,14 @@ class ProtokollJsonTest {
                 hinzufuegen = listOf(NeueDatenzeile("vnd.android.cursor.item/note", mapOf("data1" to "Kollegin"), primaer = false)), entfernen = listOf(11L), fotoVon = 4),
             RohkontaktLoeschen(2, 1),
         )),
+        AenderungenAnwenden("5", listOf(
+            GruppeAnlegen("g1", "com.google", "erika@example.com", "Verein"),
+            GruppeUmbenennen(2, "Verwandte"),
+            GruppeLoeschen(3),
+        )),
         Ergebnis("2", ErgebnisStatus.ANGEWENDET, neueIds = mapOf("n1" to 77L)),
         Ergebnis("3", ErgebnisStatus.KONFLIKT, konflikte = listOf(1L, 2L)),
+        Ergebnis("6", ErgebnisStatus.KONFLIKT, konflikte = emptyList(), gruppenKonflikte = listOf(3L)),
         Ping("p1"),
         Pong("p1"),
         Fehler(FehlerCode.BERECHTIGUNG_FEHLT, "Kein Zugriff.", "4"),
@@ -105,6 +114,9 @@ class ProtokollJsonTest {
             """{"typ":"aenderungenAnwenden","id":"1","aenderungen":[{"art":"rohkontaktLoeschen","rohkontaktId":"1","erwarteteVersion":1}]}""",
             """{"typ":"aenderungenAnwenden","id":"1","aenderungen":[{"art":"rohkontaktAendern","rohkontaktId":1,"erwarteteVersion":1,"setzen":[{"datenId":1,"werte":{"data15":"x"}}]}]}""",
             """{"typ":"aenderungenAnwenden","id":"1","aenderungen":[{"art":"rohkontaktAnlegen","ref":"n1","kontoTyp":"","kontoName":"","daten":[]}]}""",
+            """{"typ":"aenderungenAnwenden","id":"1","aenderungen":[{"art":"gruppeAnlegen","ref":"g1","kontoTyp":"","kontoName":"","titel":"  "}]}""",
+            """{"typ":"aenderungenAnwenden","id":"1","aenderungen":[{"art":"gruppeUmbenennen","gruppeId":2}]}""",
+            """{"typ":"aenderungenAnwenden","id":"1","aenderungen":[{"art":"gruppeLoeschen","gruppeId":"2"}]}""",
             """kein json""",
         )
         for (text in falsch) assertThrows(text, UngueltigeNachrichtException::class.java) { ProtokollJson.lesen(text) }

@@ -30,7 +30,7 @@ class KoppelnUeberLink : Kernaktion {
     }
 
     private companion object {
-        const val LINK = "kontaktkur://koppeln?v=1&h=192.168.178.20&p=48623" +
+        const val LINK = "kontaktkur://koppeln?v=2&h=192.168.178.20&p=48623" +
             "&fp=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&c=BBBBBBBBBBBBBBBBBBBBBB&n=Test-PC"
     }
 }

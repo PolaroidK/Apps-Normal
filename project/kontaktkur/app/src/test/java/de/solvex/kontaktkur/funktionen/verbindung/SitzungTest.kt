@@ -103,8 +103,8 @@ class SitzungTest {
         val gespeichert = mutableListOf<Kopplung>()
         val antworten = mutableListOf<Nachricht?>()
         val (grund, ungueltig) = lauf(neueKopplung(), bestand, gespeichert) { ein, aus ->
-            assertEquals(Hallo(1, 1, "Kontaktkur-App 1.0"), Rahmen.lesen(ein))
-            Rahmen.schreiben(aus, Hallo(1, 1, "Kontaktkur 1.0"))
+            assertEquals(Hallo(2, 2, "Kontaktkur-App 1.0"), Rahmen.lesen(ein))
+            Rahmen.schreiben(aus, Hallo(2, 2, "Kontaktkur 1.1"))
             assertEquals(Koppeln("B".repeat(22), geraet), Rahmen.lesen(ein))
             Rahmen.schreiben(aus, Gekoppelt("G".repeat(22), "T".repeat(43), "Büro-PC"))
             Rahmen.schreiben(aus, KontakteLesen("1"))
@@ -130,7 +130,7 @@ class SitzungTest {
         var anmeldung: Nachricht? = null
         lauf(gekoppelt) { ein, aus ->
             Rahmen.lesen(ein)
-            Rahmen.schreiben(aus, Hallo(1, 1, "Kontaktkur 1.0"))
+            Rahmen.schreiben(aus, Hallo(2, 2, "Kontaktkur 1.1"))
             anmeldung = Rahmen.lesen(ein)
             Rahmen.schreiben(aus, Angemeldet("Test-PC"))
         }
@@ -143,7 +143,7 @@ class SitzungTest {
         var antwort: Nachricht? = null
         lauf(neueKopplung(), bestand) { ein, aus ->
             Rahmen.lesen(ein)
-            Rahmen.schreiben(aus, Hallo(1, 1, "Kontaktkur 1.0"))
+            Rahmen.schreiben(aus, Hallo(2, 2, "Kontaktkur 1.1"))
             Rahmen.lesen(ein)
             Rahmen.schreiben(aus, Gekoppelt("G".repeat(22), "T".repeat(43), "Test-PC"))
             Rahmen.schreiben(aus, KontakteLesen("7"))
@@ -156,7 +156,7 @@ class SitzungTest {
     fun abgelaufenerCodeMachtDieKopplungUngueltig() {
         val (grund, ungueltig) = lauf(neueKopplung()) { ein, aus ->
             Rahmen.lesen(ein)
-            Rahmen.schreiben(aus, Hallo(1, 1, "Kontaktkur 1.0"))
+            Rahmen.schreiben(aus, Hallo(2, 2, "Kontaktkur 1.1"))
             Rahmen.lesen(ein)
             Rahmen.schreiben(aus, Fehler(FehlerCode.UNGUELTIGER_CODE, "Code abgelaufen."))
         }
@@ -169,7 +169,7 @@ class SitzungTest {
         var antwort: Nachricht? = null
         val (grund, _) = lauf(neueKopplung()) { ein, aus ->
             Rahmen.lesen(ein)
-            Rahmen.schreiben(aus, Hallo(3, 2, "Kontaktkur 3.0"))
+            Rahmen.schreiben(aus, Hallo(4, 3, "Kontaktkur 4.0"))
             antwort = Rahmen.lesen(ein)
         }
         assertEquals(FehlerCode.PROTOKOLLVERSION, (antwort as Fehler).code)
@@ -195,7 +195,7 @@ class SitzungTest {
             CompletableFuture.runAsync {
                 s.accept().use { v ->
                     Rahmen.lesen(v.inputStream)
-                    Rahmen.schreiben(v.outputStream, Hallo(1, 1, "Kontaktkur 1.0"))
+                    Rahmen.schreiben(v.outputStream, Hallo(2, 2, "Kontaktkur 1.1"))
                     Rahmen.lesen(v.inputStream)
                     Rahmen.schreiben(v.outputStream, Angemeldet("Test-PC"))
                     Thread.sleep(4000)

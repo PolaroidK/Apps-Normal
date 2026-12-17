@@ -18,7 +18,7 @@ Die App liegt in `app/`, der Protokollvertrag in `contracts/protokoll.json`. Er 
 - `dienst`: `VerbindungsDienst` hält die Verbindung als Vordergrunddienst vom Typ `connectedDevice` und verbindet nach Abbrüchen von selbst neu, sofort bei neuem WLAN und sonst mit Pausen bis zu einer Minute; `StartEmpfaenger` nimmt sie nach Neustart und App-Update wieder auf. Nur „Trennen“ beendet sie.
 - `verbindung`: Kopplung, TLS 1.3 mit angeheftetem Zertifikatsfingerabdruck, Sitzung mit Ping.
 - `protokoll`: Nachrichten und JSON nach dem Vertrag, Rahmen mit Längenpräfix.
-- `kontakte`: Lesen von Rohkontakten, Datenzeilen und Gruppen sowie das Anwenden geprüfter Änderungspakete in einem Batch.
+- `kontakte`: Lesen von Rohkontakten, Datenzeilen und Gruppen sowie das Anwenden geprüfter Änderungspakete in einem Batch, einschließlich Anlegen, Umbenennen und Löschen selbst angelegter Gruppen.
 - `ui` und `ui/design`: Seite und Designsystem; die Farbwerte entsprechen `Styles/Farben.*.xaml` im Windows-Programm.
 
 ## Bauen
@@ -49,6 +49,7 @@ Vor jedem Release am signierten Release-Build abhaken, zuerst auf `Galaxy_S25_Ul
 
 - [ ] Frisch installieren, Zugriff erlauben und per QR-Code koppeln: Der PC liest alle Kontakte, Konten und Gruppen.
 - [ ] Am PC bearbeiten, Dublette zusammenführen und übertragen: Die Änderungen stehen in der Kontakte-App.
+- [ ] Am PC eine Gruppe anlegen, einem Kontakt zuordnen, eine andere umbenennen und eine löschen: Die Kontakte-App zeigt die Gruppen so, die Kontakte der gelöschten Gruppe bleiben.
 - [ ] Am Handy einen Kontakt ändern und am PC denselben übertragen: Der PC meldet einen Konflikt, nichts wird überschrieben.
 - [ ] Kontaktkur auf dem PC schließen und wieder starten: Die App wartet und verbindet sich von selbst.
 - [ ] Handy neu starten: Die Verbindung kommt ohne Öffnen der App zurück.
