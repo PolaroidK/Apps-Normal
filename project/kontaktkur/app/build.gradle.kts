@@ -24,7 +24,10 @@ android {
 
     buildTypes {
         getByName("release") {
-            optimization { enable = true }
+            optimization {
+                enable = true
+                keepRules { files.add(file("proguard-rules.pro")) }
+            }
         }
     }
 
